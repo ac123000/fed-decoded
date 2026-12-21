@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fed Decoded — FOMC statement comparison</title>
-<meta name="claude:search" content="Fed Decoded sets each FOMC statement against the one before it, word by word, with deleted wording struck through in red and added wording in green. A note beside every changed paragraph says what changed, what it means and why it matters. It looks like a newspaper page in Times type, with a decision box, a dovish-to-hawkish scale, an archive of past meetings and a glossary. Similar to a Fed statement tracker or redline comparison.">
+<meta name="claude:search" content="Fed Decoded sets each FOMC statement against the one before it, word by word, with deleted wording struck through in red and added wording in green. A note beside every changed paragraph says what changed, what it means and why it matters. It looks like a newspaper page set in a classic serif, with a decision box, a dovish-to-hawkish scale, an archive of past meetings and a glossary. Similar to a Fed statement tracker or redline comparison.">
 <style>
 @font-face{font-family:"EB Garamond";src:url(garamond-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(garamond-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -50,6 +50,7 @@ a{color:inherit}
 </header>
 
 <style>
+@media(max-width:639px){#whybtn{margin-left:0!important}}
 .metarow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-top:14px}
 .metarow div{display:flex;gap:20px}
 .headgrid{margin-top:10px;display:grid;gap:28px;padding-bottom:8px}
@@ -110,7 +111,7 @@ section{scroll-margin-top:96px}
 .warn{color:var(--soft)}
 .term{cursor:help;border-bottom:1px dotted color-mix(in srgb,var(--ink) 40%,transparent);padding-bottom:1px}.term:hover{border-color:var(--ink)}
 .n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin:0 3px;vertical-align:3px;background:var(--ink);color:var(--paper);font:700 11px "EB Garamond","Times New Roman",Times,serif}
-.n.g{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--soft)}
+
 .note{font-family:"EB Garamond","Times New Roman",Times,Georgia,serif;display:flex;gap:12px;border-top:1px solid var(--ink);padding-top:12px;font-size:17.5px;line-height:1.55;color:color-mix(in srgb,var(--ink) 85%,transparent)}
 
 .note .n{flex:none;vertical-align:0;margin:2px 0 0}
@@ -161,7 +162,7 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
  </section>
 
  <section id="glossary" style="padding-top:36px">
-  <div class="shead"><h2 class="read b">Terms</h2><span class="meta soft" id="glmeta"></span></div>
+  <div class="shead"><h2 class="read b">Terms</h2></div>
   <dl class="gl" id="gl"></dl>
  </section>
 
@@ -266,7 +267,7 @@ const D = FL_DATA, S = D.statements, dates = Object.keys(S).sort();
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = (iso, short) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: short ? "short" : "long", day: "numeric", year: "numeric" });
-const stamp = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString("en-US", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" })} · ${d.toLocaleTimeString("en-US", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false })} UTC`; };
+const stamp = (iso) => { const d = new Date(iso); const t = d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: true }).replace("AM", "a.m.").replace("PM", "p.m."); return `${d.toLocaleDateString("en-US", { timeZone: "America/New_York", day: "numeric", month: "short", year: "numeric" })}, ${t} ET`; };
 const srcUrl = (iso) => `https://www.federalreserve.gov/newsevents/pressreleases/monetary${iso.replace(/-/g, "")}a.htm`;
 const stanceLabel = (s) => (s >= 40 ? "Much more hawkish" : s >= 12 ? "More hawkish" : s <= -40 ? "Much more dovish" : s <= -12 ? "More dovish" : "Unchanged");
 
@@ -281,8 +282,24 @@ for (let i = 1; i < dates.length; i += 1) {
 const order = Object.keys(comps).sort().reverse();
 
 // Redline: the app's diff, shown as one merged paragraph (cut and new words in place).
+// A one- or two-word unchanged bridge between edits reads badly ("to 4 to 4-1/4"),
+// so it is folded into the edit: struck once on the old side, set again on the new.
+function mergeBridges(tokens) {
+  const runs = [];
+  tokens.forEach((t) => { const r = runs[runs.length - 1]; if (r && r.k === t.k) r.toks.push(t); else runs.push({ k: t.k, toks: [t] }); });
+  const out = [];
+  for (let i = 0; i < runs.length; ) {
+    if (runs[i].k === "same") { out.push(...runs[i].toks); i += 1; continue; }
+    let j = i;
+    while (j + 1 < runs.length && (runs[j + 1].k !== "same" || (runs[j + 1].toks.length <= 2 && j + 2 < runs.length && runs[j + 2].k !== "same"))) j += 1;
+    const grp = runs.slice(i, j + 1).flatMap((r) => r.toks);
+    out.push(...grp.filter((t) => t.k !== "ins").map((t) => ({ ...t, k: "del" })), ...grp.filter((t) => t.k !== "del").map((t) => ({ ...t, k: "ins" })));
+    i = j + 1;
+  }
+  return out;
+}
 function redline(fromText, toText, terms) {
-  const tokens = FL.diffWords(fromText, toText);
+  const tokens = mergeBridges(FL.diffWords(fromText, toText));
   if (!tokens.length) return "";
   const text = tokens.map((t) => t.t).join(" "), kinds = [];
   tokens.forEach((t, i) => { if (i) kinds.push(t.k === tokens[i - 1].k ? t.k : "same"); for (let c = 0; c < t.t.length; c += 1) kinds.push(t.k); });
@@ -303,7 +320,7 @@ function redline(fromText, toText, terms) {
   return html;
 }
 // Quotes from the statement inside a note are set in the statement's typeface.
-const quoted = (t) => String(t || "").split(/["\u201c]([^"\u201c\u201d]+)["\u201d]/).map((x, i) => (i % 2 ? `<span class="q">“${esc(x)}”</span>` : esc(x))).join("");
+const quoted = (t) => String(t || "").replace(/(\d%?)\u2013(\d)/g, "$1\u2060\u2013\u2060$2").split(/["\u201c]([^"\u201c\u201d]+)["\u201d]/).map((x, i) => (i % 2 ? `<span class="q">“${esc(x)}”</span>` : esc(x))).join("");
 
 const statusWord = { changed: "", added: " · added", removed: " · removed", moved: " · moved", unchanged: " · no change" };
 const toneWord = { hawkish: "Hawkish", dovish: "Dovish", neutral: "Neutral" };
@@ -333,7 +350,7 @@ function render(date) {
   current = c;
   const m = facts[c.to_date], prev = facts[c.from_date], ps = c.paragraphs;
   $("against").textContent = `Compared with the statement of ${fmt(c.from_date)}`;
-  $("h1").textContent = `FOMC statement of ${fmt(c.to_date)}`;
+  $("h1").innerHTML = `FOMC statement of <span style="white-space:nowrap">${esc(fmt(c.to_date))}</span>`;
   $("summary").textContent = c.summary;
   $("dec").innerHTML = [["Decision", m.decision_label], ["Target range", m.rate_range], ["Vote", m.vote], ["Previous decision", prev.decision_label]]
     .filter(([, v]) => v).map(([l, v]) => `<div><dt class="meta soft">${l}</dt><dd class="tnum read">${esc(v)}</dd></div>`).join("");
@@ -356,7 +373,6 @@ function render(date) {
   document.title = `Fed Decoded — FOMC statement of ${fmt(c.to_date)}`;
 }
 
-$("glmeta").textContent = `${D.glossary.length} definitions`;
 $("gl").innerHTML = D.glossary.map((t) => `<div><dt class="read b">${esc(t.term)}</dt><dd class="read">${esc(t.definition)}</dd></div>`).join("");
 $("stamp").textContent = `Updated ${stamp(D.updated)}`;
 
