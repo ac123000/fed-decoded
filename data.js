@@ -5,7 +5,7 @@ const FL_DATA = {
    "Available indicators suggest that economic activity has been expanding at a moderate pace. Job gains have slowed this year, and the unemployment rate has edged up through September. More recent indicators are consistent with these developments. Inflation has moved up since earlier in the year and remains somewhat elevated.",
    "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The Committee is attentive to the risks to both sides of its dual mandate and judges that downside risks to employment rose in recent months.",
    "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-1/2 to 3-3/4 percent. In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks. The Committee is strongly committed to supporting maximum employment and returning inflation to its 2 percent objective.",
-   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee's goals. The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee’s goals. The Committee’s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
    "The Committee judges that reserve balances have declined to ample levels and will initiate purchases of shorter-term Treasury securities as needed to maintain an ample supply of reserves on an ongoing basis.",
    "Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Philip N. Jefferson; Alberto G. Musalem; and Christopher J. Waller. Voting against this action were Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting; and Austan D. Goolsbee and Jeffrey R. Schmid, who preferred no change to the target range for the federal funds rate at this meeting."
   ],
@@ -13,59 +13,59 @@ const FL_DATA = {
    "Available indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, and the unemployment rate has shown some signs of stabilization. Inflation remains somewhat elevated.",
    "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The Committee is attentive to the risks to both sides of its dual mandate.",
    "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks. The Committee is strongly committed to supporting maximum employment and returning inflation to its 2 percent objective.",
-   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee's goals. The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee’s goals. The Committee’s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
    "Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Beth M. Hammack; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Anna Paulson. Voting against this action were Stephen I. Miran and Christopher J. Waller, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
   ],
   "2026-03-18": [
    "Available indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, and the unemployment rate has been little changed in recent months. Inflation remains somewhat elevated.",
    "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The implications of developments in the Middle East for the U.S. economy are uncertain. The Committee is attentive to the risks to both sides of its dual mandate.",
    "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks. The Committee is strongly committed to supporting maximum employment and returning inflation to its 2 percent objective.",
-   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee's goals. The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee’s goals. The Committee’s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
    "Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Beth M. Hammack; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; Anna Paulson; and Christopher J. Waller. Voting against this action was Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
   ],
   "2026-04-29": [
    "Recent indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, on average, and the unemployment rate has been little changed in recent months. Inflation is elevated, in part reflecting the recent increase in global energy prices.",
    "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook. The Committee is attentive to the risks to both sides of its dual mandate.",
    "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks. The Committee is strongly committed to supporting maximum employment and returning inflation to its 2 percent objective.",
-   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee's goals. The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+   "In assessing the appropriate stance of monetary policy, the Committee will continue to monitor the implications of incoming information for the economic outlook. The Committee would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the Committee’s goals. The Committee’s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
    "Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Philip N. Jefferson; Anna Paulson; and Christopher J. Waller. Voting against this action were Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting; and Beth M. Hammack, Neel Kashkari, and Lorie K. Logan, who supported maintaining the target range for the federal funds rate but did not support inclusion of an easing bias in the statement at this time."
   ],
   "2026-06-17": [
-   "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote:",
-   "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate. The Committee reaffirmed its policy of maintaining ample reserves in the banking system.",
+   "The Federal Open Market Committee approved the following statement for release by a 12–0 vote:",
+   "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve’s dual mandate. The Committee reaffirmed its policy of maintaining ample reserves in the banking system.",
    "Economic activity is expanding at a solid pace despite elevated uncertainty that owes, in part, to the conflict in the Middle East. Productivity growth and capital investment are strong. Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-   "Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy. The Committee will deliver price stability."
+   "Inflation remains elevated relative to the Committee’s 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy. The Committee will deliver price stability."
   ],
   "2026-07-29": [
-   "The Federal Open Market Committee approved the following statement for release by a 9 – 3 vote:",
-   "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "The Federal Open Market Committee approved the following statement for release by a 9–3 vote:",
+   "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve’s dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
    "Economic activity is expanding at a solid pace despite elevated uncertainty that owes, in part, to the conflict in the Middle East. Productivity growth and capital investment are strong. Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-   "Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy. The Committee will deliver price stability.",
+   "Inflation remains elevated relative to the Committee’s 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy. The Committee will deliver price stability.",
    "Voting against the monetary policy action were Beth M. Hammack, Neel Kashkari, and Lorie K. Logan, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
   ],
   "2026-09-16": [
-   "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote:",
-   "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "The Federal Open Market Committee approved the following statement for release by a 12–0 vote:",
+   "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve’s dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
    "Economic activity is expanding at a solid pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-   "Inflation remains elevated. Today's policy action will support a timelier return to the Committee's 2 percent goal. The Committee will deliver price stability."
+   "Inflation remains elevated. Today’s policy action will support a timelier return to the Committee’s 2 percent goal. The Committee will deliver price stability."
   ],
   "2026-10-28": [
-   "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote:",
-   "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "The Federal Open Market Committee approved the following statement for release by a 10–2 vote:",
+   "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve’s dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
    "Economic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-   "Inflation remains elevated. The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability.",
+   "Inflation remains elevated. The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee’s 2 percent goal. The Committee will deliver price stability.",
    "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
   ],
   "2026-12-09": [
-   "The Federal Open Market Committee approved the following statement for release by a 12-0 vote:",
-   "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "The Federal Open Market Committee approved the following statement for release by a 12–0 vote:",
+   "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve’s dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system.",
    "Economic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-   "Inflation remains elevated. Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability."
+   "Inflation remains elevated. Today’s policy action will help support a timely return of inflation to the Committee’s 2 percent goal. The Committee will deliver price stability."
   ]
  },
  "analysis": {
   "2026-01-28": {
-   "summary": "Rates held at 3.50% to 3.75% after December's cut, with a brighter read on growth and no mention of rising risks to employment.",
+   "summary": "Rates held at 3.50% to 3.75% after December’s cut, with a brighter read on growth and no mention of rising risks to employment.",
    "stance_score": 25,
    "cards": {
     "1": {
@@ -133,7 +133,7 @@ const FL_DATA = {
     "5": {
      "headline": "Waller drops his dissent",
      "what_changed": "\"Voting against this action were Stephen I. Miran and Christopher J. Waller\" becomes \"Voting against this action was Stephen I. Miran\"; Waller moves to the list of those voting for.",
-     "plain_meaning": "One of January's two members pushing for a cut now supports holding. Only Miran still wants a 1/4 point cut.",
+     "plain_meaning": "One of January’s two members pushing for a cut now supports holding. Only Miran still wants a 1/4 point cut.",
      "why_it_matters": "Less support for a near-term cut shows up first in short-term rates: two-year Treasury yields and futures pricing for the next cut. Mortgage rates follow the 10-year Treasury and react far less to a single vote.",
      "tone": "hawkish",
      "confidence": "medium"
@@ -147,7 +147,7 @@ const FL_DATA = {
     "1": {
      "headline": "Inflation now plainly \"elevated\", tied to energy",
      "what_changed": "\"Inflation remains somewhat elevated\" becomes \"Inflation is elevated, in part reflecting the recent increase in global energy prices\". Job gains have \"remained low, on average\".",
-     "plain_meaning": "Dropping \"somewhat\" is a clear step up in the Fed's concern about prices, and it names higher global energy prices as part of the cause.",
+     "plain_meaning": "Dropping \"somewhat\" is a clear step up in the Fed’s concern about prices, and it names higher global energy prices as part of the cause.",
      "why_it_matters": "Higher inflation makes a cut less likely. The Fed is watching whether energy costs spread into other prices; if they do, the case for cutting fades further.",
      "tone": "hawkish",
      "confidence": "high"
@@ -176,7 +176,7 @@ const FL_DATA = {
    "cards": {
     "1": {
      "headline": "Vote tally moves to the top: 12 to 0",
-     "what_changed": "New opening line: \"approved the following statement for release by a 12 – 0 vote\".",
+     "what_changed": "New opening line: \"approved the following statement for release by a 12–0 vote\".",
      "plain_meaning": "The statement now opens with the vote count instead of listing names at the end. After four dissents in April, no one dissented.",
      "why_it_matters": "A unanimous vote on a rewritten statement shows the whole Committee stands behind the firmer message, a sharp turn from April’s four dissents.",
      "tone": "neutral",
@@ -192,7 +192,7 @@ const FL_DATA = {
     },
     "3": {
      "headline": "Hold, without the hint of future cuts",
-     "what_changed": "Kept: \"maintain the target range … at 3-1/2 to 3-3/4 percent\". Removed: \"In considering the extent and timing of additional adjustments … the Committee will carefully assess incoming data\" and \"strongly committed to supporting maximum employment\". Added: \"in support of the Federal Reserve's dual mandate\" and the ample reserves sentence.",
+     "what_changed": "Kept: \"maintain the target range … at 3-1/2 to 3-3/4 percent\". Removed: \"In considering the extent and timing of additional adjustments … the Committee will carefully assess incoming data\" and \"strongly committed to supporting maximum employment\". Added: \"in support of the Federal Reserve’s dual mandate\" and the ample reserves sentence.",
      "plain_meaning": "The decision now opens the statement and drops the sentence hinting at more cuts, the easing bias that April’s three hawkish dissenters objected to.",
      "why_it_matters": "With that sentence gone, the statement no longer leans toward cuts. Short-term yields tend to rise when an easing bias is removed, because markets push back the expected timing of the next cut.",
      "tone": "hawkish",
@@ -208,7 +208,7 @@ const FL_DATA = {
     },
     "5": {
      "headline": "A direct promise on inflation",
-     "what_changed": "New paragraph: inflation \"remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks … including energy\", ending \"The Committee will deliver price stability.\"",
+     "what_changed": "New paragraph: inflation \"remains elevated relative to the Committee’s 2 percent goal, in part reflecting supply shocks … including energy\", ending \"The Committee will deliver price stability.\"",
      "plain_meaning": "April blamed energy prices; June widens the cause to supply shocks across several sectors, then adds a pledge with no conditions attached.",
      "why_it_matters": "The two halves pull in different directions. Blaming supply shocks usually signals the Fed is willing to look through some inflation, on the view that it fades on its own. “Will deliver price stability” says the Fed will not wait indefinitely. The pledge is the newer and firmer language, and the one to watch.",
      "tone": "hawkish",
@@ -224,7 +224,7 @@ const FL_DATA = {
     },
     "7": {
      "headline": "Named roll call replaced by the tally",
-     "what_changed": "Removed: the names of voters and April's four dissents (Miran; Hammack, Kashkari and Logan).",
+     "what_changed": "Removed: the names of voters and April’s four dissents (Miran; Hammack, Kashkari and Logan).",
      "plain_meaning": "The new format reports only the tally unless someone dissents.",
      "why_it_matters": "See §1: unanimity after a split meeting.",
      "tone": "neutral",
@@ -238,7 +238,7 @@ const FL_DATA = {
    "cards": {
     "1": {
      "headline": "Split vote returns: 9 to 3",
-     "what_changed": "\"12 – 0 vote\" becomes \"9 – 3 vote\".",
+     "what_changed": "\"12–0 vote\" becomes \"9–3 vote\".",
      "plain_meaning": "Three of the twelve voters disagreed with holding rates.",
      "why_it_matters": "The dissent paragraph below shows all three wanted a hike, so the split is on the hawkish side.",
      "tone": "hawkish",
@@ -268,8 +268,8 @@ const FL_DATA = {
    "cards": {
     "1": {
      "headline": "Unanimous again: 12 to 0",
-     "what_changed": "\"9 – 3 vote\" becomes \"12 – 0 vote\".",
-     "plain_meaning": "July's three dissenters got the hike they asked for, and no one voted against it.",
+     "what_changed": "\"9–3 vote\" becomes \"12–0 vote\".",
+     "plain_meaning": "July’s three dissenters got the hike they asked for, and no one voted against it.",
      "why_it_matters": "A unanimous hike signals the whole Committee accepts the need for tighter policy.",
      "tone": "neutral",
      "confidence": "high"
@@ -292,7 +292,7 @@ const FL_DATA = {
     },
     "4": {
      "headline": "Hike tied directly to inflation",
-     "what_changed": "Removed: \"relative to the Committee's 2 percent goal, in part reflecting supply shocks … including energy\". Added: \"Today's policy action will support a timelier return to the Committee's 2 percent goal.\"",
+     "what_changed": "Removed: \"relative to the Committee’s 2 percent goal, in part reflecting supply shocks … including energy\". Added: \"Today’s policy action will support a timelier return to the Committee’s 2 percent goal.\"",
      "plain_meaning": "The Fed drops its explanation that supply shocks drove inflation and says the hike is meant to bring inflation down faster.",
      "why_it_matters": "Blaming supply shocks implied inflation might fade on its own. Dropping that and acting suggests the Fed sees inflation as more persistent.",
      "tone": "hawkish",
@@ -300,7 +300,7 @@ const FL_DATA = {
     },
     "5": {
      "headline": "No dissent to record",
-     "what_changed": "July's dissent paragraph (Hammack, Kashkari and Logan, for a hike) is removed.",
+     "what_changed": "July’s dissent paragraph (Hammack, Kashkari and Logan, for a hike) is removed.",
      "plain_meaning": "With a unanimous hike, there is no dissent to list.",
      "why_it_matters": "The Committee converged on the position the hawks took in July.",
      "tone": "neutral",
@@ -309,19 +309,19 @@ const FL_DATA = {
    }
   },
   "2026-10-28": {
-   "summary": "Rates held at 3.75% to 4.00% after September's hike. Growth was upgraded to \"strong\" while two officials wanted another hike.",
+   "summary": "Rates held at 3.75% to 4.00% after September’s hike. Growth was upgraded to \"strong\" while two officials wanted another hike.",
    "stance_score": 15,
    "cards": {
     "1": {
      "headline": "Two dissents: 10 to 2",
-     "what_changed": "\"12 – 0 vote\" becomes \"10 – 2 vote\".",
-     "plain_meaning": "Two voters disagreed with pausing after September's hike.",
+     "what_changed": "\"12–0 vote\" becomes \"10–2 vote\".",
+     "plain_meaning": "Two voters disagreed with pausing after September’s hike.",
      "why_it_matters": "Both wanted another hike (see the dissent paragraph), so the split leans hawkish.",
      "tone": "hawkish",
      "confidence": "high"
     },
     "2": {
-     "headline": "Hold after September's hike",
+     "headline": "Hold after September’s hike",
      "what_changed": "\"Raise the target range … by 1/4 percentage point to 3-3/4 to 4 percent\" becomes \"maintain the target range … at 3-3/4 to 4 percent\".",
      "plain_meaning": "The Fed paused at the level it reached in September.",
      "why_it_matters": "Borrowing costs stay at the higher level. Whether more hikes are coming is addressed in the inflation paragraph.",
@@ -338,7 +338,7 @@ const FL_DATA = {
     },
     "4": {
      "headline": "From \"acting\" to \"waiting for more data\"",
-     "what_changed": "\"Today's policy action will support a timelier return to\" becomes \"The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to\" the 2 percent goal.",
+     "what_changed": "\"Today’s policy action will support a timelier return to\" becomes \"The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to\" the 2 percent goal.",
      "plain_meaning": "September presented the hike as the answer to inflation. October says the Fed needs more data before deciding the right stance.",
      "why_it_matters": "Wait-and-see language commits to nothing. Coming right after a hike, it reads as a pause rather than a turn toward cuts, and with two officials already voting to raise again, another increase stays on the table.",
      "tone": "neutral",
@@ -347,7 +347,7 @@ const FL_DATA = {
     "5": {
      "headline": "Cook and Hammack want another hike",
      "what_changed": "New: Cook and Hammack \"preferred to raise the target range … by 1/4 percentage point at this meeting\".",
-     "plain_meaning": "Two members wanted to keep going after September's hike.",
+     "plain_meaning": "Two members wanted to keep going after September’s hike.",
      "why_it_matters": "The debate inside the Committee is now about whether to raise rates again, not whether to cut.",
      "tone": "hawkish",
      "confidence": "high"
@@ -360,7 +360,7 @@ const FL_DATA = {
    "cards": {
     "1": {
      "headline": "Unanimous, after two dissents in October",
-     "what_changed": "The tally goes from \"10 – 2\" to \"12-0\".",
+     "what_changed": "The tally goes from \"10–2\" to \"12–0\".",
      "plain_meaning": "In October, Lisa Cook and Beth Hammack voted against holding rates because they wanted a quarter-point hike. This time the Committee hiked, and all 12 voting members backed it.",
      "why_it_matters": "The Committee has moved to where two of its members wanted to be in October. A unanimous hike does not mean agreement on the next step: the statement is silent on further moves, and the minutes, released three weeks after the meeting, will show how wide the debate was.",
      "tone": "neutral",
@@ -384,7 +384,7 @@ const FL_DATA = {
     },
     "4": {
      "headline": "From \"waiting for data\" to \"acting now\"",
-     "what_changed": "October: \"The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return…\" December: \"Today's policy action will help support a timely return…\"",
+     "what_changed": "October: \"The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return…\" December: \"Today’s policy action will help support a timely return…\"",
      "plain_meaning": "In October the Fed held and said it needed more data. In December it acted, and presents the hike as a step toward 2% inflation. The wording is a notch softer than September’s: the hike “will help support a timely return”, where September’s read “will support a timelier return”.",
      "why_it_matters": "October left the door open to a hike, and the Fed has now walked through it. “Help support” acknowledges that rate changes work with a lag and alongside other forces; it is a modest shift in wording, not a signal that hikes are over. The closing line, “The Committee will deliver price stability”, is unchanged, so the commitment behind the hike stands. For the path ahead, markets turn to the new projections, including the “dot plot”, and the Chair’s press conference.",
      "tone": "hawkish",
@@ -392,8 +392,8 @@ const FL_DATA = {
     },
     "5": {
      "headline": "No dissent to record",
-     "what_changed": "October's dissent paragraph is deleted in full.",
-     "plain_meaning": "With a 12-0 vote there is no dissent to list.",
+     "what_changed": "October’s dissent paragraph is deleted in full.",
+     "plain_meaning": "With a 12–0 vote there is no dissent to list.",
      "why_it_matters": "No voter is on record wanting a different rate, higher or lower.",
      "tone": "neutral",
      "confidence": "high"

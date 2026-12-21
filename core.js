@@ -36,7 +36,7 @@ function tallyNames(texts) {
     .filter((n) => /^[A-Z][\w.'-]*(\s+[A-Z][\w.'-]*){1,3}$/.test(n) && !/^(Chair|Vice Chair)$/.test(n));
   const f = names(forPart).length;
   if (!f) return "";
-  return `${f} – ${names(againstPart).length}`;
+  return `${f}–${names(againstPart).length}`;
 }
 function extractFacts(texts) {
   const decisionText = texts.find((t) => /target range for the federal funds rate/i.test(t) && /decided/i.test(t)) || "";
@@ -47,17 +47,17 @@ function extractFacts(texts) {
   if (hold) {
     const lo = parseRate(hold[1]), hi = parseRate(hold[2]);
     decision_label = "Held rates steady";
-    if (lo !== null && hi !== null) rate_range = `${pct(lo)}% – ${pct(hi)}%`;
+    if (lo !== null && hi !== null) rate_range = `${pct(lo)}%–${pct(hi)}%`;
   } else if (move) {
     const up = /raise|increase/.test(move[1].toLowerCase());
     const amount = parseRate(move[2]), lo = parseRate(move[3]), hi = parseRate(move[4]);
     const bp = amount !== null ? Math.round(amount * 100) : null;
     const sz = bp === 25 ? "a quarter point" : bp === 50 ? "half a point" : bp === 75 ? "three quarters of a point" : bp ? `${amount} point` : "";
     decision_label = sz ? `${up ? "Raised" : "Cut"} ${sz}` : up ? "Raised rates" : "Cut rates";
-    if (lo !== null && hi !== null) rate_range = `${pct(lo)}% – ${pct(hi)}%`;
+    if (lo !== null && hi !== null) rate_range = `${pct(lo)}%–${pct(hi)}%`;
   }
   const vm = voteLine.match(new RegExp(`by a (\\d+)\\s*${DASH}\\s*(\\d+)\\s+vote`, "i"));
-  const vote = vm ? `${vm[1]} – ${vm[2]}` : tallyNames(texts);
+  const vote = vm ? `${vm[1]}–${vm[2]}` : tallyNames(texts);
   const vote_detail = texts.find((t) => /^voting against/i.test(t)) || (texts.find((t) => /voting against/i.test(t)) || "").replace(/^.*?(Voting against)/i, "$1");
   return { decision_label, rate_range, vote, vote_detail };
 }
