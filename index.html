@@ -241,8 +241,8 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
   <button class="meta soft ul" data-closepay type="button" style="margin-top:16px">Back to the latest statement</button>
  </div>
  <div id="pay3" hidden>
-  <h2 class="title">You're on the list</h2>
-  <p class="read" style="margin:12px 0 0">Thanks. We'll write once Premium is ready.</p>
+  <h2 class="title">Thanks for your interest</h2>
+  <p class="read" style="margin:12px 0 0">Premium is coming soon. Until then, the latest comparison is always free.</p>
   <button class="btn" data-closepay type="button" style="margin-top:20px">Close</button>
  </div>
 </dialog>
@@ -433,7 +433,7 @@ $("rem").addEventListener("submit", (e) => {
   const email = $("email").value.trim(), err = $("remerr");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "That address looks incomplete."; err.hidden = false; return; }
   try { localStorage.setItem("fed-reminder", email); } catch (x) {}
-  $("remwrap").innerHTML = `<p class="read" style="margin:0">Noted in this browser. This copy can't send email yet.</p>`;
+  $("remwrap").innerHTML = `<p class="read" style="margin:0">Thanks for your interest. Email alerts are coming soon. Until then, check back after each Fed meeting.</p>`;
 });
 
 // Share card: a picture you can right-click or long-press to save (the frame blocks downloads).
