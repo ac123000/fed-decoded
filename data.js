@@ -355,14 +355,14 @@ const FL_DATA = {
    }
   },
   "2026-12-09": {
-   "summary": "The Fed raised rates by a quarter point to 4.00% to 4.25%, unanimously. Two officials had wanted this move in October. The statement gives no hint of what comes next.",
+   "summary": "The Fed raised rates by a quarter point to 4.00% to 4.25%, unanimously. Two officials had wanted this move in October.",
    "stance_score": 35,
    "cards": {
     "1": {
      "headline": "Unanimous, after two dissents in October",
      "what_changed": "The tally goes from \"10–2\" to \"12–0\".",
      "plain_meaning": "In October, Lisa Cook and Beth Hammack voted against holding rates because they wanted a quarter-point hike. This time the Committee hiked, and all 12 voting members backed it.",
-     "why_it_matters": "The Committee has moved to where two of its members wanted to be in October. A unanimous hike does not mean agreement on the next step: the statement is silent on further moves, and the minutes, released three weeks after the meeting, will show how wide the debate was.",
+     "why_it_matters": "The Committee has moved to where two of its members wanted to be in October. A unanimous hike does not mean agreement on the next step. The minutes, released three weeks after the meeting, will show how wide the debate was.",
      "tone": "neutral",
      "confidence": "high"
     },
