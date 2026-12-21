@@ -405,7 +405,7 @@ const FL_DATA = {
   {
    "id": "t1",
    "term": "Federal funds rate",
-   "definition": "The rate at which depository institutions lend reserve balances to each other overnight. The FOMC sets a target range for it, and it anchors the prime rate and other short-term rates.",
+   "definition": "The rate banks charge each other for overnight loans. The Fed sets a target for it, and credit card, car loan and savings rates follow its lead.",
    "aliases": [
     "federal funds rate"
    ]
@@ -413,7 +413,7 @@ const FL_DATA = {
   {
    "id": "t2",
    "term": "Target range",
-   "definition": "The 25-basis-point band within which the FOMC aims to keep the effective federal funds rate.",
+   "definition": "The quarter-point band the Fed wants the federal funds rate to stay inside, such as 4% to 4.25%.",
    "aliases": [
     "target range"
    ]
@@ -421,7 +421,7 @@ const FL_DATA = {
   {
    "id": "t3",
    "term": "Dual mandate",
-   "definition": "The Fed’s statutory objectives of maximum employment and stable prices. The Federal Reserve Act also cites moderate long-term interest rates.",
+   "definition": "The Fed’s two main jobs, set by Congress: keep as many people employed as possible and keep prices stable.",
    "aliases": [
     "dual mandate",
     "maximum employment"
@@ -430,7 +430,7 @@ const FL_DATA = {
   {
    "id": "t4",
    "term": "Ample reserves",
-   "definition": "The Fed’s operating framework: reserves are abundant, and the Fed controls short-term rates through administered rates, chiefly interest on reserve balances (IORB), rather than by adjusting the supply of reserves.",
+   "definition": "The Fed keeps plenty of cash in the banking system and steers rates by setting what it pays banks on that cash. A technical setting, not a hint about rate moves.",
    "aliases": [
     "ample reserves",
     "ample supply of reserves",
@@ -440,7 +440,7 @@ const FL_DATA = {
   {
    "id": "t5",
    "term": "Percentage point",
-   "definition": "The arithmetic difference between two percentages. A move from 4.00% to 4.25% is 0.25 percentage point, or 25 basis points.",
+   "definition": "A change in the rate itself. Going from 4% to 4.25% is a quarter of a percentage point, also called 25 basis points.",
    "aliases": [
     "percentage point"
    ]
@@ -448,7 +448,7 @@ const FL_DATA = {
   {
    "id": "t6",
    "term": "Easing bias",
-   "definition": "Statement language signaling that the next policy move is more likely a cut, such as the reference to “additional adjustments”.",
+   "definition": "Wording that hints the Fed’s next move is more likely a cut, such as the line on “additional adjustments”.",
    "aliases": [
     "easing bias",
     "additional adjustments"
@@ -457,7 +457,7 @@ const FL_DATA = {
   {
    "id": "t7",
    "term": "Price stability",
-   "definition": "Inflation low and stable enough not to distort economic decisions. The FOMC defines it as 2% inflation over the longer run.",
+   "definition": "Inflation low and steady enough that people don’t have to plan around it. The Fed puts it at 2% a year, on average over time.",
    "aliases": [
     "price stability"
    ]
@@ -465,7 +465,7 @@ const FL_DATA = {
   {
    "id": "t8",
    "term": "2 percent goal",
-   "definition": "The FOMC’s longer-run inflation target, measured by the annual change in the personal consumption expenditures (PCE) price index.",
+   "definition": "The inflation rate the Fed aims for over time, measured by an index of what consumers spend (PCE).",
    "aliases": [
     "2 percent goal",
     "2 percent objective",
@@ -475,7 +475,7 @@ const FL_DATA = {
   {
    "id": "t9",
    "term": "Dissent",
-   "definition": "A recorded vote against the FOMC’s policy action or statement. Dissents favoring tighter policy are hawkish; those favoring easier policy are dovish.",
+   "definition": "A vote against the decision or the statement. A dissent for a hike leans hawkish; one for a cut leans dovish.",
    "aliases": [
     "voting against"
    ]
@@ -483,7 +483,7 @@ const FL_DATA = {
   {
    "id": "t10",
    "term": "Treasury bills",
-   "definition": "U.S. government debt maturing in one year or less. The Fed buys them to keep reserves ample and does not present the purchases as monetary stimulus.",
+   "definition": "Short-term government IOUs that mature within a year. The Fed buys them to keep enough cash in the banking system, not to boost the economy.",
    "aliases": [
     "shorter-term treasury securities"
    ]
@@ -491,7 +491,7 @@ const FL_DATA = {
   {
    "id": "t11",
    "term": "Productivity",
-   "definition": "Output per hour worked. Faster productivity growth raises the economy’s potential output and allows growth without added inflation.",
+   "definition": "How much workers produce per hour. When it rises, the economy can grow faster without pushing prices up.",
    "aliases": [
     "productivity growth"
    ]
@@ -499,7 +499,7 @@ const FL_DATA = {
   {
    "id": "t12",
    "term": "Supply shock",
-   "definition": "An unexpected change in the supply of goods or inputs, such as energy. An adverse shock raises prices while slowing growth.",
+   "definition": "A sudden disruption, such as an energy shortage, that pushes prices up and can slow the economy at the same time.",
    "aliases": [
     "supply shocks"
    ]
@@ -507,7 +507,7 @@ const FL_DATA = {
   {
    "id": "t13",
    "term": "Balance of risks",
-   "definition": "The FOMC’s assessment of whether risks to its outlook weigh more on the inflation side or the employment side of its mandate.",
+   "definition": "Which worries the Fed more right now: inflation running too high, or jobs being lost.",
    "aliases": [
     "balance of risks"
    ]
@@ -515,7 +515,7 @@ const FL_DATA = {
   {
    "id": "t14",
    "term": "Hawkish and dovish",
-   "definition": "Hawkish: favoring tighter policy to contain inflation. Dovish: favoring easier policy to support employment and growth.",
+   "definition": "Hawkish: leaning toward higher rates to fight inflation. Dovish: leaning toward lower rates to support jobs.",
    "aliases": [
     "hawkish"
    ]
