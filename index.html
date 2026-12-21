@@ -63,7 +63,7 @@ aside.dec dl div{display:flex;align-items:baseline;justify-content:space-between
 aside.dec dl div:last-child{border:0}
 aside.dec dd{margin:0;text-align:right}
 aside.dec p{margin:0;border-top:1px solid var(--hair);padding:8px 12px}
-.stance{display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:1px solid var(--hair);padding:20px 0 18px;text-align:center}
+.stance{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0 18px;text-align:center}
 .stance .verdict{color:var(--ink)}.stance .verdict.hawk{color:var(--del)}.stance .verdict.dove{color:var(--add)}
 .scale{position:relative;width:min(320px,100%);height:9px;margin-top:6px}
 .scale i{position:absolute;display:block}
@@ -129,7 +129,7 @@ section{scroll-margin-top:96px}
 }
 </style>
  <section id="changes" style="padding-top:28px">
-  <div class="shead"><h2 class="read b">Paragraph by paragraph</h2><span class="meta soft" id="changedmeta"></span></div>
+  <div class="shead"><h2 class="read b">Paragraph by paragraph</h2></div>
   <p class="meta soft" style="margin:0;padding:8px 0 14px">Left: the statement as the Fed wrote it, with wording cut since the last meeting struck through in <span style="color:var(--del)">red</span> and new wording in <span style="color:var(--add)">green</span>. Right: a numbered note beside each change. Quotes from the Fed are in quotation marks.</p>
   <div class="colhead meta"><span id="colstmt"></span><span class="b">Notes · written by AI, checked against the text</span></div>
   <div id="rows"></div>
@@ -154,7 +154,7 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
  <section id="archive" style="padding-top:36px">
   <div class="shead"><h2 class="read b">Archive</h2><span class="meta soft" id="archmeta"></span></div>
   <div class="tbl"><table>
-   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm">Vote</th><th class="md">Stance shift</th><th class="r">Changed</th></tr></thead>
+   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm">Vote</th><th class="md">Stance shift</th></tr></thead>
    <tbody id="arch"></tbody>
   </table></div>
  </section>
@@ -342,7 +342,6 @@ function render(date) {
   pill.className = `read b verdict ${hawk ? "hawk" : dove ? "dove" : ""}`;
   $("mark").style.left = `${((Math.max(-100, Math.min(100, c.stance_score)) + 100) / 200) * 100}%`;
   $("stancelbl").textContent = `Stance against the ${fmt(c.from_date)} statement`;
-  $("changedmeta").textContent = `${c.changed_count} of ${ps.length} paragraphs differ`;
   let k = 0;
   $("rows").innerHTML = ps.map((p) => row(p, p.headline ? (k += 1) : 0)).join("");
   $("colstmt").textContent = `FOMC statement · ${fmt(c.to_date)} · vs. ${fmt(c.from_date)}`;
@@ -351,7 +350,7 @@ function render(date) {
     const locked = !isPremium && d !== order[0];
     const lock = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px;vertical-align:-1px"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
     return `<tr class="${on ? "on" : ""}${locked ? " lockrow" : ""}"><td><button class="ul tnum read" data-date="${d}"${locked ? ` aria-label="${fmt(d, true)}, Premium feature"` : ""}>${fmt(d, true)}${locked ? lock : ""}</button>${on ? `<span class="meta soft" style="margin-left:8px">viewing</span>` : locked ? `<span class="meta soft" style="margin-left:8px">Premium</span>` : ""}</td>
-    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm">${esc(f.vote)}</td><td class="md">${esc(x.stance_label)}</td><td class="tnum r">${x.changed_count}</td></tr>`;
+    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm">${esc(f.vote)}</td><td class="md">${esc(x.stance_label)}</td></tr>`;
   }).join("");
   document.title = `Fed Decoded — FOMC statement of ${fmt(c.to_date)}`;
 }
