@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fed Decoded — FOMC statement comparison</title>
+<meta name="claude:search" content="Fed Decoded sets each FOMC statement against the one before it, word by word, with deleted wording struck through in red and added wording in green. A note beside every changed paragraph says what changed, what it means and why it matters. It looks like a newspaper page in Times type, with a decision box, a dovish-to-hawkish scale, an archive of past meetings and a glossary. Similar to a Fed statement tracker or redline comparison.">
+<style>
+@font-face{font-family:"EB Garamond";src:url(garamond-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+body{color-scheme:light;--paper:#fff;--ink:#141414;--soft:#616161;--hair:#d9d9d9;--panel:hsl(40 16% 96%);--del:hsl(355 68% 37%);--delt:hsl(355 74% 96%);--hl:hsl(355 80% 92%);--add:hsl(148 46% 26%);--addt:hsl(146 44% 93%)}
+body.dark{color-scheme:dark;--paper:#171717;--ink:#f0f0f0;--soft:#9e9e9e;--hair:#383838;--panel:hsl(40 6% 13%);--del:hsl(355 70% 70%);--delt:hsl(355 40% 19%);--hl:hsl(355 32% 25%);--add:hsl(148 40% 64%);--addt:hsl(148 28% 16%)}
+html{background:#fff}html.darkbg{background:#171717}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Times New Roman",Times,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+html{scroll-padding-top:96px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+.meta{font-size:14px;line-height:1.5}.read{font-size:17.5px;line-height:1.55}.lead{font-size:17.5px;line-height:1.55}.title{font-size:28px;line-height:1.2;font-weight:500;margin:0}
+.soft{color:var(--soft)}.b{font-weight:600}.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.ul{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}.ul:hover{color:var(--ink);text-decoration-color:var(--ink)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--hair)}
+.mast .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 0 12px}
+.mast .brand{display:flex;align-items:baseline;gap:14px}
+.logo{font-family:"EB Garamond","Times New Roman",Times,serif;font-weight:500;font-size:32px;line-height:1.1;letter-spacing:0;color:var(--ink)}
+.mast .right{display:flex;align-items:center;gap:16px}
+#theme{width:44px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--soft)}#theme:hover{color:var(--ink)}
+@media(max-width:639px){.mast .brand{flex-direction:column;gap:2px}}@media(max-width:767px){#stamp{display:none}}
+</style>
+<header class="mast">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><span class="logo">Fed Decoded</span><span class="meta soft sub">Every Fed statement, compared word by word and explained</span></div>
+   <div class="right meta soft"><span id="stamp" class="tnum"></span><button id="theme" type="button" aria-label="Switch theme"></button></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.metarow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-top:14px}
+.metarow div{display:flex;gap:20px}
+.headgrid{margin-top:10px;display:grid;gap:28px;border-bottom:1px solid var(--hair);padding-bottom:24px}
+@media(min-width:768px){.headgrid{grid-template-columns:minmax(0,1fr) 264px;gap:40px}}
+.sum{margin-top:12px;max-width:68ch;border-left:1px solid var(--ink);background:var(--panel);padding:12px 16px}
+.sum p{margin:0}
+aside.dec{border:1px solid var(--hair);align-self:start}
+aside.dec .hd{border-bottom:1px solid var(--hair);background:var(--panel);padding:6px 12px}
+aside.dec dl{margin:0;padding:0 12px}
+aside.dec dl div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--hair)}
+aside.dec dl div:last-child{border:0}
+aside.dec dd{margin:0;text-align:right}
+aside.dec p{margin:0;border-top:1px solid var(--hair);padding:8px 12px}
+.stance{display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:1px solid var(--hair);padding:20px 0 18px;text-align:center}
+.stance .verdict{color:var(--ink)}.stance .verdict.hawk{color:var(--del)}.stance .verdict.dove{color:var(--add)}
+.scale{position:relative;width:min(320px,100%);height:9px;margin-top:6px}
+.scale i{position:absolute;display:block}
+.scale .tr{left:0;right:0;top:4px;height:1px;background:var(--hair)}
+.scale .ct{left:50%;top:1px;width:1px;height:7px;background:var(--soft)}
+.scale .dt{top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink)}
+.scale-lab{display:flex;justify-content:space-between;width:min(320px,100%)}
+</style>
+<main class="wrap" id="top">
+ <div class="metarow meta soft">
+  <p id="against" style="margin:0"></p>
+  <button id="whybtn" class="ul" type="button" style="margin-left:auto">Why this exists</button>
+ </div>
+ <div class="headgrid">
+  <div>
+   <h1 class="title" id="h1"></h1>
+   <div class="sum"><p class="lead" id="summary"></p></div>
+   <p class="meta warn" style="margin:10px 0 0;max-width:544px"><span>For information only, not investment advice. Notes are AI-assisted readings of the Fed's wording, not forecasts, and may contain errors. Not affiliated with the Federal Reserve.</span></p>
+  </div>
+  <aside class="dec"><div class="hd meta b">Decision</div><dl id="dec"></dl><p class="meta soft" id="votedetail" hidden></p></aside>
+ </div>
+ <div class="stance">
+  <span class="meta soft" id="stancelbl">Stance against the previous statement</span>
+  <span class="read b verdict" id="pill"></span>
+  <div class="scale" aria-hidden="true"><i class="tr"></i><i class="ct"></i><i class="dt" id="mark"></i></div>
+  <div class="scale-lab meta soft"><span>Dovish</span><span>Hawkish</span></div>
+ </div>
+
+<style>
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.shead h2{margin:0}
+section{scroll-margin-top:96px}
+.sw{display:inline-block;width:10px;height:10px}
+.sw.d{background:var(--delt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--del) 40%,transparent)}
+.sw.a{background:var(--addt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--add) 40%,transparent)}
+.colhead{display:none;border-bottom:1px solid var(--hair);padding:8px 0;color:var(--soft)}
+.prow{display:grid;gap:14px;padding:24px 0;border-bottom:1px solid var(--hair)}
+.prow p{margin:0}
+.stmt{font-size:17.5px;line-height:1.55}
+.sec{margin-bottom:6px}
+.del{background:var(--delt);color:var(--del);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--del) 60%,transparent)}
+.ins{background:var(--addt);color:var(--add);font-weight:700}
+.dim{color:var(--soft)}
+.warn{color:var(--soft)}
+.term{cursor:help;border-bottom:1px dotted color-mix(in srgb,var(--ink) 40%,transparent);padding-bottom:1px}.term:hover{border-color:var(--ink)}
+.n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin:0 3px;vertical-align:3px;background:var(--ink);color:var(--paper);font:700 11px "EB Garamond","Times New Roman",Times,serif}
+.n.g{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--soft)}
+.note{font-family:"EB Garamond","Times New Roman",Times,Georgia,serif;display:flex;gap:12px;border-top:1px solid var(--ink);padding-top:12px;font-size:17.5px;line-height:1.55;color:color-mix(in srgb,var(--ink) 85%,transparent)}
+.note.g{border-color:var(--hair)}
+.note .n{flex:none;vertical-align:0;margin:2px 0 0}
+.note>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.note h4{margin:0;font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.tone{font-size:14px;font-weight:400;margin-left:8px;white-space:nowrap}
+.tone.hawkish{color:var(--del)}.tone.dovish{color:var(--add)}.tone.neutral{color:var(--soft)}
+.lbl{font-size:14px;line-height:1.5;font-weight:600;color:var(--soft);margin-bottom:2px}
+.q{color:var(--ink)}
+.vote{display:flex;gap:10px;font-size:14px;line-height:1.5;color:var(--soft)}
+@media(min-width:900px){
+ .colhead{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:56px}
+ .prow{grid-template-columns:minmax(0,1fr) 380px;column-gap:56px}
+ .note{border-top:0;border-left:1px solid var(--ink);padding:0 0 0 20px}
+ .note.g{border-color:var(--hair)}
+}
+</style>
+ <section id="changes" style="padding-top:28px">
+  <div class="shead"><h2 class="read b">Paragraph by paragraph</h2><span class="meta soft" id="changedmeta"></span></div>
+  <p class="meta soft" style="margin:0;padding:8px 0 14px">Left: the statement as the Fed wrote it, with wording cut since the last meeting struck through in <span style="color:var(--del)">red</span> and new wording in <span style="color:var(--add)">green</span>. Right: a numbered note beside each change. Quotes from the Fed are in quotation marks.</p>
+  <div class="colhead meta"><span id="colstmt"></span><span class="b">Notes · written by AI, checked against the text</span></div>
+  <div id="rows"></div>
+ </section>
+
+<style>
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{padding:6px 12px;font-weight:400;color:var(--soft);font-size:14px}
+thead tr{border-bottom:1px solid var(--ink);background:var(--panel)}
+td{padding:8px 12px;font-size:17.5px;line-height:1.55}
+tbody tr{border-bottom:1px solid var(--hair)}
+tbody tr:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on td:first-child{box-shadow:inset 2px 0 0 var(--ink)}
+.r{text-align:right}
+@media(max-width:639px){.sm{display:none}}@media(max-width:767px){.md{display:none}}
+.gl{margin:0;display:grid;column-gap:40px}
+@media(min-width:768px){.gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gl div{display:flex;gap:20px;border-bottom:1px solid var(--hair);padding:8px 0}
+.gl dt{width:120px;flex:none}.gl dd{margin:0;color:var(--soft)}
+</style>
+ <section id="archive" style="padding-top:36px">
+  <div class="shead"><h2 class="read b">Archive</h2><span class="meta soft" id="archmeta"></span></div>
+  <div class="tbl"><table>
+   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm">Vote</th><th class="md">Stance shift</th><th class="r">Changed</th></tr></thead>
+   <tbody id="arch"></tbody>
+  </table></div>
+ </section>
+
+ <section id="glossary" style="padding-top:36px">
+  <div class="shead"><h2 class="read b">Terms</h2><span class="meta soft" id="glmeta"></span></div>
+  <dl class="gl" id="gl"></dl>
+ </section>
+
+<style>
+#alerts{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid var(--ink);padding-top:16px;scroll-margin-top:96px}
+#alerts p{margin:0}
+#rem{display:flex;gap:8px}
+#rem input{height:44px;width:220px;border:1px solid var(--hair);background:transparent;padding:0 10px;font:16px "EB Garamond","Times New Roman",Times,serif;color:var(--ink);outline:none;border-radius:0}
+#rem input:focus{border-color:var(--ink)}
+.btn{height:44px;white-space:nowrap;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 12px;font-size:17.5px}.btn:hover{opacity:.85}
+</style>
+ <div id="alerts">
+  <div><p class="read b">One email when the next comparison is ready</p><p class="meta soft" style="margin-top:2px">The Fed publishes on a set calendar. We write after the statement lands.</p></div>
+  <div id="remwrap">
+   <form id="rem" novalidate><input id="email" type="email" placeholder="you@email.com" aria-label="Email address"><button class="btn" type="submit">Notify me</button></form>
+   <p class="meta" id="remerr" style="margin:6px 0 0;color:var(--del)" hidden></p>
+  </div>
+ </div>
+
+</main>
+
+<style>
+footer{margin-top:40px;border-top:1px solid var(--ink)}
+footer .a{display:flex;flex-direction:column;gap:16px;padding:24px 0 32px}
+footer .a p,footer .b p{margin:0}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .b{margin-top:24px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--hair);padding:12px 0 28px}
+@media(min-width:768px){footer .a{flex-direction:row;justify-content:space-between;align-items:flex-start}footer .links{justify-content:flex-end}footer .b{flex-direction:row;justify-content:space-between;align-items:baseline}}
+.pop{position:absolute;z-index:50;width:280px;max-width:calc(100vw - 24px);border:1px solid var(--ink);background:var(--paper);padding:16px}
+.pop p{margin:6px 0 0;color:color-mix(in srgb,var(--ink) 85%,transparent)}
+dialog{border:1px solid var(--hair);background:var(--paper);color:var(--ink);padding:24px;width:min(480px,calc(100vw - 24px));border-radius:0}
+#why .read{font-size:16px;line-height:1.55}#why .title{font-size:24px}#why em{font-style:italic;font-weight:600;color:var(--ink)}#why .read+.read{margin-top:10px!important}#why .btn{font-size:15px;min-height:0;height:auto;padding:7px 16px}
+dialog::backdrop{background:rgb(0 0 0 / .5)}
+.shot{margin-top:8px;border:1px solid #141414;background:#fff;color:#000;padding:28px}
+.shot p,.shot h3{margin:0}
+#shotimg{display:block;width:100%;margin-top:12px;border:1px solid var(--hair)}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="a">
+   <p class="meta soft" style="max-width:80ch">Fed Decoded is an independent reading of Federal Reserve statements and is not affiliated with the Federal Reserve System. It is not investment, legal or tax advice, and not a recommendation to buy or sell anything. Notes are AI-assisted interpretations, not forecasts, and may contain errors. Statement text is the Federal Reserve's, reproduced for comparison. Provided as is; markets involve risk, including loss of principal.</p>
+   <div class="links meta">
+    <a class="ul" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noreferrer">FOMC calendar</a>
+    <a class="ul" href="https://www.federalreserve.gov/monetarypolicy/materials/" target="_blank" rel="noreferrer">Source releases</a>
+   </div>
+  </div>
+ </div>
+</footer>
+
+<dialog id="why" aria-labelledby="whyt" style="width:min(600px,calc(100vw - 24px))">
+ <p class="meta soft" style="margin:0">About Fed Decoded</p>
+ <h2 class="title" id="whyt" style="margin-top:4px">Why this exists</h2>
+ <p class="read" style="margin:12px 0 0">Eight times a year, the Federal Reserve decides what it costs banks to borrow money overnight. <em>The effects reach much further.</em> Credit card rates follow almost directly. Car loans, savings rates and mortgages feel the pull.</p>
+ <p class="read" style="margin:12px 0 0">It also changes where money wants to go. When safe cash pays more, taking a risk has to pay better. <em>That matters a lot for bets on the future, like AI.</em> Much of what investors pay for AI stocks rests on growth still years away, so a surprise from the Fed can move them within minutes. Private deals feel it too, from how much a startup can raise to what it costs to borrow for a data center or a buyout.</p>
+ <p class="read" style="margin:12px 0 0">The Fed explains each decision in a short statement. Markets study every one of them, because <em>a single changed phrase can hint at what comes next</em>. Fed Decoded sets each statement beside the last, marks what changed and explains why it matters in plain English.</p>
+ <button class="btn" id="whyclose" type="button" style="margin-top:20px">Close</button>
+</dialog>
+
+<dialog id="pay" aria-labelledby="payt">
+ <div id="pay1">
+  <p class="meta soft" style="margin:0">Fed Decoded Premium</p>
+  <h2 class="title" id="payt" style="margin-top:4px">This is a Premium feature</h2>
+  <p class="read" style="margin:12px 0 0">The latest comparison is free. Premium opens every earlier meeting in the archive, word by word, with its notes.</p>
+  <ul class="read" style="margin:12px 0 0;padding-left:18px">
+   <li>Every past FOMC statement comparison</li>
+   <li>Notes on each changed paragraph</li>
+   <li>The stance shift across meetings</li>
+  </ul>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn" id="upgrade" type="button">Upgrade to Premium</button><button class="btn" data-closepay type="button" style="background:transparent;color:var(--ink)">Not now</button></div>
+ </div>
+ <div id="pay2" hidden>
+  <p class="meta soft" style="margin:0">Checkout</p>
+  <h2 class="title" style="margin-top:4px">Payments are still being built</h2>
+  <p class="read" style="margin:12px 0 0">Thank you for your interest in Fed Decoded Premium. Leave your email and we will tell you when it opens.</p>
+  <form id="wait" novalidate style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><input id="waitemail" type="email" placeholder="you@email.com" aria-label="Email address" style="height:44px;flex:1 1 200px;border:1px solid var(--hair);background:transparent;padding:0 10px;font:16px 'EB Garamond','Times New Roman',Times,serif;color:var(--ink);border-radius:0"><button class="btn" type="submit">Join the waitlist</button></form>
+  <p class="meta" id="waiterr" style="margin:6px 0 0;color:var(--del)" hidden></p>
+  <button class="meta soft ul" data-closepay type="button" style="margin-top:16px">Back to the latest statement</button>
+ </div>
+ <div id="pay3" hidden>
+  <h2 class="title">You're on the list</h2>
+  <p class="read" style="margin:12px 0 0">Thanks. We'll write once Premium is ready.</p>
+  <button class="btn" data-closepay type="button" style="margin-top:20px">Close</button>
+ </div>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+ <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="lead" id="dlgt" style="margin:0;font-weight:400">Save as image</h2><button class="meta soft ul" id="close" type="button">Close</button></div>
+ <p class="meta soft" style="margin:4px 0 0">The decision and the summary as a single image.</p>
+ <div class="shot" id="shot"></div>
+ <img id="shotimg" alt="Image of the decision and summary" hidden>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px">
+  <button class="btn" id="mkimg" type="button">Make image</button><button class="btn" id="copy" type="button" style="background:transparent;color:var(--ink)">Copy text</button>
+  <span class="meta soft" id="dlgnote"></span>
+ </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+{
+const D = FL_DATA, S = D.statements, dates = Object.keys(S).sort();
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmt = (iso, short) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: short ? "short" : "long", day: "numeric", year: "numeric" });
+const stamp = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString("en-US", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" })} · ${d.toLocaleTimeString("en-US", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false })} UTC`; };
+const srcUrl = (iso) => `https://www.federalreserve.gov/newsevents/pressreleases/monetary${iso.replace(/-/g, "")}a.htm`;
+const stanceLabel = (s) => (s >= 40 ? "Much more hawkish" : s >= 12 ? "More hawkish" : s <= -40 ? "Much more dovish" : s <= -12 ? "More dovish" : "Unchanged");
+
+const facts = Object.fromEntries(dates.map((d) => [d, FL.extractFacts(S[d])]));
+const paras = (d) => S[d].map((t) => ({ label: FL.labelParagraph(t), text: t }));
+const comps = {};
+for (let i = 1; i < dates.length; i += 1) {
+  const from = dates[i - 1], to = dates[i], a = D.analysis[to] || { cards: {} };
+  const ps = FL.alignParagraphs(paras(from), paras(to)).map((p) => ({ ...p, ...(a.cards[p.n] || {}) }));
+  comps[to] = { from_date: from, to_date: to, paragraphs: ps, summary: a.summary || "", stance_score: a.stance_score ?? 0, stance_label: stanceLabel(a.stance_score ?? 0), changed_count: ps.filter((p) => p.status !== "unchanged").length };
+}
+const order = Object.keys(comps).sort().reverse();
+
+// Redline: the app's diff, shown as one merged paragraph (cut and new words in place).
+function redline(fromText, toText, terms) {
+  const tokens = FL.diffWords(fromText, toText);
+  if (!tokens.length) return "";
+  const text = tokens.map((t) => t.t).join(" "), kinds = [];
+  tokens.forEach((t, i) => { if (i) kinds.push(t.k === tokens[i - 1].k ? t.k : "same"); for (let c = 0; c < t.t.length; c += 1) kinds.push(t.k); });
+  const segs = FL.findTerms(text, terms || []);
+  let off = 0, html = "";
+  segs.forEach((seg) => {
+    const start = off; off += seg.text.length;
+    let runs = "", i = 0;
+    while (i < seg.text.length) {
+      const k = kinds[start + i] || "same"; let j = i;
+      while (j < seg.text.length && (kinds[start + j] || "same") === k) j += 1;
+      const cls = k === "del" ? "del" : k === "ins" ? "ins" : "";
+      runs += cls ? `<span class="${cls}">${esc(seg.text.slice(i, j))}</span>` : esc(seg.text.slice(i, j));
+      i = j;
+    }
+    html += seg.term ? `<span class="term" role="button" tabindex="0" data-term="${esc(seg.term.id)}">${runs}</span>` : runs;
+  });
+  return html;
+}
+// Quotes from the statement inside a note are set in the statement's typeface.
+const quoted = (t) => String(t || "").split(/"([^"]+)"/).map((x, i) => (i % 2 ? `<span class="q">“${esc(x)}”</span>` : esc(x))).join("");
+
+const statusWord = { changed: "", added: " · added", removed: " · removed", moved: " · moved", unchanged: " · no change" };
+const toneWord = { hawkish: "Hawkish", dovish: "Dovish", neutral: "Neutral" };
+
+function row(p, num) {
+  const grey = p.status === "unchanged";
+  const mark = num ? `<span class="n${grey ? " g" : ""}">${num}</span>` : "";
+  const body = p.status === "added" ? `<span class="ins">${esc(p.to_text)}</span>`
+    : p.status === "removed" ? `<span class="del">${esc(p.from_text)}</span>`
+    : grey ? esc(p.to_text) : redline(p.from_text, p.to_text, D.glossary);
+  const label = `<div class="meta sec" style="color:${p.status === "removed" ? "var(--del)" : "var(--soft)"}">§${p.n} ${esc(p.section)}${statusWord[p.status] || ""}</div>`;
+  const left = `<div>${label}<p class="stmt">${body}${mark}</p></div>`;
+  if (!p.headline) return `<article class="prow">${left}<div class="note g meta soft" style="align-items:center">${grey ? "No change" : "No note on this paragraph."}</div></article>`;
+  const part = (l, v) => (v ? `<div><div class="lbl">${l}</div>${quoted(v)}</div>` : "");
+  const tone = grey ? "No change" : toneWord[p.tone] || "Neutral";
+  return `<article class="prow" id="change-${p.n}">${left}
+  <div class="note${grey ? " g" : ""}"><span class="n${grey ? " g" : ""}">${num}</span><div>
+   <h4>${quoted(p.headline)}<span class="tone ${grey ? "neutral" : esc(p.tone)}">● ${tone}</span></h4>
+   ${part("What changed", p.what_changed)}${part("What it means", p.plain_meaning)}${part("Why it matters", p.why_it_matters)}
+   <div class="vote" data-vote><span>Accurate?</span><button class="ul" data-v="yes">Yes</button><button class="ul" data-v="no">No</button></div>
+  </div></div></article>`;
+}
+
+let current = null;
+function render(date) {
+  const c = comps[date] || comps[order[0]];
+  current = c;
+  const m = facts[c.to_date], prev = facts[c.from_date], ps = c.paragraphs;
+  $("against").textContent = `Compared with the statement of ${fmt(c.from_date)}`;
+  $("h1").textContent = `FOMC statement of ${fmt(c.to_date)}`;
+  $("summary").textContent = c.summary;
+  $("dec").innerHTML = [["Decision", m.decision_label], ["Target range", m.rate_range], ["Vote", m.vote], ["Previous decision", prev.decision_label]]
+    .filter(([, v]) => v).map(([l, v]) => `<div><dt class="meta soft">${l}</dt><dd class="tnum read">${esc(v)}</dd></div>`).join("");
+  $("votedetail").hidden = !m.vote_detail; $("votedetail").textContent = m.vote_detail;
+  const hawk = /hawkish/i.test(c.stance_label), dove = /dovish/i.test(c.stance_label);
+  const pill = $("pill"); pill.textContent = c.stance_label;
+  pill.className = `read b verdict ${hawk ? "hawk" : dove ? "dove" : ""}`;
+  $("mark").style.left = `${((Math.max(-100, Math.min(100, c.stance_score)) + 100) / 200) * 100}%`;
+  $("stancelbl").textContent = `Stance against the ${fmt(c.from_date)} statement`;
+  $("changedmeta").textContent = `${c.changed_count} of ${ps.length} paragraphs differ`;
+  let k = 0;
+  $("rows").innerHTML = ps.map((p) => row(p, p.headline ? (k += 1) : 0)).join("");
+  $("colstmt").textContent = `FOMC statement · ${fmt(c.to_date)} · vs. ${fmt(c.from_date)}`;
+  $("arch").innerHTML = order.map((d) => {
+    const x = comps[d], f = facts[d], on = d === c.to_date;
+    const locked = !isPremium && d !== order[0];
+    const lock = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px;vertical-align:-1px"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+    return `<tr class="${on ? "on" : ""}${locked ? " lockrow" : ""}"><td><button class="ul tnum read" data-date="${d}"${locked ? ` aria-label="${fmt(d, true)}, Premium feature"` : ""}>${fmt(d, true)}${locked ? lock : ""}</button>${on ? `<span class="meta soft" style="margin-left:8px">viewing</span>` : locked ? `<span class="meta soft" style="margin-left:8px">Premium</span>` : ""}</td>
+    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm">${esc(f.vote)}</td><td class="md">${esc(x.stance_label)}</td><td class="tnum r">${x.changed_count}</td></tr>`;
+  }).join("");
+  document.title = `Fed Decoded — FOMC statement of ${fmt(c.to_date)}`;
+}
+
+$("archmeta").textContent = `${order.length} comparisons on file`;
+$("glmeta").textContent = `${D.glossary.length} definitions`;
+$("gl").innerHTML = D.glossary.map((t) => `<div><dt class="read b">${esc(t.term)}</dt><dd class="read">${esc(t.definition)}</dd></div>`).join("");
+$("stamp").textContent = `Updated ${stamp(D.updated)}`;
+
+// Routing: #meeting-YYYY-MM-DD picks a comparison.
+// Free readers see the latest comparison only; older ones are a Premium feature (payments not built yet).
+let isPremium = false;
+const fromHash = () => { const m = location.hash.match(/^#meeting-(\d{4}-\d{2}-\d{2})$/); return m && comps[m[1]] ? m[1] : order[0]; };
+function route() {
+  const d = fromHash();
+  if (!isPremium && d !== order[0]) { history.replaceState(null, "", location.pathname + location.search); render(order[0]); openPay(); return; }
+  render(d);
+}
+function openPay() {
+  $("pay1").hidden = false; $("pay2").hidden = true; $("pay3").hidden = true;
+  $("pay").showModal();
+}
+route();
+addEventListener("hashchange", () => { route(); scrollTo({ top: 0 }); });
+
+// Theme toggle, remembered like the original. The page keeps its own setting on <body>,
+// so the viewer frame's theme only sets the starting point.
+const root = document.documentElement, body = document.body;
+let saved = null;
+try { saved = localStorage.getItem("fed-theme"); } catch (e) {}
+const hostDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const moon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>`;
+const sun = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+function applyTheme(dark) {
+  body.classList.toggle("dark", dark); root.classList.toggle("darkbg", dark);
+  $("theme").innerHTML = dark ? sun : moon;
+  $("theme").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+applyTheme(saved ? saved === "dark" : hostDark());
+$("theme").addEventListener("click", () => {
+  const dark = !body.classList.contains("dark");
+  saved = dark ? "dark" : "light";
+  try { localStorage.setItem("fed-theme", saved); } catch (e) {}
+  applyTheme(dark);
+});
+const follow = () => { if (!saved) applyTheme(hostDark()); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", follow);
+new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+// Section nav.
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => $(b.dataset.go).scrollIntoView({ behavior: "smooth" })));
+
+// Clicks inside the page: archive rows, feedback, glossary popovers.
+let pop = null;
+const closePop = () => { pop?.remove(); pop = null; };
+function openPop(el) {
+  closePop();
+  const t = D.glossary.find((g) => g.id === el.dataset.term); if (!t) return;
+  pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("role", "dialog");
+  pop.innerHTML = `<div class="meta b">${esc(t.term)}</div><p class="read">${esc(t.definition)}</p>`;
+  document.body.appendChild(pop);
+  const r = el.getBoundingClientRect();
+  pop.style.top = `${r.bottom + scrollY + 6}px`;
+  pop.style.left = `${Math.min(r.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 12)}px`;
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-date]"); if (d) { if (!isPremium && d.dataset.date !== order[0]) { openPay(); return; } location.hash = d.dataset.date === order[0] ? "" : `meeting-${d.dataset.date}`; return; }
+  const v = e.target.closest("[data-v]"); if (v) { v.closest("[data-vote]").innerHTML = "<span>Thanks.</span>"; return; }
+  const t = e.target.closest("[data-term]"); if (t) { pop && pop.dataset.for === t.dataset.term ? closePop() : (openPop(t), pop.dataset.for = t.dataset.term); return; }
+  if (!e.target.closest(".pop")) closePop();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePop();
+  const t = e.target.closest?.("[data-term]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPop(t); pop.dataset.for = t.dataset.term; }
+});
+
+// Reminder signup: validates like the original; with no backend it keeps the address in this browser.
+$("rem").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), err = $("remerr");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "That address looks incomplete."; err.hidden = false; return; }
+  try { localStorage.setItem("fed-reminder", email); } catch (x) {}
+  $("remwrap").innerHTML = `<p class="read" style="margin:0">Noted in this browser. This copy can't send email yet.</p>`;
+});
+
+// Share card: a picture you can right-click or long-press to save (the frame blocks downloads).
+const topChange = () => current.paragraphs.find((p) => p.status !== "unchanged" && p.headline);
+function fillShot() {
+  const c = current, m = facts[c.to_date], tc = topChange();
+  $("shot").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:8px"><span class="meta b">Fed Decoded</span><span class="meta" style="color:#555">${fmt(c.to_date)}</span></div>
+  <h3 class="lead" style="margin-top:16px;font-weight:400">${esc(c.summary)}</h3>
+  <div class="meta" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 20px;color:#333"><span>${esc(m.decision_label)}</span><span>${esc(m.rate_range)}</span><span>Vote ${esc(m.vote)}</span></div>
+  ${tc ? `<div style="margin-top:20px;border-top:1px solid #ddd;padding-top:16px"><div class="meta" style="color:#555">Change · §${tc.n} ${esc(tc.section)}</div><p class="read b" style="margin-top:8px">${esc(tc.headline)}</p><p class="read" style="margin-top:8px;color:#444">${esc(tc.plain_meaning)}</p></div>` : ""}
+  <p class="meta" style="margin-top:16px;border-top:1px solid #ddd;padding-top:10px;color:#777">For information only. Not investment advice. Fed Decoded is not affiliated with the Federal Reserve System; the note is an interpretation of wording.</p>`;
+  $("shotimg").hidden = true; $("shot").hidden = false; $("dlgnote").textContent = "";
+}
+$("share")?.addEventListener("click", () => { fillShot(); $("dlg").showModal(); });
+$("close").addEventListener("click", () => $("dlg").close());
+$("copy").addEventListener("click", async () => {
+  const c = current, m = facts[c.to_date], tc = topChange();
+  const text = `Fed Decoded · ${fmt(c.to_date)}\n${c.summary}\n${m.decision_label} · ${m.rate_range} · Vote ${m.vote}${tc ? `\n\n${tc.headline}: ${tc.plain_meaning}` : ""}\n\nFor information only. Not investment advice.`;
+  try { await navigator.clipboard.writeText(text); $("dlgnote").textContent = "Copied."; } catch (x) { $("dlgnote").textContent = "Copy was blocked here."; }
+});
+$("mkimg").addEventListener("click", () => {
+  $("dlgnote").textContent = "Preparing image…";
+  const go = () => window.html2canvas($("shot"), { backgroundColor: "#FFFFFF", scale: 2 }).then((cv) => {
+    $("shotimg").src = cv.toDataURL("image/png"); $("shotimg").hidden = false; $("shot").hidden = true;
+    $("dlgnote").textContent = "Right-click or long-press the image to save it.";
+  }).catch(() => { $("dlgnote").textContent = "Could not make the image here."; });
+  if (window.html2canvas) return go();
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+  s.onload = go; s.onerror = () => { $("dlgnote").textContent = "Could not load the image tool."; };
+  document.head.appendChild(s);
+});
+
+$("upgrade").addEventListener("click", () => { $("pay1").hidden = true; $("pay2").hidden = false; });
+$("whybtn").addEventListener("click", () => $("why").showModal());
+$("whyclose").addEventListener("click", () => $("why").close());
+document.querySelectorAll("[data-closepay]").forEach((b) => b.addEventListener("click", () => $("pay").close()));
+$("wait").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("waitemail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $("waiterr").textContent = "That address looks incomplete."; $("waiterr").hidden = false; return; }
+  try { localStorage.setItem("fed-premium-waitlist", v); } catch (x) {}
+  $("pay2").hidden = true; $("pay3").hidden = false;
+});
+
+addEventListener("claude:export", (e) => e.detail?.setRows?.("#rows", current.paragraphs.map((p) => ({ "§": p.n, Section: p.section, Status: p.status, Previous: p.from_text, Current: p.to_text, Note: p.headline || "", "What it means": p.plain_meaning || "" }))));
+}
+</script>
+</body>
+</html>
