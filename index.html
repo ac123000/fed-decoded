@@ -137,7 +137,7 @@ section{scroll-margin-top:96px}
 
 <style>
 .tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}td,th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 th{padding:6px 12px;font-weight:400;color:var(--soft);font-size:14px}
 thead tr{border-bottom:1px solid var(--ink);background:var(--panel)}
 td{padding:8px 12px;font-size:17.5px;line-height:1.55}
@@ -152,9 +152,10 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
 .gl dt{width:120px;flex:none}.gl dd{margin:0;color:var(--soft)}
 </style>
  <section id="archive" style="padding-top:36px">
-  <div class="shead"><h2 class="read b">Archive</h2><span class="meta soft" id="archmeta"></span></div>
+  <div class="shead"><h2 class="read b">Archive</h2></div>
   <div class="tbl"><table>
-   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm">Vote</th><th class="md">Stance shift</th></tr></thead>
+   <colgroup><col style="width:30%"><col style="width:24%"><col class="sm" style="width:18%"><col class="sm" style="width:10%"><col class="md" style="width:18%"></colgroup>
+   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm r">Vote</th><th class="md r">Stance shift</th></tr></thead>
    <tbody id="arch"></tbody>
   </table></div>
  </section>
@@ -350,12 +351,11 @@ function render(date) {
     const locked = !isPremium && d !== order[0];
     const lock = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px;vertical-align:-1px"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
     return `<tr class="${on ? "on" : ""}${locked ? " lockrow" : ""}"><td><button class="ul tnum read" data-date="${d}"${locked ? ` aria-label="${fmt(d, true)}, Premium feature"` : ""}>${fmt(d, true)}${locked ? lock : ""}</button>${on ? `<span class="meta soft" style="margin-left:8px">viewing</span>` : locked ? `<span class="meta soft" style="margin-left:8px">Premium</span>` : ""}</td>
-    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm">${esc(f.vote)}</td><td class="md">${esc(x.stance_label)}</td></tr>`;
+    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm r">${esc(f.vote)}</td><td class="md r">${esc(x.stance_label)}</td></tr>`;
   }).join("");
   document.title = `Fed Decoded — FOMC statement of ${fmt(c.to_date)}`;
 }
 
-$("archmeta").textContent = `${order.length} comparisons on file`;
 $("glmeta").textContent = `${D.glossary.length} definitions`;
 $("gl").innerHTML = D.glossary.map((t) => `<div><dt class="read b">${esc(t.term)}</dt><dd class="read">${esc(t.definition)}</dd></div>`).join("");
 $("stamp").textContent = `Updated ${stamp(D.updated)}`;
