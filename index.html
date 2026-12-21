@@ -149,7 +149,7 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
 .gl{margin:0;display:grid;column-gap:40px}
 @media(min-width:768px){.gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .gl div{display:flex;gap:20px;border-bottom:1px solid var(--hair);padding:8px 0}
-.gl dt{width:120px;flex:none}.gl dd{margin:0;color:var(--soft)}
+.gl dt{width:120px;flex:none}.gl div:last-child{border-bottom:none}@media(min-width:768px){.gl div:nth-last-child(2):nth-child(odd){border-bottom:none}}.gl dd{margin:0;color:var(--soft)}
 </style>
  <section id="archive" style="padding-top:36px">
   <div class="shead"><h2 class="read b">Archive</h2></div>
@@ -166,7 +166,7 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
  </section>
 
 <style>
-#alerts{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;scroll-margin-top:96px}
+#alerts{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid var(--ink);padding-top:16px;scroll-margin-top:96px}
 #alerts p{margin:0}
 #rem{display:flex;gap:8px}
 #rem input{height:44px;width:220px;border:1px solid var(--hair);background:transparent;padding:0 10px;font:16px "EB Garamond","Times New Roman",Times,serif;color:var(--ink);outline:none;border-radius:0}
