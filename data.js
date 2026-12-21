@@ -405,7 +405,7 @@ const FL_DATA = {
   {
    "id": "t1",
    "term": "Federal funds rate",
-   "definition": "The overnight rate banks charge each other. The Fed sets a target range for it, and short-term borrowing costs, such as credit card and adjustable loan rates, move closely with it.",
+   "definition": "The interest rate banks charge each other for overnight loans. The Fed sets a target range for it, and short-term borrowing costs, such as credit card and adjustable loan rates, move closely with it.",
    "aliases": [
     "federal funds rate"
    ]
@@ -421,7 +421,7 @@ const FL_DATA = {
   {
    "id": "t3",
    "term": "Dual mandate",
-   "definition": "The two goals Congress set for the Fed: maximum employment and stable prices.",
+   "definition": "The goals Congress set for the Fed: maximum employment and stable prices. The law also names moderate long-term interest rates, which usually follow from the first two.",
    "aliases": [
     "dual mandate",
     "maximum employment"
@@ -430,7 +430,7 @@ const FL_DATA = {
   {
    "id": "t4",
    "term": "Ample reserves",
-   "definition": "How the Fed runs money markets: banks hold plenty of reserves and the Fed steers rates with what it pays on them. Not a signal about rate moves.",
+   "definition": "How the Fed controls short-term rates: banks hold plenty of reserves, and the Fed steers rates mainly through the interest it pays on them. Not a signal about rate moves.",
    "aliases": [
     "ample reserves",
     "ample supply of reserves",
@@ -440,7 +440,7 @@ const FL_DATA = {
   {
    "id": "t5",
    "term": "Percentage point",
-   "definition": "A move in a rate itself, not a percent of it. 1/4 percentage point is 25 basis points.",
+   "definition": "A change in the rate itself. Going from 4% to 4.25% is a rise of 1/4 percentage point, or 25 basis points, not a 6.25% rise.",
    "aliases": [
     "percentage point"
    ]
@@ -448,7 +448,7 @@ const FL_DATA = {
   {
    "id": "t6",
    "term": "Easing bias",
-   "definition": "Wording that leans toward lowering rates next, such as the line on \"additional adjustments\".",
+   "definition": "Wording that leans toward lowering rates next, such as the line on “additional adjustments”.",
    "aliases": [
     "easing bias",
     "additional adjustments"
@@ -475,7 +475,7 @@ const FL_DATA = {
   {
    "id": "t9",
    "term": "Dissent",
-   "definition": "A vote against the decision. A dissent for a hike leans hawkish; one for a cut leans dovish.",
+   "definition": "A vote against the decision or the statement’s wording. A dissent for a hike leans hawkish; one for a cut leans dovish.",
    "aliases": [
     "voting against"
    ]
@@ -483,7 +483,7 @@ const FL_DATA = {
   {
    "id": "t10",
    "term": "Treasury bills",
-   "definition": "Short-term government debt. The Fed buys them to keep bank reserves ample; it is technical, not stimulus.",
+   "definition": "Short-term government debt. The Fed buys them to keep bank reserves ample, and describes these purchases as technical, not stimulus.",
    "aliases": [
     "shorter-term treasury securities"
    ]
@@ -491,7 +491,7 @@ const FL_DATA = {
   {
    "id": "t11",
    "term": "Productivity",
-   "definition": "Output per hour worked. Strong productivity lets the economy grow faster with less inflation.",
+   "definition": "Output per hour worked. Strong productivity lets the economy grow faster without adding to inflation.",
    "aliases": [
     "productivity growth"
    ]
@@ -499,7 +499,7 @@ const FL_DATA = {
   {
    "id": "t12",
    "term": "Supply shock",
-   "definition": "A sudden hit to supply, such as an energy disruption, that pushes prices up.",
+   "definition": "A sudden disruption to supply, such as an energy shortage, that raises prices and can slow growth at the same time.",
    "aliases": [
     "supply shocks"
    ]
@@ -507,7 +507,7 @@ const FL_DATA = {
   {
    "id": "t13",
    "term": "Balance of risks",
-   "definition": "Whether the bigger danger is too much inflation or too little employment.",
+   "definition": "Whether the Fed sees the bigger danger as inflation running too high or employment falling too low.",
    "aliases": [
     "balance of risks"
    ]
