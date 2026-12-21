@@ -428,30 +428,11 @@ const FL_DATA = {
    ]
   },
   {
-   "id": "t4",
-   "term": "Ample reserves",
-   "definition": "The Fed keeps plenty of cash in the banking system and steers rates by setting what it pays banks on that cash. A technical setting, not a hint about rate moves.",
-   "aliases": [
-    "ample reserves",
-    "ample supply of reserves",
-    "ample levels"
-   ]
-  },
-  {
    "id": "t5",
    "term": "Percentage point",
    "definition": "A change in the rate itself. Going from 4% to 4.25% is a quarter of a percentage point, also called 25 basis points.",
    "aliases": [
     "percentage point"
-   ]
-  },
-  {
-   "id": "t6",
-   "term": "Easing bias",
-   "definition": "Wording that hints the Fed’s next move is more likely a cut, such as the line on “additional adjustments”.",
-   "aliases": [
-    "easing bias",
-    "additional adjustments"
    ]
   },
   {
@@ -470,14 +451,6 @@ const FL_DATA = {
     "2 percent goal",
     "2 percent objective",
     "rate of 2 percent"
-   ]
-  },
-  {
-   "id": "t9",
-   "term": "Dissent",
-   "definition": "A vote against the decision or the statement. A dissent for a hike leans hawkish; one for a cut leans dovish.",
-   "aliases": [
-    "voting against"
    ]
   },
   {
@@ -502,14 +475,6 @@ const FL_DATA = {
    "definition": "A sudden disruption, such as an energy shortage, that pushes prices up and can slow the economy at the same time.",
    "aliases": [
     "supply shocks"
-   ]
-  },
-  {
-   "id": "t13",
-   "term": "Balance of risks",
-   "definition": "Which worries the Fed more right now: inflation running too high, or jobs being lost.",
-   "aliases": [
-    "balance of risks"
    ]
   },
   {
