@@ -40,6 +40,7 @@ a{color:inherit}
 #theme{width:44px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--soft)}#theme:hover{color:var(--ink)}
 @media(max-width:639px){.mast .brand{flex-direction:column;gap:2px}}@media(max-width:767px){#stamp{display:none}}
 </style>
+<div class="beta meta">Beta: the AI model behind these notes is still being tuned, so notes may change.</div>
 <header class="mast">
  <div class="wrap">
   <div class="top">
@@ -51,6 +52,7 @@ a{color:inherit}
 
 <style>
 @media(max-width:639px){#whybtn{margin-left:0!important}}
+.beta{background:var(--panel);color:var(--soft);text-align:center;padding:6px 16px;border-bottom:1px solid var(--hair)}
 .metarow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-top:14px}
 .metarow div{display:flex;gap:20px}
 .headgrid{margin-top:10px;display:grid;gap:28px;padding-bottom:8px}
@@ -378,7 +380,7 @@ $("stamp").textContent = `Updated ${stamp(D.updated)}`;
 
 // Routing: #meeting-YYYY-MM-DD picks a comparison.
 // Free readers see the latest comparison only; older ones are a Premium feature (payments not built yet).
-let isPremium = false;
+let isPremium = true; // TEMP: unlocked while the model is being tuned
 const fromHash = () => { const m = location.hash.match(/^#meeting-(\d{4}-\d{2}-\d{2})$/); return m && comps[m[1]] ? m[1] : order[0]; };
 function route() {
   const d = fromHash();
