@@ -79,6 +79,16 @@ async function main() {
       fs.writeFileSync(path.join(ROOT, "reviews", `${d}.json`), JSON.stringify({ date: d, compared_with: cmp.fromDate, ...result, analysis: undefined }, null, 1) + "\n");
     }
     if (result.ok) {
+      // Keep the version being replaced, so old and new notes can be compared later.
+      if (data.analysis[d] && !DRY) {
+        const old = data.analysis[d];
+        data.history = data.history || {};
+        (data.history[d] = data.history[d] || []).push({
+          replaced_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+          source: old.review ? `agent (writer ${old.review.writer || "?"}, reviewer ${old.review.reviewer || "?"}, ${old.review.rounds} round(s))` : "hand-written",
+          analysis: old,
+        });
+      }
       data.analysis[d] = result.analysis;
       changed = true;
       console.log(`  Approved after ${result.analysis.review.rounds} round(s).`);

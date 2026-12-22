@@ -118,33 +118,8 @@ const FL_DATA = {
      "overreach": 5,
      "clarity": 5
     },
-    "writer": [
-     "gemini-3.8-flash",
-     "gemini-3.7-flash",
-     "gemini-3.6-flash",
-     "gemini-3.5-flash",
-     "gemini-2.5-flash",
-     "gemini-3-flash-preview",
-     "gemini-3.5-flash-lite",
-     "gemini-3.1-flash-lite-preview",
-     "gemini-3.1-flash-lite",
-     "gemini-2.5-flash-lite"
-    ],
-    "reviewer": [
-     "gemini-3.1-pro-preview",
-     "gemini-3.1-pro-preview-customtools",
-     "gemini-2.5-pro",
-     "gemini-3.8-flash",
-     "gemini-3.7-flash",
-     "gemini-3.6-flash",
-     "gemini-3.5-flash",
-     "gemini-2.5-flash",
-     "gemini-3-flash-preview",
-     "gemini-3.5-flash-lite",
-     "gemini-3.1-flash-lite-preview",
-     "gemini-3.1-flash-lite",
-     "gemini-2.5-flash-lite"
-    ]
+    "writer": "not recorded (older run)",
+    "reviewer": "not recorded (older run)"
    }
   },
   "2026-03-18": {
@@ -523,5 +498,59 @@ const FL_DATA = {
    ]
   }
  ],
- "updated": "2026-12-22T21:27:03Z"
+ "updated": "2026-12-22T21:27:03Z",
+ "history": {
+  "2026-01-28": [
+   {
+    "replaced_at": "2026-12-22T21:27:03Z",
+    "source": "hand-written",
+    "analysis": {
+     "summary": "Rates held at 3.50% to 3.75% after December’s cut, with a brighter read on growth and no mention of rising risks to employment.",
+     "stance_score": 25,
+     "cards": {
+      "1": {
+       "headline": "Growth upgraded to \"solid\"; job market steadier",
+       "what_changed": "\"Expanding at a moderate pace\" becomes \"a solid pace\". \"Job gains have slowed this year, and the unemployment rate has edged up\" becomes \"Job gains have remained low, and the unemployment rate has shown some signs of stabilization\". Inflation \"has moved up\" is dropped; it still \"remains somewhat elevated\".",
+       "plain_meaning": "In December the Fed described a cooling job market and cut. Now it sees faster growth and an unemployment rate that has stopped rising. Inflation is still above target but no longer described as rising.",
+       "why_it_matters": "December’s cut was justified by weakness in jobs. With that worry fading, the case for another cut soon is weaker. Two-year Treasury yields, which track expectations for the Fed’s next few moves, tend to rise on language like this.",
+       "tone": "hawkish",
+       "confidence": "high"
+      },
+      "2": {
+       "headline": "Rising risk to jobs no longer flagged",
+       "what_changed": "Removed: \"and judges that downside risks to employment rose in recent months\".",
+       "plain_meaning": "In December the Fed singled out a weaker job market as the main risk. That judgment is gone; the Committee is back to being \"attentive to the risks to both sides of its dual mandate\" without a tilt.",
+       "why_it_matters": "Without that tilt, the statement no longer leans toward cutting. Traders watch this sentence more closely than almost any other to judge whether an easing cycle is still running.",
+       "tone": "hawkish",
+       "confidence": "high"
+      },
+      "3": {
+       "headline": "Cuts paused at 3.50%–3.75%",
+       "what_changed": "\"Lower the target range … by 1/4 percentage point to 3-1/2 to 3-3/4 percent\" becomes \"maintain the target range … at 3-1/2 to 3-3/4 percent\". \"In light of the shift in the balance of risks\" is dropped.",
+       "plain_meaning": "After cutting in December, the Fed held. The reason it gave for that cut, a shift in the balance of risks, no longer appears.",
+       "why_it_matters": "Rates tied to the federal funds rate, such as credit cards and adjustable-rate loans, stay where they are. The sentence on \"the extent and timing of additional adjustments\" stays, so further cuts remain on the table.",
+       "tone": "neutral",
+       "confidence": "high"
+      },
+      "5": {
+       "headline": "Treasury bill purchase paragraph dropped",
+       "what_changed": "Removed: the paragraph saying reserves \"have declined to ample levels\" and that the Fed \"will initiate purchases of shorter-term Treasury securities\".",
+       "plain_meaning": "December announced bill purchases to keep bank reserves ample. Once announced, it did not need repeating in the policy statement; operating details are published separately.",
+       "why_it_matters": "This is balance-sheet plumbing, not a change in the rate outlook. It matters mainly to money markets: the purchases keep enough cash in the banking system for overnight lending between banks and dealers, the repo market, to run smoothly.",
+       "tone": "neutral",
+       "confidence": "medium"
+      },
+      "6": {
+       "headline": "Dissents now point one way: toward cuts",
+       "what_changed": "December: Miran for a 1/2 point cut; Goolsbee and Schmid for no change. January: Miran and Waller, both for a 1/4 point cut.",
+       "plain_meaning": "In December the Committee split both ways. Now everyone who disagreed wanted lower rates, and one of them, Christopher Waller, is a Governor rather than a regional bank president.",
+       "why_it_matters": "Governors rarely vote against the Chair, so Waller’s dissent carries extra weight. It shows a minority pushing to keep cutting even as the statement itself turned firmer.",
+       "tone": "dovish",
+       "confidence": "high"
+      }
+     }
+    }
+   }
+  ]
+ }
 };
