@@ -1,0 +1,54 @@
+name: Check for a new Fed statement
+
+on:
+  schedule:
+    # FOMC statements come out at 2:00 p.m. Eastern (18:00 or 19:00 UTC).
+    # Check every 10 minutes through the afternoon; most runs find nothing and stop in seconds.
+    - cron: "*/10 18-21 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Fetch the statement for this date (YYYY-MM-DD). Leave empty to check today."
+        required: false
+      notes:
+        description: "Rewrite the notes for a date already on file (YYYY-MM-DD)."
+        required: false
+      dry_run:
+        description: "Test only: print the result, change nothing."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fed-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Look for a new statement and write the notes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATE: ${{ inputs.date }}
+          NOTES: ${{ inputs.notes }}
+        run: node scripts/update.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      # Runs even if the notes failed their checks, so the new statement still goes up.
+      - name: Save to the site
+        if: always() && !inputs.dry_run
+        run: |
+          if git diff --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "fed-decoded-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          git commit -m "FOMC statement update"
+          git push
