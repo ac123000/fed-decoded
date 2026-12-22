@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadData, saveData, fetchStatement, etDate, comparison } from "./fed.mjs";
 import { writeNotes, MAX_ROUNDS } from "./agent.mjs";
+import { QuotaError } from "./llm.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, env) => { const i = args.indexOf(name); return (i >= 0 ? args[i + 1] : process.env[env]) || ""; };
@@ -44,7 +45,13 @@ async function main() {
     const cmp = comparison(data, d);
     if (!cmp) continue;
     console.log(`\n${d} vs ${cmp.fromDate}: writing notes.`);
-    const result = await writeNotes(data, cmp, (m) => console.log(`  ${m}`));
+    let result;
+    try { result = await writeNotes(data, cmp, (m) => console.log(`  ${m}`)); }
+    catch (e) {
+      if (!(e instanceof QuotaError)) throw e;
+      console.log(`  ${e.message}\n  Stopping here; finished dates are saved. Run again tomorrow for the rest.`);
+      break;
+    }
     if (!DRY) {
       fs.mkdirSync(path.join(ROOT, "reviews"), { recursive: true });
       fs.writeFileSync(path.join(ROOT, "reviews", `${d}.json`), JSON.stringify({ date: d, compared_with: cmp.fromDate, ...result, analysis: undefined }, null, 1) + "\n");
@@ -53,6 +60,7 @@ async function main() {
       data.analysis[d] = result.analysis;
       changed = true;
       console.log(`  Approved after ${result.analysis.review.rounds} round(s).`);
+      if (!DRY) { data.updated = new Date().toISOString().replace(/\.\d+Z$/, "Z"); saveData(file); } // keep progress if a later date fails
     } else {
       console.log(`  No agreement after ${MAX_ROUNDS} rounds. Notes not published.`);
       escalations.push({ d, cmp, result });

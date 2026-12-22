@@ -10,9 +10,9 @@
 
 import { typo, hardChecks, quotesNotFound } from "./fed.mjs";
 
+import { llm, pickModels } from "./llm.mjs";
+
 export const MAX_ROUNDS = 10;
-const WRITER_MODEL = process.env.WRITER_MODEL || "claude-sonnet-5-5";
-const REVIEWER_MODEL = process.env.REVIEWER_MODEL || "claude-opus-5-5";
 
 // ---------- prompts ----------
 const WRITER_SYSTEM = `You write the notes for Fed Decoded, a site that compares each FOMC statement with the one before it.
@@ -51,18 +51,29 @@ Answer with JSON only:
 {"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "clarity": 1-5}, "issues": [{"where": "summary | note 2 | stance_score", "problem": "...", "fix": "..."}]}`;
 
 // ---------- tools for the writer ----------
+// cards is a list (not a keyed object) because Gemini's function schemas do not allow free-form keys.
 const WRITER_TOOLS = [
-  { name: "get_comparison", description: "The two statements being compared, aligned paragraph by paragraph and numbered, with each paragraph's status (changed, added, removed, unchanged), plus facts read from the new statement. Use the numbers as note keys.", input_schema: { type: "object", properties: {} } },
-  { name: "search_statements", description: "Search every statement on file for a phrase. Returns each date that contains it and the sentence it appears in. Use it to see when wording first appeared or was dropped.", input_schema: { type: "object", properties: { phrase: { type: "string" } }, required: ["phrase"] } },
-  { name: "check_quotes", description: "Check text you plan to use: returns every quoted passage that is not word for word in either of the two statements being compared.", input_schema: { type: "object", properties: { text: { type: "string" } }, required: ["text"] } },
-  { name: "submit_draft", description: "Submit the full draft for review.", input_schema: { type: "object", properties: {
+  { name: "get_comparison", description: "The two statements being compared, aligned paragraph by paragraph and numbered, with each paragraph's status (changed, added, removed, unchanged), plus facts read from the new statement. Use the numbers in your notes.", parameters: { type: "object", properties: {} } },
+  { name: "search_statements", description: "Search every statement on file for a phrase. Returns each date that contains it and the sentence it appears in. Use it to see when wording first appeared or was dropped.", parameters: { type: "object", properties: { phrase: { type: "string" } }, required: ["phrase"] } },
+  { name: "check_quotes", description: "Check text you plan to use: returns every quoted passage that is not word for word in either of the two statements being compared.", parameters: { type: "object", properties: { text: { type: "string" } }, required: ["text"] } },
+  { name: "submit_draft", description: "Submit the full draft for review.", parameters: { type: "object", properties: {
     summary: { type: "string" }, stance_score: { type: "integer" },
-    cards: { type: "object", description: "Keys are paragraph numbers as strings.", additionalProperties: { type: "object", properties: {
+    cards: { type: "array", description: "One note per paragraph.", items: { type: "object", properties: {
+      n: { type: "string", description: "Paragraph number from get_comparison." },
       headline: { type: "string" }, what_changed: { type: "string" }, plain_meaning: { type: "string" }, why_it_matters: { type: "string" },
       tone: { type: "string", enum: ["hawkish", "dovish", "neutral"] }, confidence: { type: "string", enum: ["high", "medium"] } },
-      required: ["headline", "plain_meaning", "why_it_matters", "tone"] } } },
+      required: ["n", "headline", "plain_meaning", "why_it_matters", "tone"] } } },
     required: ["summary", "stance_score", "cards"] } },
 ];
+
+// Accept either the list form or a keyed object, return the keyed object the site uses.
+function toDraft(input) {
+  const d = { ...input };
+  if (Array.isArray(d.cards)) d.cards = Object.fromEntries(d.cards.map(({ n, ...c }) => [String(n), c]));
+  if (typeof d.stance_score === "string" && /^-?\d+$/.test(d.stance_score.trim())) d.stance_score = Number(d.stance_score);
+  if (typeof d.stance_score === "number") d.stance_score = Math.round(d.stance_score);
+  return d;
+}
 
 function runTool(name, input, ctx) {
   if (name === "get_comparison") return JSON.stringify({ previous_date: ctx.cmp.fromDate, new_date: ctx.cmp.toDate, facts: ctx.cmp.facts, paragraphs: ctx.cmp.pairs }, null, 1);
@@ -82,54 +93,37 @@ function runTool(name, input, ctx) {
   return `Unknown tool ${name}`;
 }
 
-// ---------- Claude API ----------
-async function claude({ model, system, messages, tools, max_tokens = 8000 }) {
-  if (process.env.FED_MOCK) return mock({ system, messages, tools });
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error("ANTHROPIC_API_KEY is not set");
-  for (let attempt = 1; ; attempt += 1) {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model, max_tokens, system, messages, ...(tools ? { tools } : {}) }),
-    });
-    if (res.ok) return res.json();
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await new Promise((r) => setTimeout(r, 5000 * attempt)); continue; }
-    throw new Error(`Claude API ${res.status}: ${(await res.text()).slice(0, 400)}`);
-  }
-}
-const textOf = (resp) => resp.content.filter((c) => c.type === "text").map((c) => c.text).join("");
-const parseJson = (s) => { const m = String(s).match(/\{[\s\S]*\}/); return m ? JSON.parse(m[0]) : null; };
-
 // ---------- the loop ----------
+// Conversation is kept in a neutral form: {role:"user",text} | {role:"assistant",text,calls} | {role:"tool",results}.
 export async function writeNotes(data, cmp, log = console.log) {
+  const models = await pickModels();
+  log(`Writer: ${models.writer[0]}. Reviewer: ${models.reviewer[0]} (fallbacks: ${models.reviewer.slice(1, 4).join(", ") || "none"}).`);
   const ctx = { data, cmp };
   const transcript = [];
-  const messages = [{ role: "user", content: `Write the notes for the FOMC statement of ${cmp.toDate}, compared with ${cmp.fromDate}. Start with get_comparison.` }];
+  const convo = [{ role: "user", text: `Write the notes for the FOMC statement of ${cmp.toDate}, compared with ${cmp.fromDate}. Start with get_comparison.` }];
   let round = 0, toolCalls = 0;
 
-  while (round < MAX_ROUNDS) {
-    const resp = await claude({ model: WRITER_MODEL, system: WRITER_SYSTEM, messages, tools: WRITER_TOOLS });
-    messages.push({ role: "assistant", content: resp.content });
-    const uses = resp.content.filter((c) => c.type === "tool_use");
-    if (!uses.length) { messages.push({ role: "user", content: "Use your tools, and finish by calling submit_draft." }); if (++toolCalls > 40) break; continue; }
+  while (round < MAX_ROUNDS && toolCalls <= 80) {
+    const out = await llm({ model: models.writer, system: WRITER_SYSTEM, convo, tools: WRITER_TOOLS });
+    convo.push({ role: "assistant", text: out.text, calls: out.calls });
+    if (!out.calls.length) { convo.push({ role: "user", text: "Use your tools, and finish by calling submit_draft with the full draft." }); toolCalls += 1; continue; }
 
     const results = [];
-    for (const u of uses) {
+    for (const call of out.calls) {
       toolCalls += 1;
-      if (u.name !== "submit_draft") { results.push({ type: "tool_result", tool_use_id: u.id, content: runTool(u.name, u.input, ctx) }); continue; }
+      if (call.name !== "submit_draft") { results.push({ id: call.id, name: call.name, content: runTool(call.name, call.input, ctx) }); continue; }
 
       round += 1;
-      const draft = u.input;
+      const draft = toDraft(call.input);
       const errs = hardChecks(draft, cmp);
       if (errs.length) {
         log(`Round ${round}: hard checks failed (${errs.length}).`);
         transcript.push({ round, stage: "hard_checks", passed: false, errors: errs });
-        results.push({ type: "tool_result", tool_use_id: u.id, is_error: true, content: `Draft rejected by the automatic checks. Fix all of these and submit again:\n- ${errs.join("\n- ")}` });
+        results.push({ id: call.id, name: call.name, error: true, content: `Draft rejected by the automatic checks. Fix all of these and submit again:\n- ${errs.join("\n- ")}` });
         continue;
       }
 
-      const review = await reviewDraft(cmp, draft);
+      const review = await reviewDraft(models.reviewer, cmp, draft);
       transcript.push({ round, stage: "review", approved: review.approved, scores: review.scores, issues: review.issues });
       log(`Round ${round}: reviewer ${review.approved ? "approved" : `sent back ${review.issues.length} issue(s)`} ${JSON.stringify(review.scores)}`);
       if (review.approved) {
@@ -139,21 +133,20 @@ export async function writeNotes(data, cmp, log = console.log) {
           analysis: {
             summary: typo(draft.summary), stance_score: draft.stance_score,
             cards: Object.fromEntries(Object.entries(draft.cards).map(([n, c]) => [n, { confidence: "medium", ...clean(c) }])),
-            review: { approved: true, rounds: round, scores: review.scores, writer: WRITER_MODEL, reviewer: REVIEWER_MODEL },
+            review: { approved: true, rounds: round, scores: review.scores, writer: models.writer, reviewer: models.reviewer },
           },
           transcript,
         };
       }
-      results.push({ type: "tool_result", tool_use_id: u.id, content: `The reviewer sent the draft back. Address every point, then submit the full draft again:\n${review.issues.map((x, i) => `${i + 1}. [${x.where}] ${x.problem} Fix: ${x.fix}`).join("\n")}` });
+      results.push({ id: call.id, name: call.name, content: `The reviewer sent the draft back. Address every point, then submit the full draft again:\n${review.issues.map((x, i) => `${i + 1}. [${x.where}] ${x.problem} Fix: ${x.fix}`).join("\n")}` });
     }
-    messages.push({ role: "user", content: results });
-    if (toolCalls > 80) break;
+    convo.push({ role: "tool", results });
   }
   return { ok: false, transcript, rounds: round };
 }
 
-async function reviewDraft(cmp, draft) {
-  const content = [
+async function reviewDraft(model, cmp, draft) {
+  const text = [
     `Previous statement (${cmp.fromDate}) and new statement (${cmp.toDate}), aligned and numbered:`,
     JSON.stringify(cmp.pairs, null, 1),
     `Facts read from the new statement: ${JSON.stringify(cmp.facts)}`,
@@ -161,36 +154,15 @@ async function reviewDraft(cmp, draft) {
     JSON.stringify(draft, null, 1),
   ].join("\n\n");
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    const resp = await claude({ model: REVIEWER_MODEL, system: REVIEWER_SYSTEM, messages: [{ role: "user", content }], max_tokens: 4000 });
+    const out = await llm({ model, system: REVIEWER_SYSTEM, convo: [{ role: "user", text }], json: true, role: "reviewer" });
     try {
-      const r = parseJson(textOf(resp));
-      if (r && typeof r.approved === "boolean") return { approved: r.approved && !(r.issues || []).length, scores: r.scores || {}, issues: Array.isArray(r.issues) ? r.issues : [] };
+      const m = String(out.text).match(/\{[\s\S]*\}/);
+      const r = m ? JSON.parse(m[0]) : null;
+      if (r && typeof r.approved === "boolean") {
+        const issues = Array.isArray(r.issues) ? r.issues : [];
+        return { approved: r.approved && !issues.length, scores: r.scores || {}, issues };
+      }
     } catch { /* retry */ }
   }
   throw new Error("The reviewer did not return a readable verdict.");
-}
-
-// ---------- offline stand-in, for testing the loop without the API ----------
-let mockReviews = 0;
-function mock({ system, messages }) {
-  if (system === REVIEWER_SYSTEM) {
-    mockReviews += 1;
-    const ok = process.env.FED_MOCK !== "reject" && mockReviews % 2 === 0; // send back the first draft, approve the second
-    return { content: [{ type: "text", text: JSON.stringify(ok
-      ? { approved: true, scores: { accuracy: 5, policy_reading: 5, overreach: 5, clarity: 4 }, issues: [] }
-      : { approved: false, scores: { accuracy: 4, policy_reading: 3, overreach: 4, clarity: 4 }, issues: [{ where: "summary", problem: "Too vague.", fix: "Name the decision." }] }) }] };
-  }
-  const last = messages[messages.length - 1];
-  const id = () => "t" + Math.random().toString(36).slice(2, 8);
-  const sent = messages.filter((m) => m.role === "assistant").flatMap((m) => m.content).filter((c) => c.name);
-  if (!sent.some((c) => c.name === "get_comparison")) return { content: [{ type: "tool_use", id: id(), name: "get_comparison", input: {} }] };
-  const cmpText = messages.flatMap((m) => (Array.isArray(m.content) ? m.content : [])).find((c) => c.type === "tool_result" && String(c.content).includes('"paragraphs"')).content;
-  const cmp = JSON.parse(cmpText);
-  const cards = {};
-  for (const p of cmp.paragraphs) if (p.status !== "unchanged") {
-    const q = (p.current || p.previous).split(/[.:]/)[0];
-    cards[p.n] = { headline: `${p.section} ${p.status}`, what_changed: `Now reads "${q}".`, plain_meaning: "Test note.", why_it_matters: "Test note.", tone: "neutral", confidence: "medium" };
-  }
-  const n = sent.filter((c) => c.name === "submit_draft").length;
-  return { content: [{ type: "tool_use", id: id(), name: "submit_draft", input: { summary: n ? "The Fed changed its statement (test)." : "Test.", stance_score: 0, cards } }] };
 }
