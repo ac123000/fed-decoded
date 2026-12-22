@@ -111,3 +111,39 @@ export function hardChecks(a, cmp) {
   }
   return errs;
 }
+
+// ---------- FOMC calendar (federalreserve.gov) ----------
+// Reads https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm and returns the
+// decision day (last day) of every meeting listed, as YYYY-MM-DD.
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MON = (m) => MONTHS.findIndex((x) => x.toLowerCase().startsWith(m.toLowerCase().slice(0, 3))) + 1;
+
+export function parseCalendar(html) {
+  const days = new Set();
+  const add = (year, monthText, dateText) => {
+    const months = monthText.split("/"), dates = String(dateText).match(/\d{1,2}/g);
+    if (!dates) return;
+    const month = MON(months[months.length - 1].trim()), day = Number(dates[dates.length - 1]);
+    if (month && day >= 1 && day <= 31) days.add(`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+  };
+  const chunks = html.split(/(\d{4})\s+FOMC Meetings/);
+  for (let i = 1; i < chunks.length; i += 2) {
+    const year = Number(chunks[i]), body = chunks[i + 1];
+    // The page marks each meeting with fomc-meeting__month and fomc-meeting__date.
+    const re = /fomc-meeting__month[^>]*>([\s\S]*?)<\/div>[\s\S]*?fomc-meeting__date[^>]*>([\s\S]*?)<\/div>/g;
+    let found = 0;
+    for (const m of body.matchAll(re)) { add(year, clean(m[1]), clean(m[2])); found += 1; }
+    if (found) continue;
+    // Fallback if the layout changes: "Month 26-27" in the text, skipping minutes release dates.
+    const text = decode(body.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    const M = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+    for (const m of text.matchAll(new RegExp(`(Released\\s+)?\\b((?:${M})(?:/(?:${M}))?)\\s+(\\d{1,2}(?:\\s*-\\s*\\d{1,2})?)`, "g"))) if (!m[1]) add(year, m[2], m[3]);
+  }
+  return [...days].sort();
+}
+
+export async function fetchCalendar() {
+  const res = await fetch("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", { headers: { "User-Agent": "FedDecoded/1.0 (+https://github.com/ac123000/fed-decoded)" } });
+  if (!res.ok) throw new Error(`FOMC calendar ${res.status}`);
+  return parseCalendar(await res.text());
+}

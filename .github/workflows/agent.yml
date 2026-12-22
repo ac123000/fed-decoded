@@ -2,16 +2,21 @@ name: Fed Decoded agent
 
 on:
   schedule:
-    # FOMC statements come out at 2:00 p.m. Eastern (18:00 or 19:00 UTC).
-    # Check every 10 minutes through the afternoon; most runs find nothing and stop in seconds.
-    - cron: "*/10 18-21 * * *"
+    # Once a day, just before 2:00 p.m. Eastern. The script reads the Fed's FOMC calendar and
+    # stops within seconds unless today is a decision day (about 8 days a year). On those days
+    # it waits for the statement, then the writer and reviewer agents write the notes.
+    - cron: "45 17 * * *"
+  # Committing .github/agent-request.json (for example {"rewrite":"all"}) starts a rewrite.
+  push:
+    branches: [main]
+    paths: [".github/agent-request.json"]
   workflow_dispatch:
     inputs:
       date:
-        description: "Fetch the statement for this date (YYYY-MM-DD). Leave empty to check today."
+        description: "Fetch the statement for this date (YYYY-MM-DD)."
         required: false
       rewrite:
-        description: "Rewrite the notes for a date on file (YYYY-MM-DD), or 'all'."
+        description: "Rewrite notes for a date (YYYY-MM-DD), 'all' (not yet done) or 'force-all'."
         required: false
       dry_run:
         description: "Test only: change nothing."
@@ -29,7 +34,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,6 +48,8 @@ jobs:
           DATE: ${{ inputs.date }}
           REWRITE: ${{ inputs.rewrite }}
           DRY_RUN: ${{ inputs.dry_run }}
+          # On a decision day the job starts before 2 p.m. ET and waits up to 3 hours for the statement.
+          POLL_MINUTES: ${{ github.event_name == 'schedule' && '180' || '0' }}
         run: node scripts/run.mjs
 
       # Runs even when the agents could not agree, so a new statement still goes up.
@@ -54,6 +61,7 @@ jobs:
           git config user.name "fed-decoded-agent"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Agent update"
+          git pull --rebase origin main
           git push
 
       # After 10 rounds without agreement: open an issue, which GitHub emails to you.

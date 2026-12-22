@@ -1,14 +1,17 @@
 // Entry point for the GitHub workflow.
-//   node scripts/run.mjs                      look for a statement dated today or yesterday (US Eastern)
+//   node scripts/run.mjs                      read the Fed's FOMC calendar; on a decision day, wait for the
+//                                             statement (up to POLL_MINUTES) and write its notes. Other days: no work.
 //   node scripts/run.mjs --date 2027-01-27    fetch the statement for one date
 //   node scripts/run.mjs --rewrite 2026-12-09 rewrite the notes for one date on file
-//   node scripts/run.mjs --rewrite all        rewrite the notes for every comparison on file
+//   node scripts/run.mjs --rewrite all        rewrite every comparison the agents have not done yet (resumable)
+//   node scripts/run.mjs --rewrite force-all  rewrite every comparison, even ones already done
+// A rewrite can also be requested by committing .github/agent-request.json, e.g. {"rewrite":"all"}.
 //   add --dry-run to change nothing
 // Writes data.js, reviews/<date>.json (every round of the review), and ESCALATION.md when the
 // writer and reviewer could not agree within the round limit.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadData, saveData, fetchStatement, etDate, comparison } from "./fed.mjs";
+import { ROOT, loadData, saveData, fetchStatement, fetchCalendar, etDate, comparison } from "./fed.mjs";
 import { writeNotes, MAX_ROUNDS } from "./agent.mjs";
 import { QuotaError } from "./llm.mjs";
 
@@ -22,22 +25,49 @@ async function main() {
   const targets = [];
   let changed = false;
 
-  const rewrite = opt("--rewrite", "REWRITE");
+  let rewrite = opt("--rewrite", "REWRITE");
+  const reqFile = path.join(ROOT, ".github", "agent-request.json");
+  if (!rewrite && fs.existsSync(reqFile)) { try { rewrite = JSON.parse(fs.readFileSync(reqFile, "utf8")).rewrite || ""; } catch { /* ignore a bad request file */ } }
+
+  // 1. New statement: only on FOMC decision days, read from the Fed's own calendar.
+  const wanted = opt("--date", "DATE");
+  let checkDates = [];
+  if (wanted) checkDates = [wanted];
+  else if (!args.includes("--rewrite") && !process.env.REWRITE) {
+    const today = etDate(new Date());
+    try {
+      const days = await fetchCalendar();
+      if (days.includes(today)) checkDates = [today];
+      else console.log(`${today}: not an FOMC decision day. Next on the Fed's calendar: ${days.find((d) => d > today) || "not listed yet"}.`);
+    } catch (e) {
+      console.log(`Could not read the FOMC calendar (${e.message}); checking today anyway.`);
+      checkDates = [today];
+    }
+  }
+  const pollUntil = Date.now() + Number(process.env.POLL_MINUTES || 0) * 60000;
+  for (const d of checkDates) {
+    if (data.statements[d]) { console.log(`${d}: already on file.`); continue; }
+    let paras = await fetchStatement(d);
+    while (!paras && Date.now() < pollUntil) {
+      console.log(`${d}: statement not out yet; checking again in 2 minutes.`);
+      await new Promise((r) => setTimeout(r, 120000));
+      paras = await fetchStatement(d);
+    }
+    if (!paras) { console.log(`${d}: no FOMC statement published.`); continue; }
+    console.log(`${d}: new statement, ${paras.length} paragraphs.`);
+    data.statements[d] = paras;
+    targets.push(d);
+    changed = true;
+  }
+
+  // 2. Rewrites of notes already on file.
   if (rewrite) {
     const dates = Object.keys(data.statements).sort().slice(1);
-    targets.push(...(rewrite === "all" ? dates : [rewrite]));
-    for (const d of targets) if (!data.statements[d]) throw new Error(`No statement on file for ${d}.`);
-  } else {
-    const wanted = opt("--date", "DATE");
-    for (const d of wanted ? [wanted] : [etDate(new Date()), etDate(new Date(Date.now() - 864e5))]) {
-      if (data.statements[d]) { console.log(`${d}: already on file.`); continue; }
-      const paras = await fetchStatement(d);
-      if (!paras) { console.log(`${d}: no FOMC statement published.`); continue; }
-      console.log(`${d}: new statement, ${paras.length} paragraphs.`);
-      data.statements[d] = paras;
-      targets.push(d);
-      changed = true;
-    }
+    const done = (d) => fs.existsSync(path.join(ROOT, "reviews", `${d}.json`));
+    const list = rewrite === "force-all" ? dates : rewrite === "all" ? dates.filter((d) => !done(d)) : [rewrite];
+    for (const d of list) if (!data.statements[d]) throw new Error(`No statement on file for ${d}.`);
+    if (rewrite === "all" && !list.length) console.log("Rewrite: every comparison has already been done by the agents.");
+    for (const d of list) if (!targets.includes(d)) targets.push(d);
   }
 
   const escalations = [];
