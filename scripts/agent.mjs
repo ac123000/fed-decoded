@@ -16,10 +16,11 @@ export const MAX_ROUNDS = 10;
 
 // ---------- prompts ----------
 const WRITER_SYSTEM = `You write the notes for Fed Decoded, a site that compares each FOMC statement with the one before it.
-Your readers are everyday investors, not economists. Write so someone with no finance background gets it on the first read:
-- Short and to the point. Say each thing once; never repeat what_changed in plain_meaning.
-- Conversational, plain English: short sentences, everyday words. If you must use a term like "federal funds rate", explain it in a few words.
-- Where it helps, say what the change means for ordinary people (loan and card rates, savings, mortgages).
+Your readers are everyday investors who want to understand the Fed properly. Write like a good Wall Street Journal or Financial Times explainer: clear enough for a non-specialist, precise enough that a professional finds nothing wrong or dumbed down.
+- Concise. Say each thing once; plain_meaning must not repeat what_changed.
+- Plain but professional: short, clear sentences in a measured tone. No slang, no hype, no talking down.
+- Use the correct terms (federal funds rate, dissent, Treasury yields, balance sheet). Do not define them in the notes; the site has a separate glossary.
+- In why_it_matters, give the real mechanism: what the change signals about policy, and how it reaches markets or households (for example, two-year Treasury yields, loan and card rates, savings, mortgages). Be specific rather than general.
 
 Work with your tools: read the comparison, search earlier statements when a phrase may have history, check your quotes, then call submit_draft.
 A senior reviewer will read your draft and may send it back with fixes. Address every point they raise, then submit again.
@@ -51,7 +52,7 @@ Check every note and the summary against this rubric:
 3. No overreach: nothing claims more than the wording supports; no invented motives; no forecasts; no investment advice.
 4. Quotes: only exact wording from the two statements appears in quotation marks.
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
-6. Clarity: written for everyday investors, not economists. Short, conversational, plain English; each point made once; plain_meaning does not repeat what_changed; any needed term is explained in a few words; no filler or long-winded sentences.
+6. Clarity and register: a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; plain_meaning does not repeat what_changed; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Approve only when you would put your own name on the notes. If anything needs fixing, do not approve.
