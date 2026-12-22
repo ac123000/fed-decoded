@@ -1,6 +1,6 @@
 // Entry point for the GitHub workflow.
-//   node scripts/run.mjs                      read the Fed's FOMC calendar; on a decision day, wait for the
-//                                             statement (up to POLL_MINUTES) and write its notes. Other days: no work.
+//   SCHEDULED=true node scripts/run.mjs       (decision days only, set by the workflow) wait for today's
+//                                             statement (up to POLL_MINUTES) and write its notes.
 //   node scripts/run.mjs --date 2027-01-27    fetch the statement for one date
 //   node scripts/run.mjs --rewrite 2026-12-09 rewrite the notes for one date on file
 //   node scripts/run.mjs --rewrite all        rewrite every comparison the agents have not done yet (resumable)
@@ -11,7 +11,7 @@
 // writer and reviewer could not agree within the round limit.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadData, saveData, fetchStatement, fetchCalendar, etDate, comparison } from "./fed.mjs";
+import { ROOT, loadData, saveData, fetchStatement, etDate, comparison } from "./fed.mjs";
 import { writeNotes, MAX_ROUNDS } from "./agent.mjs";
 import { QuotaError } from "./llm.mjs";
 
@@ -30,20 +30,12 @@ async function main() {
   if (!rewrite && fs.existsSync(reqFile)) { try { rewrite = JSON.parse(fs.readFileSync(reqFile, "utf8")).rewrite || ""; } catch { /* ignore a bad request file */ } }
 
   // 1. New statement: only on FOMC decision days, read from the Fed's own calendar.
+  // The workflow is scheduled only on FOMC decision days (see .github/workflows/agent.yml),
+  // so a scheduled run simply checks today. --date / DATE checks one given date.
   const wanted = opt("--date", "DATE");
   let checkDates = [];
   if (wanted) checkDates = [wanted];
-  else if (!args.includes("--rewrite") && !process.env.REWRITE) {
-    const today = etDate(new Date());
-    try {
-      const days = await fetchCalendar();
-      if (days.includes(today)) checkDates = [today];
-      else console.log(`${today}: not an FOMC decision day. Next on the Fed's calendar: ${days.find((d) => d > today) || "not listed yet"}.`);
-    } catch (e) {
-      console.log(`Could not read the FOMC calendar (${e.message}); checking today anyway.`);
-      checkDates = [today];
-    }
-  }
+  else if (!args.includes("--rewrite") && !process.env.REWRITE && process.env.SCHEDULED === "true") checkDates = [etDate(new Date())];
   const pollUntil = Date.now() + Number(process.env.POLL_MINUTES || 0) * 60000;
   for (const d of checkDates) {
     if (data.statements[d]) { console.log(`${d}: already on file.`); continue; }

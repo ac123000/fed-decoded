@@ -46,9 +46,11 @@ Check every note and the summary against this rubric:
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
 6. Clarity: a careful newcomer can follow it; no jargon without a plain explanation; no filler.
 
+Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Approve only when you would put your own name on the notes. If anything needs fixing, do not approve.
+Whether or not you approve, list in "observations" at least two specific things you checked and how they held up (for example, a quote you verified, a label you tested against the history). This shows your work; a review with no observations is rejected.
 Answer with JSON only:
-{"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "clarity": 1-5}, "issues": [{"where": "summary | note 2 | stance_score", "problem": "...", "fix": "..."}]}`;
+{"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "quotes": 1-5, "context": 1-5, "clarity": 1-5}, "observations": ["..."], "issues": [{"where": "summary | note 2 | stance_score", "problem": "...", "fix": "..."}]}`;
 
 // ---------- tools for the writer ----------
 // cards is a list (not a keyed object) because Gemini's function schemas do not allow free-form keys.
@@ -101,10 +103,11 @@ export async function writeNotes(data, cmp, log = console.log) {
   const ctx = { data, cmp };
   const transcript = [];
   const convo = [{ role: "user", text: `Write the notes for the FOMC statement of ${cmp.toDate}, compared with ${cmp.fromDate}. Start with get_comparison.` }];
-  let round = 0, toolCalls = 0;
+  let round = 0, toolCalls = 0, writerUsed = "", reviewerUsed = "";
 
   while (round < MAX_ROUNDS && toolCalls <= 80) {
     const out = await llm({ model: models.writer, system: WRITER_SYSTEM, convo, tools: WRITER_TOOLS });
+    writerUsed = out.model || writerUsed;
     convo.push({ role: "assistant", text: out.text, calls: out.calls });
     if (!out.calls.length) { convo.push({ role: "user", text: "Use your tools, and finish by calling submit_draft with the full draft." }); toolCalls += 1; continue; }
 
@@ -124,7 +127,8 @@ export async function writeNotes(data, cmp, log = console.log) {
       }
 
       const review = await reviewDraft(models.reviewer, cmp, draft);
-      transcript.push({ round, stage: "review", approved: review.approved, scores: review.scores, issues: review.issues });
+      reviewerUsed = review.model || reviewerUsed;
+      transcript.push({ round, stage: "review", model: review.model, approved: review.approved, scores: review.scores, observations: review.observations, issues: review.issues });
       log(`Round ${round}: reviewer ${review.approved ? "approved" : `sent back ${review.issues.length} issue(s)`} ${JSON.stringify(review.scores)}`);
       if (review.approved) {
         const clean = (c) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, typeof v === "string" ? typo(v) : v]));
@@ -133,7 +137,7 @@ export async function writeNotes(data, cmp, log = console.log) {
           analysis: {
             summary: typo(draft.summary), stance_score: draft.stance_score,
             cards: Object.fromEntries(Object.entries(draft.cards).map(([n, c]) => [n, { confidence: "medium", ...clean(c) }])),
-            review: { approved: true, rounds: round, scores: review.scores, writer: models.writer, reviewer: models.reviewer },
+            review: { approved: true, rounds: round, scores: review.scores, writer: writerUsed, reviewer: reviewerUsed },
           },
           transcript,
         };
@@ -158,9 +162,15 @@ async function reviewDraft(model, cmp, draft) {
     try {
       const m = String(out.text).match(/\{[\s\S]*\}/);
       const r = m ? JSON.parse(m[0]) : null;
-      if (r && typeof r.approved === "boolean") {
+      const dims = ["accuracy", "policy_reading", "overreach", "quotes", "context", "clarity"];
+      const observations = Array.isArray(r?.observations) ? r.observations.filter((o) => String(o).trim()) : [];
+      if (r && typeof r.approved === "boolean" && observations.length >= 2 && dims.every((d) => Number.isFinite(Number(r.scores?.[d])))) {
         const issues = Array.isArray(r.issues) ? r.issues : [];
-        return { approved: r.approved && !issues.length, scores: r.scores || {}, issues };
+        const scores = Object.fromEntries(dims.map((d) => [d, Number(r.scores[d])]));
+        // Code, not the model, decides approval: the judge's yes, no open issues, every criterion at 4 or above.
+        const approved = r.approved && !issues.length && dims.every((d) => scores[d] >= 4);
+        if (r.approved && !approved && !issues.length) issues.push({ where: "scores", problem: `The reviewer approved but scored ${dims.filter((d) => scores[d] < 4).join(", ")} below 4.`, fix: "Raise those parts of the notes to the reviewer's bar." });
+        return { approved, scores, observations, issues, model: out.model };
       }
     } catch { /* retry */ }
   }

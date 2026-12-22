@@ -2,10 +2,17 @@ name: Fed Decoded agent
 
 on:
   schedule:
-    # Once a day, just before 2:00 p.m. Eastern. The script reads the Fed's FOMC calendar and
-    # stops within seconds unless today is a decision day (about 8 days a year). On those days
-    # it waits for the statement, then the writer and reviewer agents write the notes.
-    - cron: "45 17 * * *"
+    # 2027 FOMC decision days only (Fed press release of Nov 12, 2026, revised schedule).
+    # The statement comes out at 2:00 p.m. ET; the job starts at 17:45 UTC and waits for it.
+    # Oct 27, 2027 is a strategy-only meeting with no policy decision, so it is not listed.
+    # Cron has no year field: replace these lines when the Fed publishes the 2028 schedule.
+    - cron: "45 17 27 1 *"   # Jan 27
+    - cron: "45 17 17 3 *"   # Mar 17
+    - cron: "45 17 28 4 *"   # Apr 28
+    - cron: "45 17 9 6 *"    # Jun 9
+    - cron: "45 17 28 7 *"   # Jul 28
+    - cron: "45 17 15 9 *"   # Sep 15
+    - cron: "45 17 17 11 *"  # Nov 17
   # Committing .github/agent-request.json (for example {"rewrite":"all"}) starts a rewrite.
   push:
     branches: [main]
@@ -48,7 +55,7 @@ jobs:
           DATE: ${{ inputs.date }}
           REWRITE: ${{ inputs.rewrite }}
           DRY_RUN: ${{ inputs.dry_run }}
-          # On a decision day the job starts before 2 p.m. ET and waits up to 3 hours for the statement.
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
           POLL_MINUTES: ${{ github.event_name == 'schedule' && '180' || '0' }}
         run: node scripts/run.mjs
 

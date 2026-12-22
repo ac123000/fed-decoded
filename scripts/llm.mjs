@@ -55,10 +55,11 @@ export async function llm({ model, system, convo, tools, json = false }) {
       return out;
     } catch (e) {
       last = e;
-      if (e instanceof QuotaError || !e.tryNext) throw e;
+      if (!e.tryNext) throw e;
       console.log(`  ${m} unavailable (${e.message.slice(0, 120)}); trying the next model.`);
     }
   }
+  if (last?.daily) throw new QuotaError(`Every model's free daily quota is used up; it resets at midnight Pacific. ${last.message.slice(0, 200)}`);
   throw last || new Error("No model available.");
 }
 
@@ -105,7 +106,7 @@ async function gemini(model, { system, convo, tools, json }) {
     const errText = await res.text();
     const err = new Error(`Gemini ${res.status}: ${errText.slice(0, 400)}`);
     if (res.status === 404 || res.status === 403 || (res.status === 429 && /limit:\s*0\b/.test(errText))) { err.tryNext = true; throw err; }
-    if (res.status === 429 && /per ?day|PerDay|RPD/i.test(errText)) throw new QuotaError(`Gemini daily free quota used up. It resets at midnight Pacific. ${errText.slice(0, 200)}`);
+    if (res.status === 429 && /per ?day|PerDay|RPD/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // this model is out for today; try the next one
     if ((res.status === 429 || res.status >= 500) && attempt < 7) {
       const hinted = Number((errText.match(/retry(?:Delay)?["\s:]+"?(\d+)/i) || [])[1]);
       await sleep(Math.min(90, hinted || 15 * attempt) * 1000);
@@ -153,8 +154,8 @@ function mock({ system, convo, json }) {
     mockReviews += 1;
     const ok = process.env.FED_MOCK !== "reject" && mockReviews % 2 === 0; // send back the first draft, approve the second
     return { text: JSON.stringify(ok
-      ? { approved: true, scores: { accuracy: 5, policy_reading: 5, overreach: 5, clarity: 4 }, issues: [] }
-      : { approved: false, scores: { accuracy: 4, policy_reading: 3, overreach: 4, clarity: 4 }, issues: [{ where: "summary", problem: "Too vague.", fix: "Name the decision." }] }), calls: [] };
+      ? { approved: true, scores: { accuracy: 5, policy_reading: 5, overreach: 5, quotes: 5, context: 4, clarity: 4 }, observations: ["Checked every quote.", "Checked the labels."], issues: [] }
+      : { approved: false, scores: { accuracy: 4, policy_reading: 3, overreach: 4, quotes: 5, context: 4, clarity: 4 }, observations: ["Checked every quote.", "Policy label too strong."], issues: [{ where: "summary", problem: "Too vague.", fix: "Name the decision." }] }), calls: [] };
   }
   const id = () => "t" + Math.random().toString(36).slice(2, 8);
   const sent = convo.filter((m) => m.role === "assistant").flatMap((m) => m.calls || []);
