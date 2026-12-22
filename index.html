@@ -378,7 +378,7 @@ $("stamp").textContent = `Updated ${stamp(D.updated)}`;
 
 // Routing: #meeting-YYYY-MM-DD picks a comparison.
 // Free readers see the latest comparison only; older ones are a Premium feature (payments not built yet).
-let isPremium = false;
+let isPremium = true; // TEMP: unlocked for testing, set back to false
 const fromHash = () => { const m = location.hash.match(/^#meeting-(\d{4}-\d{2}-\d{2})$/); return m && comps[m[1]] ? m[1] : order[0]; };
 function route() {
   const d = fromHash();
