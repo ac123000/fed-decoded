@@ -59,7 +59,7 @@ export async function llm({ model, system, convo, tools, json = false }) {
       console.log(`  ${m} unavailable (${e.message.slice(0, 120)}); trying the next model.`);
     }
   }
-  if (last?.daily) throw new QuotaError(`Every model's free daily quota is used up; it resets at midnight Pacific. ${last.message.slice(0, 200)}`);
+  if (last?.daily || last?.transient) throw new QuotaError(`No Gemini model is available right now (free quota used up or not answering). The quota resets at midnight Pacific. Last error: ${last.message.slice(0, 200)}`);
   throw last || new Error("No model available.");
 }
 
@@ -87,12 +87,21 @@ async function gemini(model, { system, convo, tools, json }) {
     const wait = lastCall + gap - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
-    const res = await fetch(`${GEMINI}/chat/completions`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(180000),
-    });
+    let res;
+    try {
+      res = await fetch(`${GEMINI}/chat/completions`, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(180000),
+      });
+    } catch (e) {
+      // Timeouts and dropped connections are temporary: retry, then give up on this model.
+      if (attempt < 3) { await sleep(10000 * attempt); continue; }
+      const err = new Error(`Gemini did not answer (${e.name}: ${e.message})`);
+      err.tryNext = true; err.transient = true;
+      throw err;
+    }
     if (res.ok) {
       const msg = (await res.json()).choices?.[0]?.message || {};
       const calls = (msg.tool_calls || []).map((tc, i) => {
@@ -106,7 +115,7 @@ async function gemini(model, { system, convo, tools, json }) {
     const errText = await res.text();
     const err = new Error(`Gemini ${res.status}: ${errText.slice(0, 400)}`);
     if (res.status === 404 || res.status === 403 || (res.status === 429 && /limit:\s*0\b/.test(errText))) { err.tryNext = true; throw err; }
-    if (res.status === 429 && /per ?day|PerDay|RPD/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // this model is out for today; try the next one
+    if (res.status === 429 && /per ?day|PerDay|RPD|exceeded your current quota/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // this model is out of quota; try the next one
     if ((res.status === 429 || res.status >= 500) && attempt < 7) {
       const hinted = Number((errText.match(/retry(?:Delay)?["\s:]+"?(\d+)/i) || [])[1]);
       await sleep(Math.min(90, hinted || 15 * attempt) * 1000);
