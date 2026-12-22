@@ -1,0 +1,63 @@
+name: Fed Decoded agent
+
+on:
+  schedule:
+    # FOMC statements come out at 2:00 p.m. Eastern (18:00 or 19:00 UTC).
+    # Check every 10 minutes through the afternoon; most runs find nothing and stop in seconds.
+    - cron: "*/10 18-21 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Fetch the statement for this date (YYYY-MM-DD). Leave empty to check today."
+        required: false
+      rewrite:
+        description: "Rewrite the notes for a date on file (YYYY-MM-DD), or 'all'."
+        required: false
+      dry_run:
+        description: "Test only: change nothing."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fed-agent
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Writer and reviewer agents
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATE: ${{ inputs.date }}
+          REWRITE: ${{ inputs.rewrite }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node scripts/run.mjs
+
+      # Runs even when the agents could not agree, so a new statement still goes up.
+      - name: Save to the site
+        if: always() && inputs.dry_run != true
+        run: |
+          git add data.js reviews 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "fed-decoded-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Agent update"
+          git push
+
+      # After 10 rounds without agreement: open an issue, which GitHub emails to you.
+      - name: Ask Amanda to take a look
+        if: always() && hashFiles('ESCALATION.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Fed Decoded agents need a look ($(date -u +%Y-%m-%d))" --body-file ESCALATION.md
