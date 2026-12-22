@@ -97,9 +97,8 @@ export function hardChecks(a, cmp) {
   const texts = [a.summary];
   for (const [n, c] of Object.entries(cards)) {
     if (!byN[n]) { errs.push(`Note ${n} does not match any paragraph.`); continue; }
-    for (const f of ["headline", "what_changed", "plain_meaning", "why_it_matters"]) {
-      const optional = f === "what_changed" && byN[n].status === "unchanged";
-      if (typeof c[f] !== "string" || !c[f].trim()) { if (!optional) errs.push(`Note ${n}: ${f} is missing.`); }
+    for (const f of ["headline", "what_it_means", "why_it_matters"]) {
+      if (typeof c[f] !== "string" || !c[f].trim()) errs.push(`Note ${n}: ${f} is missing.`);
       else texts.push(c[f]);
     }
     if (!["hawkish", "dovish", "neutral"].includes(c.tone)) errs.push(`Note ${n}: tone must be hawkish, dovish or neutral.`);

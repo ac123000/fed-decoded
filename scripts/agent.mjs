@@ -17,7 +17,7 @@ export const MAX_ROUNDS = 10;
 // ---------- prompts ----------
 const WRITER_SYSTEM = `You write the notes for Fed Decoded, a site that compares each FOMC statement with the one before it.
 Your readers are everyday investors who want to understand the Fed properly. Write like a good Wall Street Journal or Financial Times explainer: clear enough for a non-specialist, precise enough that a professional finds nothing wrong or dumbed down.
-- Concise. Say each thing once; plain_meaning must not repeat what_changed.
+- Concise. Say each thing once.
 - Plain but professional: short, clear sentences in a measured tone. No slang, no hype, no talking down.
 - Use the correct terms (federal funds rate, dissent, Treasury yields, balance sheet). Do not define them in the notes; the site has a separate glossary.
 - In why_it_matters, give the real mechanism: what the change signals about policy, and how it reaches markets or households (for example, two-year Treasury yields, loan and card rates, savings, mortgages). Be specific rather than general.
@@ -38,7 +38,32 @@ How to label tone (hawkish, dovish or neutral):
 - Judge against what the previous statement had already signalled, not just against the previous decision. A move the previous statement prepared readers for (for example, a pause after language that pointed to one) is "neutral", even if the decision itself is different.
 - Count each signal once. Give the hawkish or dovish label to the paragraph where the signal actually is (usually a change of wording). A paragraph that only carries out that signal, such as the rate decision that follows from it, is "neutral".
 
-For every paragraph that changed, was added or was removed, write a note: headline (under 10 words), what_changed (old and new wording), plain_meaning, why_it_matters, tone ("hawkish", "dovish" or "neutral": the direction of this change), confidence ("high" or "medium").
+For every paragraph that changed, was added or was removed, write a note with:
+- headline: under 10 words; names the change so the reader can match it to the redline.
+- what_it_means: what the Fed is now saying about the economy or policy. Translate the change into the Committee's view; where several edits make one point, combine them.
+- why_it_matters: what it signals for the policy path, and how it reaches markets or households.
+- tone: "hawkish", "dovish" or "neutral".
+Length: as long as each point needs and no longer. Most fields take one to three sentences.
+
+The redline on the page already shows the old and new wording, so do not restate it. Quote at most one key phrase per note.
+
+what_it_means:
+- Give the Fed's own judgement, not its effect on markets or people; that belongs in why_it_matters.
+- Match the strength of the wording: "some signs of stabilization" is not "stable".
+- Do not supply motives. If the statement gives no reason for a change, do not invent one.
+
+why_it_matters, in this order:
+1. The signal for the policy path: whether the bar for the next move is higher or lower. Direction only; no timing or size.
+2. The transmission: how it reaches markets or households (for example, two-year Treasury yields, mortgage, loan and card rates, savings). Include this only where it genuinely applies.
+3. Context, only where it changes the weight of the change: when the phrase last appeared, whether the move was expected, whether a dissenter is a Governor.
+Guardrails:
+- No forecasts: say "raises the bar for another cut", never "the Fed will not cut" or "stocks will rise".
+- No investment advice.
+- No generic lines that would fit any note ("this is important for markets", "investors will watch closely").
+- Must add something what_it_means does not say. If deleting it would lose nothing, rewrite it.
+- For technical changes (balance sheet operations, implementation details), say plainly that the rate outlook is unchanged and name the market it does affect. Do not inflate it.
+
+Housekeeping edits (dates, grammar, style only): write a note with the headline "No substantive change", one line in what_it_means saying what was edited, why_it_matters saying it carries no policy signal, and tone "neutral".
 A note on an unchanged paragraph is optional; add one only when its sameness matters.
 Also: summary (one or two sentences: the decision and the most important change) and stance_score (integer, -100 much more dovish than the previous statement, 0 no shift, 100 much more hawkish).`;
 
@@ -48,11 +73,11 @@ You are reviewing notes that explain one FOMC statement against the previous one
 
 Check every note and the summary against this rubric:
 1. Accuracy: every fact matches the two statements (decision, rate range, vote, names, wording).
-2. Policy reading: hawkish/dovish labels and the stance score match how a Fed insider would read the change. Flag anything too strong or too weak. In particular, flag (a) a move the previous statement had already signalled that is labelled hawkish or dovish instead of neutral, and (b) one signal counted in more than one note, such as a rate decision labelled hawkish when the wording change behind it is already labelled hawkish.
-3. No overreach: nothing claims more than the wording supports; no invented motives; no forecasts; no investment advice.
+2. Policy reading: hawkish/dovish labels and the stance score match how a Fed insider would read the change. Flag anything too strong or too weak. In particular, flag (a) a move the previous statement had already signalled that is labelled hawkish or dovish instead of neutral, and (b) one signal counted in more than one note, such as a rate decision labelled hawkish when the wording change behind it is already labelled hawkish, and (c) a housekeeping edit labelled anything but neutral.
+3. No overreach: nothing claims more than the wording supports (for example, "some signs of stabilization" written as "stable"); no motives the statement does not give; no forecasts; no investment advice.
 4. Quotes: only exact wording from the two statements appears in quotation marks.
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
-6. Clarity and register: a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; plain_meaning does not repeat what_changed; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
+6. Clarity and register: a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Approve only when you would put your own name on the notes. If anything needs fixing, do not approve.
@@ -70,9 +95,9 @@ const WRITER_TOOLS = [
     summary: { type: "string" }, stance_score: { type: "integer" },
     cards: { type: "array", description: "One note per paragraph.", items: { type: "object", properties: {
       n: { type: "string", description: "Paragraph number from get_comparison." },
-      headline: { type: "string" }, what_changed: { type: "string" }, plain_meaning: { type: "string" }, why_it_matters: { type: "string" },
-      tone: { type: "string", enum: ["hawkish", "dovish", "neutral"] }, confidence: { type: "string", enum: ["high", "medium"] } },
-      required: ["n", "headline", "plain_meaning", "why_it_matters", "tone"] } } },
+      headline: { type: "string" }, what_it_means: { type: "string" }, why_it_matters: { type: "string" },
+      tone: { type: "string", enum: ["hawkish", "dovish", "neutral"] } },
+      required: ["n", "headline", "what_it_means", "why_it_matters", "tone"] } } },
     required: ["summary", "stance_score", "cards"] } },
 ];
 
@@ -144,7 +169,7 @@ export async function writeNotes(data, cmp, log = console.log) {
           ok: true,
           analysis: {
             summary: typo(draft.summary), stance_score: draft.stance_score,
-            cards: Object.fromEntries(Object.entries(draft.cards).map(([n, c]) => [n, { confidence: "medium", ...clean(c) }])),
+            cards: Object.fromEntries(Object.entries(draft.cards).map(([n, c]) => [n, clean(c)])),
             review: { approved: true, rounds: round, scores: review.scores, writer: writerUsed, reviewer: reviewerUsed },
           },
           transcript,

@@ -174,7 +174,7 @@ function mock({ system, convo, json }) {
   const cards = [];
   for (const p of cmp.paragraphs) if (p.status !== "unchanged") {
     const q = (p.current || p.previous).split(/[.:]/)[0];
-    cards.push({ n: p.n, headline: `${p.section} ${p.status}`, what_changed: `Now reads "${q}".`, plain_meaning: "Test note.", why_it_matters: "Test note.", tone: "neutral", confidence: "medium" });
+    cards.push({ n: p.n, headline: `${p.section} ${p.status}`, what_it_means: `Now reads "${q}".`, why_it_matters: "Test note.", tone: "neutral" });
   }
   const n = sent.filter((c) => c.name === "submit_draft").length;
   const c = { id: id(), name: "submit_draft", input: { summary: n ? "The Fed changed its statement (test)." : "Test.", stance_score: 0, cards } };

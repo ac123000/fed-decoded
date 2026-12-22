@@ -341,7 +341,7 @@ function row(p, num) {
   return `<article class="prow" id="change-${p.n}">${left}
   <div class="note${grey ? " g" : ""}"><span class="n${grey ? " g" : ""}">${num}</span><div>
    <h4>${quoted(p.headline)}<span class="tone ${grey ? "neutral" : esc(p.tone)}">● ${tone}</span></h4>
-   ${part("What changed", p.what_changed)}${part("What it means", p.plain_meaning)}${part("Why it matters", p.why_it_matters)}
+   ${part("What changed", p.what_changed)}${part("What it means", p.what_it_means || p.plain_meaning)}${part("Why it matters", p.why_it_matters)}
    <div class="vote" data-vote><span>Accurate?</span><button class="ul" data-v="yes">Yes</button><button class="ul" data-v="no">No</button></div>
   </div></div></article>`;
 }
@@ -461,7 +461,7 @@ function fillShot() {
   $("shot").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:8px"><span class="meta b">Fed Decoded</span><span class="meta" style="color:#555">${fmt(c.to_date)}</span></div>
   <h3 class="lead" style="margin-top:16px;font-weight:400">${esc(c.summary)}</h3>
   <div class="meta" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 20px;color:#333"><span>${esc(m.decision_label)}</span><span>${esc(m.rate_range)}</span><span>Vote ${esc(m.vote)}</span></div>
-  ${tc ? `<div style="margin-top:20px;border-top:1px solid #ddd;padding-top:16px"><div class="meta" style="color:#555">Change · §${tc.n} ${esc(tc.section)}</div><p class="read b" style="margin-top:8px">${esc(tc.headline)}</p><p class="read" style="margin-top:8px;color:#444">${esc(tc.plain_meaning)}</p></div>` : ""}
+  ${tc ? `<div style="margin-top:20px;border-top:1px solid #ddd;padding-top:16px"><div class="meta" style="color:#555">Change · §${tc.n} ${esc(tc.section)}</div><p class="read b" style="margin-top:8px">${esc(tc.headline)}</p><p class="read" style="margin-top:8px;color:#444">${esc(tc.what_it_means || tc.plain_meaning)}</p></div>` : ""}
   <p class="meta" style="margin-top:16px;border-top:1px solid #ddd;padding-top:10px;color:#777">For information only. Not investment advice. Fed Decoded is not affiliated with the Federal Reserve System; the note is an interpretation of wording.</p>`;
   $("shotimg").hidden = true; $("shot").hidden = false; $("dlgnote").textContent = "";
 }
@@ -469,7 +469,7 @@ $("share")?.addEventListener("click", () => { fillShot(); $("dlg").showModal(); 
 $("close").addEventListener("click", () => $("dlg").close());
 $("copy").addEventListener("click", async () => {
   const c = current, m = facts[c.to_date], tc = topChange();
-  const text = `Fed Decoded · ${fmt(c.to_date)}\n${c.summary}\n${m.decision_label} · ${m.rate_range} · Vote ${m.vote}${tc ? `\n\n${tc.headline}: ${tc.plain_meaning}` : ""}\n\nFor information only. Not investment advice.`;
+  const text = `Fed Decoded · ${fmt(c.to_date)}\n${c.summary}\n${m.decision_label} · ${m.rate_range} · Vote ${m.vote}${tc ? `\n\n${tc.headline}: ${tc.what_it_means || tc.plain_meaning}` : ""}\n\nFor information only. Not investment advice.`;
   try { await navigator.clipboard.writeText(text); $("dlgnote").textContent = "Copied."; } catch (x) { $("dlgnote").textContent = "Copy was blocked here."; }
 });
 $("mkimg").addEventListener("click", () => {
