@@ -65,49 +65,86 @@ const FL_DATA = {
  },
  "analysis": {
   "2026-01-28": {
-   "summary": "Rates held at 3.50% to 3.75% after December’s cut, with a brighter read on growth and no mention of rising risks to employment.",
-   "stance_score": 25,
+   "summary": "The Federal Reserve held its benchmark interest rate steady at 3.50%–3.75%, pausing after cutting rates in December. Policymakers upgraded their growth assessment to a solid pace and removed wording that flagged rising downside risks to employment.",
+   "stance_score": 35,
    "cards": {
     "1": {
-     "headline": "Growth upgraded to \"solid\"; job market steadier",
-     "what_changed": "\"Expanding at a moderate pace\" becomes \"a solid pace\". \"Job gains have slowed this year, and the unemployment rate has edged up\" becomes \"Job gains have remained low, and the unemployment rate has shown some signs of stabilization\". Inflation \"has moved up\" is dropped; it still \"remains somewhat elevated\".",
-     "plain_meaning": "In December the Fed described a cooling job market and cut. Now it sees faster growth and an unemployment rate that has stopped rising. Inflation is still above target but no longer described as rising.",
-     "why_it_matters": "December’s cut was justified by weakness in jobs. With that worry fading, the case for another cut soon is weaker. Two-year Treasury yields, which track expectations for the Fed’s next few moves, tend to rise on language like this.",
+     "confidence": "high",
      "tone": "hawkish",
-     "confidence": "high"
+     "what_changed": "The Committee upgraded its assessment of economic activity from a \"moderate pace\" to a \"solid pace.\" It noted that \"the unemployment rate has shown some signs of stabilization\" rather than having \"edged up,\" observed that \"Job gains have remained low,\" and dropped language stating that inflation \"has moved up since earlier in the year.\"",
+     "why_it_matters": "Upgrading the pace of growth and pointing to labor market stabilization reduces the pressure for near-term rate cuts. Omitting the mention that inflation had moved up also suggests policymakers see price pressures as steady rather than worsening.",
+     "headline": "Growth upgraded to solid as unemployment stabilizes",
+     "plain_meaning": "The Fed assesses economic growth as stronger and sees initial evidence that the rise in unemployment has stopped. Although job creation remains subdued, inflation is characterized simply as somewhat elevated rather than accelerating."
     },
     "2": {
-     "headline": "Rising risk to jobs no longer flagged",
-     "what_changed": "Removed: \"and judges that downside risks to employment rose in recent months\".",
-     "plain_meaning": "In December the Fed singled out a weaker job market as the main risk. That judgment is gone; the Committee is back to being \"attentive to the risks to both sides of its dual mandate\" without a tilt.",
-     "why_it_matters": "Without that tilt, the statement no longer leans toward cutting. Traders watch this sentence more closely than almost any other to judge whether an easing cycle is still running.",
+     "confidence": "high",
+     "why_it_matters": "The removed language served as key justification for the rate cut at the December meeting. Dropping it signals that policymakers now view employment conditions as more secure.",
+     "headline": "Downside risks to employment dropped from statement",
+     "plain_meaning": "Officials no longer single out rising dangers to the labor market, returning to balanced phrasing that they are attentive to risks to both employment and inflation.",
      "tone": "hawkish",
-     "confidence": "high"
+     "what_changed": "The Committee dropped the clause stating that it \"judges that downside risks to employment rose in recent months.\""
     },
     "3": {
-     "headline": "Cuts paused at 3.50%–3.75%",
-     "what_changed": "\"Lower the target range … by 1/4 percentage point to 3-1/2 to 3-3/4 percent\" becomes \"maintain the target range … at 3-1/2 to 3-3/4 percent\". \"In light of the shift in the balance of risks\" is dropped.",
-     "plain_meaning": "After cutting in December, the Fed held. The reason it gave for that cut, a shift in the balance of risks, no longer appears.",
-     "why_it_matters": "Rates tied to the federal funds rate, such as credit cards and adjustable-rate loans, stay where they are. The sentence on \"the extent and timing of additional adjustments\" stays, so further cuts remain on the table.",
-     "tone": "neutral",
-     "confidence": "high"
+     "confidence": "high",
+     "why_it_matters": "After lowering rates at the previous meeting, the Committee elected to pause policy adjustments amid firmer economic data. The removal of the reference to a risk shift aligns policy with a wait-and-see stance.",
+     "tone": "hawkish",
+     "headline": "Fed holds benchmark rate steady at 3.50%–3.75%",
+     "plain_meaning": "Policymakers left the federal funds rate unchanged in a range of 3.50%–3.75%. The Committee reaffirmed that it will carefully assess incoming data, the outlook, and the balance of risks when considering future adjustments.",
+     "what_changed": "The Fed chose to \"maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent,\" pausing after a cut of \"1/4 percentage point\" in December, and removed the phrase \"and in light of the shift in the balance of risks.\""
     },
     "5": {
-     "headline": "Treasury bill purchase paragraph dropped",
-     "what_changed": "Removed: the paragraph saying reserves \"have declined to ample levels\" and that the Fed \"will initiate purchases of shorter-term Treasury securities\".",
-     "plain_meaning": "December announced bill purchases to keep bank reserves ample. Once announced, it did not need repeating in the policy statement; operating details are published separately.",
-     "why_it_matters": "This is balance-sheet plumbing, not a change in the rate outlook. It matters mainly to money markets: the purchases keep enough cash in the banking system for overnight lending between banks and dealers, the repo market, to run smoothly.",
+     "confidence": "high",
      "tone": "neutral",
-     "confidence": "medium"
+     "why_it_matters": "The reserve management operation introduced in December is conducted through technical implementation instructions rather than ongoing statement updates. Removing the announcement text does not indicate a change in balance-sheet management.",
+     "plain_meaning": "The Committee omitted the paragraph that initially announced purchases of short-term Treasury securities to manage banking reserve levels.",
+     "what_changed": "The statement removed the entire paragraph stating that \"reserve balances have declined to ample levels and will initiate purchases of shorter-term Treasury securities as needed to maintain an ample supply of reserves on an ongoing basis.\"",
+     "headline": "Announcement on reserve management purchases removed"
     },
     "6": {
-     "headline": "Dissents now point one way: toward cuts",
-     "what_changed": "December: Miran for a 1/2 point cut; Goolsbee and Schmid for no change. January: Miran and Waller, both for a 1/4 point cut.",
-     "plain_meaning": "In December the Committee split both ways. Now everyone who disagreed wanted lower rates, and one of them, Christopher Waller, is a Governor rather than a regional bank president.",
-     "why_it_matters": "Governors rarely vote against the Chair, so Waller’s dissent carries extra weight. It shows a minority pushing to keep cutting even as the statement itself turned firmer.",
+     "confidence": "high",
+     "why_it_matters": "Unlike December’s meeting where dissents came from both hawkish and dovish sides, all opposition at this meeting favored easing policy. This shows continued support among some committee members for further rate cuts.",
+     "headline": "Two dissents favor a quarter-point rate cut",
+     "what_changed": "The vote was 10–2 to hold rates steady, with Stephen I. Miran and Christopher J. Waller dissenting because they \"preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting.\" In December, the vote was 9–3 to cut rates, with one dissent for a larger reduction and two dissents favoring no change.",
      "tone": "dovish",
-     "confidence": "high"
+     "plain_meaning": "Ten policymakers voted to leave interest rates unchanged, while two members favored lowering rates by a quarter point. The voting panel also reflected the annual rotation of four regional bank presidents."
     }
+   },
+   "review": {
+    "approved": true,
+    "rounds": 1,
+    "scores": {
+     "accuracy": 5,
+     "policy_reading": 5,
+     "overreach": 5,
+     "clarity": 5
+    },
+    "writer": [
+     "gemini-3.8-flash",
+     "gemini-3.7-flash",
+     "gemini-3.6-flash",
+     "gemini-3.5-flash",
+     "gemini-2.5-flash",
+     "gemini-3-flash-preview",
+     "gemini-3.5-flash-lite",
+     "gemini-3.1-flash-lite-preview",
+     "gemini-3.1-flash-lite",
+     "gemini-2.5-flash-lite"
+    ],
+    "reviewer": [
+     "gemini-3.1-pro-preview",
+     "gemini-3.1-pro-preview-customtools",
+     "gemini-2.5-pro",
+     "gemini-3.8-flash",
+     "gemini-3.7-flash",
+     "gemini-3.6-flash",
+     "gemini-3.5-flash",
+     "gemini-2.5-flash",
+     "gemini-3-flash-preview",
+     "gemini-3.5-flash-lite",
+     "gemini-3.1-flash-lite-preview",
+     "gemini-3.1-flash-lite",
+     "gemini-2.5-flash-lite"
+    ]
    }
   },
   "2026-03-18": {
@@ -486,5 +523,5 @@ const FL_DATA = {
    ]
   }
  ],
- "updated": "2026-12-09T19:15:00Z"
+ "updated": "2026-12-22T21:27:03Z"
 };

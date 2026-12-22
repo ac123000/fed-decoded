@@ -1,0 +1,19 @@
+{
+ "date": "2026-01-28",
+ "compared_with": "2025-12-10",
+ "ok": true,
+ "transcript": [
+  {
+   "round": 1,
+   "stage": "review",
+   "approved": true,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 5,
+    "overreach": 5,
+    "clarity": 5
+   },
+   "issues": []
+  }
+ ]
+}
