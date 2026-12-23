@@ -5,35 +5,17 @@
  "transcript": [
   {
    "stage": "market_brief",
-   "brief": "**1. Was the decision expected?** Yes. Coverage describes the hold at 3.50%–3.75% as \"widely anticipated\" and \"very much in line with market expectations\".\n\n**2. Hawkish, dovish, or about the same?** Commentators read the statement as somewhat more hawkish than December's, though not unanimously. ING cited a \"hawkish twist,\" pointing to the removal of language on downside employment risks as a signal that policymakers see the labor market stabilizing. Allied Irish Bank said the amendments showed a \"more upbeat view\" of the economy than in December. JPMorgan said the recent stabilization in unemployment \"should finally bring some cohesion to the FOMC\". Disagreement came from Principal Asset Management, which noted that with a leadership change approaching, the Fed may place slightly more emphasis on the employment side of its mandate. Two dissents (Miran, Waller) favored a 25bp cut.\n\n**3. Wording changes in focus:** \"Moderate\" upgraded to \"solid pace\" for economic activity; unemployment described as showing \"signs of stabilization\" versus \"edged up\"; the phrase \"downside risks to employment have increased in recent months\" was removed; and inflation was described simply as \"somewhat elevated,\" with the December reference to inflation having risen dropped.",
+   "brief": "**1. Was the decision expected?** Yes. Multiple reports describe the January 28 hold as \"widely anticipated,\" following three consecutive cuts in late 2025 .\n\n**2. Hawkish, dovish, or about the same?** Commentators largely read it as a **hawkish shift** relative to December, though not unanimously. ING cited a \"hawkish twist,\" pointing to the removal of language about \"downside risks to employment\" as a signal that policymakers see the labor market stabilizing . JPMorgan said the recent stabilization in unemployment \"should finally bring some cohesion to the FOMC\" . GDS Wealth Management argued cuts were \"not justified\" given improving labor data . However, Governor Bowman's separate remarks stressed that downside employment risks \"have not diminished,\" indicating internal disagreement over the reading . Principal Asset Management noted the Fed may place \"slightly more emphasis on the employment side\" amid leadership change .\n\n**3. Wording changes in focus:** The deletion of the December statement's line that \"downside risks to employment rose in recent months\" . Also noted: upgrading economic activity from \"moderate\" to \"solid,\" and describing unemployment as showing \"some signs of stabilization\" .\n\nCoverage is moderate, with limited independent analyst commentary beyond the cited firms.",
    "sources": [
     {
-     "title": "Transcript of Chair Powell's Press Conference Opening Statement January 28, 2026",
-     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
+     "title": "the American people.",
+     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
      "site": "Federal Reserve Board (.gov)",
      "published": null
-    },
-    {
-     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
-     "url": "https://english.news.cn/20260129/79cbdab00ba9488eb8bb593d94ac40f6/c.html#1",
-     "site": "Xinhua",
-     "published": "2026-01-28T16:00:00+00:00"
     },
     {
      "title": "Transcript of Chair Powell's Press Conference Opening Statement December 10, 2025",
      "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20251210.pdf#1",
-     "site": "Federal Reserve Board (.gov)",
-     "published": null
-    },
-    {
-     "title": "Transcript",
-     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/take-five-transcripts/2026/january-take-five-transcript-final.pdf#1",
-     "site": "Supervision Outreach",
-     "published": null
-    },
-    {
-     "title": "the American people.",
-     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
      "site": "Federal Reserve Board (.gov)",
      "published": null
     },
@@ -44,15 +26,39 @@
      "published": "2026-01-28T16:00:00+00:00"
     },
     {
-     "title": "美联储再加息25个基点 符合市场预期",
-     "url": "https://m.sohu.com/coo/zmtq/1113275019_121857546?scm=10008.7964_13-7964_13-1111_1111.0-0.0-1-0-0-0.0&spm=smwp.content-zmtq.fd-d.13.1796965839806DSWXNav&_trans_=000020_zgzx#1",
-     "site": "Sohu",
-     "published": "2026-12-10T16:00:00+00:00"
+     "title": "Transcript",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/take-five-transcripts/2026/january-take-five-transcript-final.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
     },
     {
-     "title": "Fed on hold and no sign of any near term easing",
-     "url": "https://aibgb.co.uk/content/dam/aib/fxcentre/docs/fed-watch/fed-watch-january-2026.pdf#1",
-     "site": "Allied Irish Bank (GB)",
+     "title": "Transcript of Chair Powell's Press Conference Opening Statement January 28, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2025-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
+     "url": "https://english.news.cn/20260129/9d0146ec394e4a2393903cfab92307ba/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-01-28T16:00:00+00:00"
+    },
+    {
+     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
+     "url": "https://english.news.cn/20260129/79cbdab00ba9488eb8bb593d94ac40f6/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-01-28T16:00:00+00:00"
+    },
+    {
+     "title": "For release on delivery 5:00 p",
+     "url": "https://www.federalreserve.gov/newsevents/speech/files/bowman20260130a.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
      "published": null
     },
     {
@@ -68,21 +74,75 @@
      "published": null
     },
     {
-     "title": "Key Changes in January FOMC Statement Compared to Previous Meeting - Yonhap Infomax",
-     "url": "https://en.infomaxai.com/news/articleView.html?idxno=102591#1",
-     "site": "Yonhap Infomax",
+     "title": "就业企稳！美联储按下宽松暂停键，下一次降息节点悬念再起",
+     "url": "https://www.sohu.com/a/981225887_114986?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334&spm=smpc.channel_248.block3_308_NDdFbm_1_fd.6.1769644675991WajQHbh_324#1",
+     "site": "手机搜狐网",
      "published": "2026-01-28T16:00:00+00:00"
-    },
-    {
-     "title": "Federal Reserve issues FOMC statement",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm?utm_source=896309&utm_medium=email#1",
-     "site": "Federal Reserve Board (.gov)",
-     "published": "2026-01-27T16:00:00+00:00"
     }
    ]
   },
   {
    "round": 1,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": false,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 3,
+    "overreach": 5,
+    "quotes": 5,
+    "context": 5,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified exact quotes against the statements: 'solid pace', 'Job gains have remained low, and the unemployment rate has shown some signs of stabilization', and 'downside risks to employment rose in recent months' are all exact.",
+    "Checked vote details: current 10-2 with Miran and Waller dissenting for a quarter-point cut; previous had Miran for a half-point cut and Goolsbee/Schmid for no change, so the draft's vote note is factually correct.",
+    "Tested stance_score against the market brief and the draft's own language: the brief and notes describe a hawkish shift, but 35 implies a dovish tilt on the usual 0-100 scale, so it points the wrong way."
+   ],
+   "issues": [
+    {
+     "where": "stance_score",
+     "severity": "must_fix",
+     "problem": "The score of 35 is inconsistent with the statement and the draft's own reading. The notes correctly flag the removal of the employment downside-risk language and the upgrade to 'solid' as hawkish, but 35 on a 0-100 hawkish scale would imply a dovish statement and would mislead users.",
+     "fix": "Move the stance_score to roughly 55-60, or at least above neutral, so it matches the hawkish-shift reading in the summary and notes."
+    },
+    {
+     "where": "note 1 | note 3",
+     "severity": "suggestion",
+     "problem": "what_it_means partly restates the old and new wording that the page already displays, rather than focusing on the interpretation.",
+     "fix": "Tighten those sections to the change in signal: note 1 can say the Committee sounds more upbeat on growth and no longer says inflation moved up; note 3 can focus on the expected pause and removal of the risk-balance qualifier."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": false,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 3,
+    "overreach": 5,
+    "quotes": 5,
+    "context": 5,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified exact quotes against the two statements: \"downside risks to employment rose in recent months,\" \"solid,\" \"in light of the shift in the balance of risks,\" and the vote names all match exactly.",
+    "Checked the round 1 stance_score must_fix: it moved from 35 to 58, now above neutral and consistent with the hawkish-shift reading in the summary and notes.",
+    "Confirmed the vote history in card 6: Miran previously preferred a half-point cut, Waller had been with the majority, and Goolsbee and Schmid no longer dissent."
+   ],
+   "issues": [
+    {
+     "where": "card 2 why_it_matters",
+     "severity": "must_fix",
+     "problem": "The note correctly identifies the removal of the employment downside-risk language as hawkish, but then says it \"lowers the hurdle the Fed set for easing on labor-market grounds.\" That is backwards: removing a labor-market concern raises the hurdle for labor-market-based easing, not lowers it.",
+     "fix": "Change \"lowers the hurdle\" to \"raises the hurdle\" or rephrase to something like \"removes the labor-market justification for easing,\" so the sentence matches the hawkish reading."
+    }
+   ]
+  },
+  {
+   "round": 3,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -95,10 +155,10 @@
     "clarity": 5
    },
    "observations": [
-    "Checked every quote against the two statements. 'moderate pace', 'solid pace', 'have remained low', 'has shown some signs of stabilization', 'somewhat elevated', 'downside risks to employment rose in recent months', and the reserve-sentence phrasing all match exactly.",
-    "Tested the stance score of 25 against the market brief (hawkish twist, more upbeat view, cohesion from labor stabilization). A mildly hawkish score sits correctly between neutral 20 and clearly hawkish 30, and the note 6 why_it_matters properly tempers it with the two easing dissents.",
-    "Confirmed the balance-sheet sentence is an implementation detail and the draft does not overstate it, noting correctly that it carries no policy-rate signal.",
-    "Verified the summary is two short sentences and that each why_it_matters adds a mechanism (yield effects, bar to hold, signal location, funding-market expectation) not repeated in what_it_means."
+    "Verified the stance_score is now 58; it no longer conflicts with the hawkish-shift reading and is consistent with the market brief.",
+    "Confirmed the earlier card 2 'lowers the hurdle' error is fixed: the note now says the removal 'removes the labor-market justification for easing' and card 3 says the bar for further easing has risen.",
+    "Checked exact quotes against the statements: 'downside risks to employment rose in recent months' (December), 'attentive to the risks to both sides of its dual mandate' (current), 'in light of the shift in the balance of risks' (December), and 'shown some signs of stabilization' (current).",
+    "Tested the vote description against the current statement: 10-2, with Miran and Waller dissenting for a quarter-point cut, matches."
    ],
    "issues": []
   }

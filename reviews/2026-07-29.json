@@ -5,79 +5,79 @@
  "transcript": [
   {
    "stage": "market_brief",
-   "brief": "**1. Was the decision expected?** Yes. Multiple outlets say holding rates at 3.50%–3.75% matched market expectations, with some noting roughly a 30% pre-meeting probability of a 25bp hike .\n\n**2. Hawkish, dovish, or same?** Commentators called it a “hawkish hold” . The main hawkish signal was the vote: three dissents (Hammack, Kashkari, Logan) favoring a 25bp hike, versus a 12–0 unanimous vote in June . BarCap called it “hawkish hold” . But there was disagreement: Warsh’s press conference was read as offsetting the hawkish vote—Barclays said the hawkish signal was “offset by dovish press conference content,” and markets cut September hike bets . Morgan Stanley IM described the press conference as “less hawkish-than-expected” . Some analysts said the mixed signals reflected Warsh’s “constructive ambiguity” communication style .\n\n**3. Wording changes focused on?** Very few. The statement was “virtually identical” to June ; one analysis found only two changes: adding the dissent paragraph and changing “reaffirmed” to “is continuing” on ample reserves . Economic and inflation language was unchanged . Coverage focused more on the 9–3 vote than on wording .",
+   "brief": "**1. Was the decision expected?**\nThe hold itself was expected, but the probability of a hike was unusually high. Markets priced roughly a 36% chance of a hike going into the July meeting—the most uncertain Fed decision since December 2018, according to Deutsche Bank. Chinese brokerage CITIC noted market expectations were \"quite divided\" before the decision.\n\n**2. Hawkish, dovish, or same?**\nAnalysts read it as a **\"hawkish hold\"**—unchanged wording but a 9–3 vote with three dissents preferring a hike. Reuters reported this left the door open to future hikes. Bloomberg said the fractured vote signaled growing conviction among some policymakers that higher rates are needed. J.P. Morgan said the three dissents reinforced that a \"meaningful faction\" remains inclined to tighten if inflation stays sticky. CITIC offered a slightly different read: Warsh's remarks avoided excessive hawkish signals while keeping room to hike, and the Fed showed it need not rush.\n\n**3. Wording changes focused on**\nThere were essentially **none**—the July statement was unchanged from June after June's significant rewrite. Coverage focused instead on the **vote split** (9–3 vs. June's 12–0) and the dissents by Hammack, Kashkari, and Logan. The statement repeated that the Committee \"will deliver price stability\".",
    "sources": [
     {
-     "title": "美联储“按兵不动” 30年期美债收益率冲破5.2%",
-     "url": "https://www.cnfin.com/zs-lb/detail/20260730/4448179_1.html#1",
-     "site": "中国金融信息网",
-     "published": "2026-07-29T16:00:00+00:00"
-    },
-    {
-     "title": "美联储利率“五连停” 加息窗口指向9月",
-     "url": "https://d.drcnet.com.cn/?docid=8299959&leafid=3015#1",
-     "site": "国研网",
-     "published": "2026-07-30T16:00:00+00:00"
-    },
-    {
-     "title": "威灵顿投资：美联储出手托底市场的可能性远低于预期",
-     "url": "https://www.sohu.com/a/1038454031_120988576#1",
-     "site": "手机搜狐网",
-     "published": "2026-06-18T16:00:00+00:00"
-    },
-    {
-     "title": "美联储决策的变与不变：维持利率和从12-0到9-3",
-     "url": "https://www.163.com/dy/article/L32EBBQJ05568W0A.html?referFrom=#1",
-     "site": "网易手机",
-     "published": "2026-07-29T16:00:00+00:00"
-    },
-    {
-     "title": "Kevin Warsh Says Fed Will 'Deliver Price Stability' After Decision to Hold Rates at July Meeting. Will There Be a Hike in September? J.P. Morgan",
-     "url": "https://www.jpmorgan.com/insights/markets-and-economy/economy/kevin-warsh-july-2026-federal-reserve-will-deliver-price-stability?workspace_id=58169&utm_source_platform=hearsay&suggested_content_id=16554&social_network=linkedin&jp_cmp=pw/SMContent/soc/HearsayLI07312026/JPMA&hss_meta=eyJvcmdhbml6YXRpb25faWQiOiAxMTUsICJncm91cF9pZCI6IDU4MTY5LCAiYXNzZXRfaWQiOiA0NjM1MjEsICJncm91cF9jb250ZW50X2lkIjogNzk3MTU1LCAiZ3JvdXBfbmV0d29ya19jb250ZW50X2lkIjogODIwMzg4fQ%3D%3D#1",
+     "title": "FOMC Statement: July 2026",
+     "url": "https://am.jpmorgan.com/ie/en/asset-management/liq/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-july-2026/#1",
      "site": "J.P. Morgan",
-     "published": "2026-07-30T16:00:00+00:00"
+     "published": "2026-07-28T16:00:00+00:00"
     },
     {
-     "title": "美联储继续按兵不动但暗示鹰派倾向",
-     "url": "https://d.drcnet.com.cn/?docid=8264545&leafid=16344&chnid=4288#1",
-     "site": "国研网",
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm?url=https%3a%2f%2fnaga.com%2f#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-06-16T16:00:00+00:00"
+    },
+    {
+     "title": "Transcript of Chairman Warsh's Press ConferenceJuly 29, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260729.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm?utm_source=1004930&utm_medium=email#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-07-28T16:00:00+00:00"
+    },
+    {
+     "title": "Board of Governors of the Federal Reserve System",
+     "url": "https://www.fedsearch.org/board_public/search?text=Fomc&Search=#1",
+     "site": "Board of Governors of the Federal Reserve System (.gov)",
+     "published": "2026-09-16T16:00:00+00:00"
+    },
+    {
+     "title": "Fed's 'hawkish hold' muddies path for stocks and bonds",
+     "url": "https://www.reuters.com/business/feds-hawkish-hold-muddies-path-stocks-bonds-2026-07-30/?outputType=chromeless#1",
+     "site": "Reuters",
+     "published": "2026-07-28T16:00:00+00:00"
+    },
+    {
+     "title": "Board of Governors of the Federal Reserve System",
+     "url": "https://www.fedsearch.org/board_public/search?start=160&number=10&text=Fomc&Search=#1",
+     "site": "Board of Governors of the Federal Reserve System (.gov)",
+     "published": "2026-09-16T16:00:00+00:00"
+    },
+    {
+     "title": "Instant Reaction: Kevin Warsh News Conference - Bloomberg",
+     "url": "https://www.bloomberg.com/news/audio/2026-07-29/instant-reaction-kevin-warsh-news-conference-podcast?srnd=homepage-africa#1",
+     "site": "Bloomberg.com",
+     "published": "2026-07-28T16:00:00+00:00"
+    },
+    {
+     "title": "美联储维持利率不变 沃什拟设工作组推进改革__经济网_国家一类新闻网站",
+     "url": "https://www.ceweekly.cn/finance/macro/2026/0618/496195.html#1",
+     "site": "经济网",
      "published": "2026-06-17T16:00:00+00:00"
     },
     {
-     "title": "美联储宣布维持利率不变",
-     "url": "https://m.163.com/dy/article/L35VFDQ405199NHJ.html?spss=adap_pc#1",
-     "site": "手机网易网",
-     "published": "2026-07-30T16:00:00+00:00"
-    },
-    {
-     "title": "美联储今年连续第5次宣布维持利率不变",
-     "url": "https://news.sina.com.cn/w/2026-07-30/doc-inikphnz2234419.shtml?cre=tianyi&mod=pcpager_fintoutiao&loc=23&r=0&rfunc=93&tj=cxvertical_pc_pager_spt&tr=174#1",
-     "site": "新浪网",
-     "published": "2026-07-29T16:00:00+00:00"
-    },
-    {
-     "title": "中国证券报 - 加息交易降温 美元指数震荡",
-     "url": "https://app.cnstock.com/zzb/zgzqb/html/2026-08/01/nw.D110000zgzqb_20260801_4-A03.htm#1",
-     "site": "上海证券报",
-     "published": "2026-07-31T16:00:00+00:00"
-    },
-    {
-     "title": "Morgan Stanley INVESTMENT MANAGEMENT",
-     "url": "https://prod-mssip.morganstanley.com/content/dam/im/assets/publication/thought-leadership/article/article_julymarketrecap.pdf#1",
-     "site": "Morgan Stanley",
+     "title": "Talking Points",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_july.pdf#1",
+     "site": "Supervision Outreach",
      "published": null
     },
     {
-     "title": "MUFG Focus USA",
-     "url": "https://www.bk.mufg.jp/report/whatsnew/MUFG-FOCUSUSAJ-06-17-2026.pdf#1",
-     "site": "三菱ＵＦＪ銀行",
-     "published": null
+     "title": "Board of Governors of the Federal Reserve System",
+     "url": "https://www.fedsearch.org/board_public/search?start=0&number=10&text=FOMC+Statement#1",
+     "site": "Board of Governors of the Federal Reserve System (.gov)",
+     "published": "2026-09-16T16:00:00+00:00"
     },
     {
-     "title": "MUFG Focus USA",
-     "url": "https://www.bk.mufg.jp/report/whatsnew/MUFG-FOCUSUSAJ-07-29-2026.pdf#1",
-     "site": "三菱ＵＦＪ銀行",
-     "published": null
+     "title": "Econoday Economic Report: United States",
+     "url": "https://cmegroup.econoday.com/byevent?cty=US&fid=625683&lid=0&year=2026#1",
+     "site": "econoday.com",
+     "published": "2026-08-06T16:00:00+00:00"
     }
    ]
   },
@@ -87,55 +87,49 @@
    "model": "deepseek-v4-pro",
    "approved": false,
    "scores": {
-    "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 4,
+    "accuracy": 2,
+    "policy_reading": 2,
+    "overreach": 2,
     "quotes": 5,
-    "context": 4,
+    "context": 3,
     "clarity": 3
    },
    "observations": [
-    "I verified the dissent names and vote count against the new statement: Hammack, Kashkari, Logan preferred a 1/4 point hike, vote 9–3, and all three names and the rate range are quoted correctly.",
-    "I tested the stance score of 10 against the market brief. The brief supports a 'hawkish hold' read, with the vote as the main hawkish signal and the press conference offsetting it. A score of 10 (moderately hawkish relative to neutral) is defensible, but the summary does not state the score and the cards only partially carry the weight; see policy_reading issue.",
-    "I checked every quoted phrase against the two statements: 'is continuing its policy of maintaining ample reserves' matches n.2 current; 'reaffirmed' matches n.2 previous; the dissent sentence matches n.5. No misquotes found.",
-    "I checked the factual claim that June's vote was unanimous 12–0 against the previous statement's vote line: confirmed."
+    "I verified the vote change against the aligned statements: the current statement says 'approved... by a 9–3 vote' and names Hammack, Kashkari, and Logan as preferring to raise the target range by 1/4 point; the draft reproduces the names and vote correctly.",
+    "I checked the wording change in card 2 against the previous and current statements: 'reaffirmed its policy' and 'is continuing its policy' are the exact words, so that quote is clean.",
+    "I tested the hawkish-hold reading against the market brief and the statement's own signal; the notes' language is broadly hawkish, which makes the stance_score of 30 appear inconsistent with the stated interpretation.",
+    "I checked the roles of the named dissenters and found that all three—Hammack, Kashkari, and Logan—are Reserve Bank presidents, so the claim that only two of the three are Reserve Bank presidents is factually wrong."
    ],
    "issues": [
     {
-     "where": "card 1",
+     "where": "card 5 | what_it_means",
      "severity": "must_fix",
-     "problem": "The why_it_matters says the three dissents 'signal a meaningfully higher bar for holding rather than moving on rates' and 'a live internal case for tightening.' The statement itself gives no reason for their preference beyond the rate decision, and the draft reaches into motives (a higher internal bar, a live case) that the wording does not support. A careful reader could be misled into thinking these reasons came from the Committee.",
-     "fix": "Reword to: 'Three dissenters—including Presidents Hammack, Kashkari and Logan—preferred a quarter-point increase, which shows support for tightening among a minority of the Committee rather than a unanimous consensus for holding. This is a hawkish shift from June's 12–0 vote.' Keep the press-conference offset sentence as is, since it reflects the market brief, and attribute it clearly as a market read."
+     "problem": "It says 'Two of the three are Reserve Bank presidents rather than Governors.' All three named dissenters—Beth M. Hammack, Neel Kashkari, and Lorie K. Logan—are Reserve Bank presidents. That is a factual error and would mislead readers about the composition of the dissent.",
+     "fix": "Change to 'All three are Reserve Bank presidents rather than Governors.' Or, to avoid relying on titles outside the statement, delete that sentence and stick to the named vote."
     },
     {
-     "where": "card 1",
+     "where": "card 1 | what_it_means",
      "severity": "must_fix",
-     "problem": "The why_it_matters uses 'including presidents Hammack, Kashkari and Logan.' Only Hammack and Logan are Reserve Bank presidents; Kashkari is a president, but the phrase 'including presidents' before all three names implies all three are presidents, which is also slightly redundant with the what_it_means line. More importantly, card 5 correctly states 'two Reserve Bank presidents and one Governor,' so card 1's phrasing conflicts with card 5.",
-     "fix": "Remove 'presidents' before the names in card 1, or write 'Hammack, Kashkari and Logan' only, and let card 5 carry the role detail."
-    },
-    {
-     "where": "card 5",
-     "severity": "must_fix",
-     "problem": "The why_it_matters says 'two Reserve Bank presidents and one Governor,' which is factually correct (Hammack and Logan are presidents; Kashkari is a Governor). This is good, but it is still a bit of a hedge: it does not name which is which, which is fine. The larger problem is that the phrase 'raises the bar for continued holds' asserts a motive or consequence the statement does not state. The dissent paragraph only reports their preferred action.",
-     "fix": "Reword to remove the unsupported causal claim: 'The move from zero to three dissents shows a real split over whether policy is restrictive enough, and it is the main hawkish signal in an otherwise nearly unchanged statement. The statement itself gives no reason for the dissenters' preference.'"
-    },
-    {
-     "where": "card 2",
-     "severity": "suggestion",
-     "problem": "The what_it_means is solid, but the why_it_matters is somewhat redundant with the what_it_means ('housekeeping edit' and 'no new signal' say nearly the same thing). A tighter why_it_matters would point to the one thing that could matter: markets often scan every wording change for signals, so an explicit no-signal note has value because it pre-empts speculation.",
-     "fix": "Change why_it_matters to: 'Markets scrutinize every wording shift in this statement for signals about the rate path. Calling this out as housekeeping—rather than a change in the stance or the reserve framework—helps investors avoid reading a policy shift into an editorial update.'"
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary is three clauses and approaches but slightly exceeds two short sentences. It also does not explicitly name the dissenting preferences (a quarter-point hike) which is the single most important fact in the statement.",
-     "fix": "Tighten to two sentences: 'The Fed held rates at 3.50%–3.75% as expected, but the vote turned 9–3: Hammack, Kashkari and Logan preferred a quarter-point hike after June's unanimous decision. The rest of the statement was nearly unchanged, and the press conference softened the hawkish read.'"
+     "problem": "It calls this 'the first dissent of this cycle.' That is not established by the two statements shown and reaches beyond the releases provided. The page only shows a change from June's 12–0 vote, not the full cycle history.",
+     "fix": "Replace with 'a break from June's unanimous vote' or 'the first dissent shown in this comparison'—or verify the full cycle history before claiming it is the first."
     },
     {
      "where": "stance_score",
+     "severity": "must_fix",
+     "problem": "The score of 30 conflicts with the notes' 'hawkish hold' reading and the market brief. On a standard 0-dovish/100-hawkish scale, 30 signals a dovish statement, while three tightening dissents and unchanged hawkish wording point to a hawkish lean or hawkish hold.",
+     "fix": "Move the stance score above neutral and consistent with the brief—for example, roughly 60–65 on a 0 dovish/100 hawkish scale—or clarify the scale if it is inverted."
+    },
+    {
+     "where": "card 2 | headline",
      "severity": "suggestion",
-     "problem": "The score of 10 is within the range a Fed insider might assign to a 'hawkish hold' with a dissenting pro-hike bloc offset by a dovish press conference. However, the score is not visible or explained anywhere on the draft, and the cards do not carry enough of the hawkish weight—especially card 1's 'live internal case for tightening' which is partly overreach—to justify the number to a reader.",
-     "fix": "Either keep 10 and make the card language match that weight precisely without overreach, or move to 8-9 to reflect the heavy offset from the press conference. If keeping 10, ensure the summary or a visible note says why the vote-based hawkish signal outweighs the press-conference offset."
+     "problem": "'No substantive change' is slightly too broad because the vote split and the added dissent are substantive new information, even though the policy wording itself is unchanged.",
+     "fix": "Use 'No substantive change in policy wording' or 'Only a non-signal wording edit' to avoid contradicting the vote cards."
+    },
+    {
+     "where": "card 5 | why_it_matters",
+     "severity": "suggestion",
+     "problem": "The note emphasizes elevated inflation but misses that the statement repeats the distinctive commitment 'The Committee will deliver price stability,' which reinforces the hawkish signal alongside the dissents.",
+     "fix": "Add a brief mention that the statement repeats 'The Committee will deliver price stability' as part of the same hawkish signal."
     }
    ]
   },
@@ -153,11 +147,9 @@
     "clarity": 5
    },
    "observations": [
-    "Quote verification: Card 2 uses 'is continuing its policy of maintaining ample reserves' against the new statement and 'reaffirmed' from June. Both match the aligned text exactly.",
-    "Policy reading: The stance_score of 9 matches the market brief (a 'hawkish hold' with a pro-hike dissenting bloc softened by the press conference) and is now supported by the summary explicitly saying the press conference softened the read. The earlier overreach on motives is gone.",
-    "Dissent names: Card 1 now avoids the 'presidents' error from round 1. It lists only the names, and card 5 confirms the detail.",
-    "Overreach check: Card 5 no longer claims the dissents raise the bar for holds or assert a motive; it states only what the statement says and attributes the split as the main hawkish signal, consistent with market commentary.",
-    "Clarity check: The summary is two short sentences, and the why_it_matters entries add mechanism (market scrutiny of wording, pre-empting speculation) without restating the wording changes."
+    "Verified the 9-3 vote and all three dissenting names against the new statement; Hammack, Kashkari, and Logan are exact and their preferred action is accurately described.",
+    "Checked the quoted phrase “The Committee will deliver price stability” against the current statement; it is verbatim and used in the correct hawkish context.",
+    "Confirmed the earlier must_fix issues are fixed: the dissenters are now correctly described as all Reserve Bank presidents, the note no longer claims a cycle-first dissent, and the stance score now aligns with the market brief’s hawkish-hold reading."
    ],
    "issues": []
   }

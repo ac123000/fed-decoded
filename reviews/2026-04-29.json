@@ -5,19 +5,31 @@
  "transcript": [
   {
    "stage": "market_brief",
-   "brief": "**1. Was the decision expected?**\nYes. Multiple sources say holding rates at 3.50%–3.75% matched market expectations.\n\n**2. Hawkish, dovish, or about the same?**\nCommentators read the statement as **slightly more hawkish / less dovish than March**, mainly because of the dissents and inflation language—not because the rate decision changed. J.P. Morgan said the Fed “held rates steady as previously expected” and that the majority did not formally shift guidance away from easing. Bankinter called it “not a significant change” from March but said it kept alive a “higher-for-longer” scenario. The clearest hawkish signal was the vote: three participants (Hammack, Kashkari, Logan) supported holding rates but opposed keeping an “easing bias” in the statement. Chinese coverage described the 8–4 vote as the largest dissent since 1992 and said the Fed’s stance was becoming more cautious. Some disagreement appeared in interpretation: J.P. Morgan stressed the statement still retained an easing bias, while Chinese analysts emphasized the hawkish dissent and reduced odds of near-term cuts.\n\n**3. Wording changes in focus**\n- Inflation changed from “somewhat elevated” (March) to “elevated, in part reflecting the recent increase in global energy prices”.\n- Middle East language shifted from “implications … are uncertain” to “contributing to a high level of uncertainty”.\n- The “easing bias” wording drew the most attention because three dissents targeted it.",
+   "brief": "**1. Expected?** Yes. The hold at 3.50%–3.75% was widely expected .\n\n**2. Hawkish, dovish, or same?** Commentators read the *decision* as little changed from March, but the *tone and vote* as tilting hawkish . The key reason: three dissents against retaining an “easing bias.” Bankinter said it was “not a significant change” from March but kept alive the “higher for longer” scenario . Oppenheimer said investors looking for hawkish signals “got more than they expected” . J.P. Morgan noted Powell acknowledged the committee’s “center is moving toward a more neutral place,” though the majority kept the easing language . Market reaction was hawkish-leaning: stocks fell, the dollar rose, and Treasury yields jumped .\n\n**3. Wording changes focused on:** Inflation was upgraded from “remains somewhat elevated” (March) to “elevated, in part reflecting the recent increase in global energy prices” . Middle East uncertainty was strengthened to “contributing to a high level of uncertainty” . The forward-guidance phrase “additional adjustments” was retained, and three members dissented specifically against that easing bias .",
    "sources": [
     {
-     "title": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
-     "url": "https://federalreserve.gov/monetarypolicy/files/monetary20260429a1.pdf",
-     "site": "Federal Reserve Board (.gov)",
-     "published": null
+     "title": "降息预期骤然降温！美联储“按兵不动”，能源价格搅动宽松周期",
+     "url": "https://www.stcn.com/article/detail/3893362.html#1",
+     "site": "证券时报",
+     "published": "2026-04-30T16:00:00+00:00"
     },
     {
-     "title": "Implementation Note issued March 18, 2026",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a1.htm#1",
-     "site": "Federal Reserve Board (.gov)",
-     "published": null
+     "title": "U.S. Fed keeps interest rate unchanged amid high energy prices",
+     "url": "http://english.news.cn/20260430/397eecd0887646ef8db7b0f0beaf8485/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-04-29T16:00:00+00:00"
+    },
+    {
+     "title": "FOMC Statement: April 2026",
+     "url": "https://am.jpmorgan.com/be/en/asset-management/liq/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-april-2026/",
+     "site": "J.P. Morgan",
+     "published": "2026-04-28T16:00:00+00:00"
+    },
+    {
+     "title": "Update: U.S. Fed keeps interest rate unchanged amid high energy prices",
+     "url": "http://english.news.cn/20260430/e2d08851a205478086c6ebc748c9fc44/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-04-29T16:00:00+00:00"
     },
     {
      "title": "通胀风险高悬加剧美联储分歧 美债收益率跃升8个基点",
@@ -26,28 +38,10 @@
      "published": "2026-04-29T16:00:00+00:00"
     },
     {
-     "title": "美联储内部“鹰风阵阵” 通胀担忧升温推高加息声浪",
-     "url": "https://www.cnfin.com/hs-lb/detail/20260522/4415954_1.html#1",
-     "site": "中国金融信息网",
-     "published": "2026-05-21T16:00:00+00:00"
-    },
-    {
-     "title": "NEXUS338",
-     "url": "https://nexus338.com/wp-content/uploads/FOMC-2026-04-29-Press-Release-Change-Web-Nexus338.pdf#1",
-     "site": "Nexus338",
-     "published": null
-    },
-    {
-     "title": "the American people.",
-     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260429.pdf#4",
-     "site": "Federal Reserve Board (.gov)",
-     "published": null
-    },
-    {
-     "title": "【环球财经】美联储宣布维持利率不变",
-     "url": "https://www.cnfin.com/hs-lb/detail/20260319/4388025_1.html#1",
-     "site": "中国金融信息网",
-     "published": "2026-03-18T16:00:00+00:00"
+     "title": "NIFD 官方网站",
+     "url": "http://www.nifd.cn/SeriesReport/Details/4909#1",
+     "site": "国家金融与发展实验室",
+     "published": "2026-05-05T16:00:00+00:00"
     },
     {
      "title": "美联储，“分裂”了",
@@ -56,10 +50,10 @@
      "published": "2026-05-02T16:00:00+00:00"
     },
     {
-     "title": "FOMC Statement: April 2026",
-     "url": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-april-2026",
-     "site": "J.P. Morgan",
-     "published": "2026-04-28T16:00:00+00:00"
+     "title": "Talking Points",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_may.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
     },
     {
      "title": "ANALISIS Y MERCADOS Comunicado de la Fed (FOMC)",
@@ -68,16 +62,22 @@
      "published": null
     },
     {
-     "title": "The manager turned first to an overview of market developments during the intermeeting period.",
-     "url": "http://federalreserve.gov/monetarypolicy/files/fomcminutes20260429.pdf#2",
+     "title": "Instant Insight: Post-Fed Commentary - Instant Insight: Post-Fed Commentary",
+     "url": "https://bit.ly/493McxM?trk=public_post-text#1",
+     "site": "Oppenheimer.com",
+     "published": null
+    },
+    {
+     "title": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+     "url": "https://federalreserve.gov/monetarypolicy/files/monetary20260429a1.pdf",
      "site": "Federal Reserve Board (.gov)",
      "published": null
     },
     {
-     "title": "U.S. Fed keeps interest rate unchanged amid high energy prices",
-     "url": "http://english.news.cn/20260430/397eecd0887646ef8db7b0f0beaf8485/c.html#1",
-     "site": "Xinhua",
-     "published": "2026-04-29T16:00:00+00:00"
+     "title": "米国株、ダウ続落 一時400ドル安 金融政策の不透明感や原油高で - 日本経済新聞",
+     "url": "https://www.nikkei.com/nkd/company/us/BA/news/?DisplayType=3&ng=DGXZQOFL2934K029042026000000#1",
+     "site": "日本経済新聞",
+     "published": "2026-06-08T16:00:00+00:00"
     }
    ]
   },
@@ -88,55 +88,41 @@
    "approved": false,
    "scores": {
     "accuracy": 4,
-    "policy_reading": 4,
+    "policy_reading": 3,
     "overreach": 3,
     "quotes": 5,
     "context": 4,
-    "clarity": 4
+    "clarity": 5
    },
    "observations": [
-    "Verified the rate range and vote are consistent with the facts read from the statement: 3.50%–3.75% and an 8–4 vote, with the three additional dissents named correctly.",
-    "Checked the stance score against the market brief. The brief says 'slightly more hawkish / less dovish than March,' and the summary and inflation card lean hawkish, so a 25 (mildly hawkish) is defensible, though it is borderline given voting dissents are formal not policy.",
-    "Verified the inflation quote: the statement says 'elevated, in part reflecting the recent increase in global energy prices,' and the card quotes this correctly.",
-    "Checked the January/February 2026 history of 'some signs of stabilization' for context; no such phrase appears in these statements, so no historical term was misused.",
-    "Compared the Middle East card to the exact old and new wording; the card paraphrases accurately but the why_it_matters attributes a motive—'a reason to proceed carefully'—not stated in the statement."
+    "Verified quoted phrases against the two statements: \"elevated\", \"remains somewhat elevated\", \"on average\", and \"contributing to a high level of uncertainty\" all appear exactly as quoted.",
+    "Checked the vote detail: the current vote is 8–4, and March was 11–1, so the draft's statement that the split is wider than in March is accurate.",
+    "Tested the stance score against the market brief: the brief describes the tone and vote as tilting hawkish, so a score of 35 appears inconsistent on the usual dovish-to-hawkish scale."
    ],
    "issues": [
     {
-     "where": "note 5 why_it_matters",
-     "severity": "must_fix",
-     "problem": "The sentence 'Two of them regional Fed presidents who also vote on future decisions' is factually imprecise and misleading. All three-Hammack (Cleveland), Kashkari (Minneapolis), and Logan (Dallas)-are regional Fed presidents, and all are voting members in 2026. Saying 'two of them' is wrong.",
-     "fix": "Say 'three of them regional Fed presidents who also vote on future decisions' or simply remove the parenthetical 'three of them' if it does not add value."
-    },
-    {
-     "where": "note 2 why_it_matters",
-     "severity": "must_fix",
-     "problem": "The final sentence, 'It does not by itself change the policy signal but reinforces the Committee's emphasis on uncertainty as a reason to proceed carefully,' claims a motive the statement does not give. The statement does not say uncertainty is a reason to proceed carefully; it says the Committee is attentive to risks. This is the kind of overreach the rubric prohibits.",
-     "fix": "Rewrite: 'On its own the edit does not change the policy signal, but it concentrates the uncertainty language on the Middle East rather than treating it as a separate risk.'"
-    },
-    {
-     "where": "note 1 why_it_matters",
-     "severity": "suggestion",
-     "problem": "The claim 'the Fed usually looks through' energy prices is a general analytical statement that may be accurate but is not derived from the statement and could mislead a non-specialist into thinking this is settled Fed doctrine.",
-     "fix": "Soften to 'a factor the Fed often treats as temporary' or drop the phrase."
-    },
-    {
-     "where": "note 5 what_it_means",
-     "severity": "suggestion",
-     "problem": "The phrase 'voted with the majority on the rate' is slightly off: they supported the rate decision but voted against the action as stated. A careful reader may find 'voted with the majority on the rate' imprecise.",
-     "fix": "Say 'supported maintaining the target range but voted against the statement's easing-bias language.'"
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary says 'the main change is more hawkish,' which slightly overstates the market brief, where J.P. Morgan said the majority did not formally shift guidance away from easing and the rate path was unchanged.",
-     "fix": "Say 'the statement skewed modestly more hawkish' or 'the tone is slightly more hawkish.'"
-    },
-    {
      "where": "stance_score",
+     "severity": "must_fix",
+     "problem": "A score of 35 appears too dovish/neutral for a statement the market read as having a hawkish tilt. On the usual 0=dovish to 100=hawkish scale, 35 would point in the dovish direction, but the notes themselves emphasize firmer inflation language and dissents against the retained easing bias.",
+     "fix": "Raise the stance score to modestly hawkish territory above neutral, for example 55–65, or clarify the scale if it is not the standard dovish-to-hawkish scale."
+    },
+    {
+     "where": "card 1 | why_it_matters",
+     "severity": "must_fix",
+     "problem": "The phrase \"the Fed treats as largely outside its control\" is not stated in the statement and is an outside characterization. This overreaches the text.",
+     "fix": "Replace with wording grounded in the statement, such as: \"The energy-price attribution softens the signal somewhat by tying part of the elevation to a specific external factor rather than broad-based price pressures.\""
+    },
+    {
+     "where": "card 2 | what_it_means",
      "severity": "suggestion",
-     "problem": "A stance score of 25 is defensible against the brief, but the draft itself says 'the main change is more hawkish.' If the intended scale ranges from very dovish to very hawkish with 50 neutral, 25 is close to neutral-mildly hawkish. This is the right neighborhood but could be questioned.",
-     "fix": "Keep 25 and ensure the summary says 'slightly more hawkish' as above, or adjust to 30 to reflect three hawkish dissents."
+     "problem": "\"Equally uncertain factor\" slightly mischaracterizes the previous statement, which said the implications were uncertain but did not rank them as equally uncertain.",
+     "fix": "Say \"a separate factor described as uncertain\" or \"a separate uncertainty\" instead of \"equally uncertain factor.\""
+    },
+    {
+     "where": "card 1 | what_it_means",
+     "severity": "suggestion",
+     "problem": "\"Attributes part of the increase\" could be read as saying inflation has risen; the statement says inflation is elevated, partly due to energy prices.",
+     "fix": "Use \"attributes part of the current elevation\" rather than \"part of the increase.\""
     }
    ]
   },
@@ -150,15 +136,13 @@
     "policy_reading": 5,
     "overreach": 5,
     "quotes": 5,
-    "context": 4,
+    "context": 5,
     "clarity": 5
    },
    "observations": [
-    "Verified note 1 headline's quote against both statements: the new statement says \"elevated, in part reflecting the recent increase in global energy prices\"; the previous says \"somewhat elevated.\" The change is accurately reflected. Confirmed the jobs language change from \"Job gains have remained low\" to \"Job gains have remained low, on average\" is correctly captured.",
-    "Checked stance_score of 25 against the market brief. The brief says the statement was read as slightly more hawkish but not a significant change, matching a score near neutral-mildly hawkish (0=dovish, 50=neutral, 100=hawkish). The summary now says \"slightly more hawkish,\" fixing the round 1 overstatement.",
-    "Confirmed vote detail: Hammack, Kashkari, and Logan are indeed the three regional Fed presidents (Cleveland, Minneapolis, and Dallas respectively) who voted against the action while supporting the rate level. The round 1 must_fix issue about 'two of them' is fixed in the new draft.",
-    "Examined note 2's what_it_means and why_it_matters for overreach. The new why_it_matters no longer claims the Committee is using uncertainty as a reason to proceed carefully; it now only says the edit concentrates the uncertainty language on the Middle East, which is exactly what the wording change does.",
-    "Verified that no quotes other than from the two statements appear in quotation marks, and that note 5's why_it_matters no longer contains the imprecise 'voted with the majority on the rate' phrasing."
+    "Checked the two round-1 must_fix items: stance_score is now 60, within the 55–65 modestly hawkish range, and the unsupported “outside its control” characterization in card 1 has been replaced with the energy-price attribution sentence.",
+    "Verified all quoted phrases against the statements: “elevated,” “remains somewhat elevated,” “on average,” and “contributing to a high level of uncertainty” are exact.",
+    "Confirmed vote facts: current vote is 8–4; dissenters Miran, Hammack, Kashkari, and Logan match the statement, and “wider split than in March” is accurate because March was 11–1."
    ],
    "issues": []
   }

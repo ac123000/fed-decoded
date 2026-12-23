@@ -5,13 +5,13 @@
  "transcript": [
   {
    "stage": "market_brief",
-   "brief": "1. **Was the decision expected?** Yes. Multiple reports state the rate hold was in line with market expectations, marking the second consecutive pause since the Fed's three cuts late last year.\n\n2. **Hawkish, dovish, or unchanged?** Commentators largely read the statement as **neutral**, though the backdrop was seen as tilting cautious/hawkish. MUFG's George Goncalves called it a \"neutral\" statement whose tweaks were designed to avoid signaling anything specific while showing vigilance over Middle East risks. However, analysts noted the upgraded inflation projections and energy shock raised the bar for near-term easing; some saw the Fed as \"slightly hawkish\" and cautious. Disagreement was limited: the statement itself changed little, but the inflation forecast revisions and Powell's energy-inflation remarks drove the hawkish interpretation.\n\n3. **Wording changes focused on:** The key addition was that \"the implications of developments in the Middle East for the U.S. economy are uncertain\". A minor labor-market tweak changed \"unemployment rate has shown some signs of stabilization\" (January) to \"little changed in recent months\". Dissents fell from two (Miran and Waller) to one (Miran).",
+   "brief": "**1. Was the decision expected?**\nYes. Markets widely expected rates to stay at 3.50%–3.75%; CME data showed nearly 99% odds of no change before the meeting .\n\n**2. Hawkish, dovish, or about the same?**\nCommentators largely read the **statement itself as near-neutral or only slightly changed**, but the **press conference and projections as hawkish**. MUFG called the statement \"neutral,\" with tweaks designed to avoid signaling . Wellington Management said the statement and projections were broadly in line with expectations, but Powell's press conference \"clearly strengthened hawkish signals\" on the future rate path . Chinese financial media similarly framed the package as \"higher for longer\" and a tightening of easing expectations . Some disagreement existed: Goldman Sachs Asset Management still expected two more cuts this year, contingent on the Iran conflict's duration .\n\n**3. Wording changes in focus**\n- **New Middle East sentence**: \"The implications of developments in the Middle East for the U.S. economy are uncertain\" — widely flagged as the biggest statement change versus January .\n- **Labor market tweak**: January said unemployment \"has shown some signs of stabilization\"; March said it \"has been little changed in recent months,\" read as a slight downgrade .\n- **Powell's inflation language**: \"Higher energy prices will push up overall inflation\" drew heavy attention .",
    "sources": [
     {
-     "title": "FOMC Results March 2026",
-     "url": "https://www.agwestfc.com/education-and-resources/industry-and-economic-insights/industry-insights/monthly-market-report/economic-updates/2026/03/24/fomc-results-march-2026",
-     "site": "AgWest Farm Credit",
-     "published": "2026-03-23T16:00:00+00:00"
+     "title": "威灵顿投资管理：通胀上行风险受关注 美联储释放鹰派信号",
+     "url": "https://www.sohu.com/a/998547764_120988576?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334#1",
+     "site": "手机搜狐网",
+     "published": "2026-03-19T16:00:00+00:00"
     },
     {
      "title": "the American people.",
@@ -20,9 +20,15 @@
      "published": null
     },
     {
-     "title": "U.S. stocks plunge as energy-driven inflation worries investors",
-     "url": "http://www.chinaview.cn/northamerica/20260319/00d4187d13004369b678f45f24ef0ea2/c.html#1",
-     "site": "Chinaview.cn",
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-03-17T16:00:00+00:00"
+    },
+    {
+     "title": "昨夜，全线跳水！美联储：不降息！鲍威尔发声",
+     "url": "https://www.stcn.com/article/detail/3684538.html#1",
+     "site": "证券时报",
      "published": "2026-03-18T16:00:00+00:00"
     },
     {
@@ -32,10 +38,34 @@
      "published": "2026-03-18T16:00:00+00:00"
     },
     {
-     "title": "Minutes of the Federal Open Market Committee",
-     "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20260318.pdf?ftag=YHF4eb9d17#1",
+     "title": "美联储“按兵不动”藏玄机__经济网_国家一类新闻网站",
+     "url": "https://www.ceweekly.cn/international/2026/0320/491121.html#1",
+     "site": "经济网",
+     "published": "2026-03-19T16:00:00+00:00"
+    },
+    {
+     "title": "Transcript of Chair Powell's Press Conference Opening Statement January 28, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
      "site": "Federal Reserve Board (.gov)",
      "published": null
+    },
+    {
+     "title": "Implementation Note issued March 18, 2026",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a1.htm#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
+     "url": "https://english.news.cn/20260319/6f2d632dc72e4598a286e8c9afdeb679/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-03-18T16:00:00+00:00"
+    },
+    {
+     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
+     "url": "https://english.news.cn/20260319/45b77d6ad981482d90fcf1d5644817fc/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-03-18T16:00:00+00:00"
     },
     {
      "title": "FOMC Keeps Policy Unchanged in January, Remains Well Positioned to Respond to an Evolving Economic Outlook",
@@ -44,91 +74,15 @@
      "published": null
     },
     {
-     "title": "昨夜，全线跳水！美联储：不降息！鲍威尔发声",
-     "url": "https://www.stcn.com/article/detail/3684538.html#1",
-     "site": "证券时报",
-     "published": "2026-03-18T16:00:00+00:00"
-    },
-    {
-     "title": "美联储维持利率不变 地缘扰动或推迟降息",
-     "url": "https://news.qq.com/rain/a/20260320A07Y0T00?suid=&media_id=#1",
-     "site": "QQ News",
-     "published": "2026-03-19T16:00:00+00:00"
-    },
-    {
      "title": "FOMC holds policy unchanged in March as geopolitical uncertainty clouds the economic outlook",
      "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_march_final.pdf#1",
      "site": "Supervision Outreach",
-     "published": null
-    },
-    {
-     "title": "Federal Reserve issues FOMC statement",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm?utm_source=896309&utm_medium=email#1",
-     "site": "Federal Reserve Board (.gov)",
-     "published": "2026-01-27T16:00:00+00:00"
-    },
-    {
-     "title": "美联储，不降息！局势升级，金融市场巨震",
-     "url": "https://www.sohu.com/a/998321518_120988533?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334&spm=smpc.channel_248.block3_308_NDdFbm_1_fd.1.1773879303905gX6sNxv_324&_trans_=060008_lym#1",
-     "site": "手机搜狐网",
-     "published": "2026-03-18T16:00:00+00:00"
-    },
-    {
-     "title": "FEDERAL RESERVE press release",
-     "url": "https://psc.ky.gov/pscecf/2026-00099/allyson%40hloky.com/07072026110131/2026-00099_PSC_AG_DR_Set_1_No_161_Attachment_E.pdf#1",
-     "site": "Kentucky.gov",
      "published": null
     }
    ]
   },
   {
    "round": 1,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 3,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 4
-   },
-   "observations": [
-    "Verified quotes: 'the implications of developments in the Middle East for the U.S. economy are uncertain' matches the new statement exactly; 'unemployment rate has shown some signs of stabilization' and 'little changed in recent months' both appear as stated.",
-    "Checked the vote: the new statement lists 11 affirmative voters including Waller, with Miran as the lone dissent preferring a quarter-point cut, matching the draft's note 5 and the 11–1 fact read.",
-    "Tested the stance score of 10 against the market brief, which reads the statement as neutral with some cautious/hawkish backdrop. A score of 10 sits at the neutral/is dovish end of the scale at first glance, but the brief's central reading (neutral statement) supports a neutral score; the disagreement noted in the brief is between 'neutral' and 'slightly hawkish', so a score at the very edge of neutral is defensible but should be justified.",
-    "Confirmed the rate range and decision label from the statement: maintained at 3-1/2 to 3-3/4 percent, matching 3.50%–3.75%."
-   ],
-   "issues": [
-    {
-     "where": "note 2",
-     "severity": "must_fix",
-     "problem": "The note claims the Middle East line 'raises the bar for near-term easing by pointing to a potentially inflationary supply-side risk'. The statement's sentence makes no reference to inflation, energy prices, or supply-side risk; it says only that the implications are 'uncertain'. This imputes a mechanism (inflation risk from energy) that appears in the market commentary about Powell's remarks and the forecast changes, not in the statement wording itself, so a reader would be misled into thinking the FOMC said this.",
-     "fix": "Reframe why_it_matters to what the statement itself supports: the Committee is flagging an additional source of uncertainty that it is monitoring, without indicating any directional implication for growth, inflation, or the path of policy. If a market reaction commentary is desired, attribute the potentially inflationary reading to the inflation-projection revisions and background commentary, not to the statement line."
-    },
-    {
-     "where": "note 1",
-     "severity": "suggestion",
-     "problem": "'The view of the labor market is essentially unchanged' is a fair but slightly flat characterisation; the change from 'has shown some signs of stabilization' to 'has been little changed in recent months' is a modest de-emphasis of any emerging trend in the unemployment rate. The note gets the descriptive reading right but the why_it_matters line is somewhat generic.",
-     "fix": "Consider a more precise mechanism: 'some signs of stabilization' in January had a mild 'conditions may be firming' connotation that could be read as validation for pausing; 'little changed in recent months' is more purely a level statement and removes even that faint forward signal. That distinction would make the note more useful to a market reader."
-    },
-    {
-     "where": "note 5",
-     "severity": "suggestion",
-     "problem": "'It is a modest, neutral-to-slightly-firm signal for the policy path' is reasonable but slightly hedged; Waller aligning with the consensus, while Miran's dissent remains, reduces dovish dissent from two to one. The note captures this, but 'removes a visible signal of division over whether to cut' is slightly overstated: one dissent remaining still signals division; the signal changes, it does not disappear.",
-     "fix": "Adjust to say it softens or reduces the prominent signal of division: from two dissenters to one. The one remaining dissent still tells markets the discussion on when to cut is live on the committee."
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "'The only substantive change' is workable given that the forward guidance and decision language are unchanged, but it slightly undervalues the vote change, which the summary omits entirely and is materially relevant to public reading of committee alignment.",
-     "fix": "Consider adding a brief clause on the dissent narrowing from two to one; for example, '…with the dissenting vote narrowing from two to one.'"
-    }
-   ]
-  },
-  {
-   "round": 2,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -141,13 +95,9 @@
     "clarity": 5
    },
    "observations": [
-    "Checked the quote in note 1: \"has been little changed in recent months\" appears verbatim in the current statement, and \"some signs of stabilization\" in the previous; both are exact.",
-    "Checked the vote detail: the current statement names Waller as voting for the action and Miran as the sole dissenter preferring a quarter-point cut; note 5 states this correctly.",
-    "Verified the summary's rate range of 3.50%–3.75% against the statement's 3-1/2 to 3-3/4 percent target range.",
-    "Tested the stance_score of 10 against the market brief (neutral) and the Fed insider reading; both agree the substantive changes (Middle East line, labor wording, dissents) are effectively neutral for near-term policy, so 10 is appropriate.",
-    "Confirmed that note 2's fix from round 1 was applied: the note no longer claims the Middle East line is inflationary or raises the easing bar, and now explicitly attributes any inflationary reading to the SEP and background commentary rather than the statement wording.",
-    "Confirmed that the suggestion on note 1 was incorporated: the what_it_means now distinguishes the January 'firming' connotation from the new level statement, which sharpens the mechanism.",
-    "Confirmed that the suggestion on note 5 was applied: the why_it_matters now says the signal 'softens' rather than disappears, which matches the one remaining dissent."
+    "Verified the changed labor-market wording against both statements: January's \"has shown some signs of stabilization\" becomes March's \"has been little changed in recent months,\" and the note quotes the key phrase exactly.",
+    "Checked the stance score of 5 against the market brief, which describes the statement itself as neutral or only slightly changed; the draft correctly avoids importing the hawkish message from the press conference/projections.",
+    "Confirmed the vote shift: the January 10–2 split narrows to 11–1 in March, with Waller joining the majority and Miran as the lone cut dissent, matching the note."
    ],
    "issues": []
   }

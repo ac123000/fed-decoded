@@ -5,19 +5,13 @@
  "transcript": [
   {
    "stage": "market_brief",
-   "brief": "**1. Was the decision expected?**\nYes. The 25bp hike to 4.00%–4.25% was widely expected and largely priced in before the meeting.\n\n**2. Hawkish, dovish, or about the same?**\nCoverage is **mixed but leans hawkish**, with notable disagreement over the statement versus the press conference.\n\n- **Hawkish read:** The unanimous 12–0 vote (versus October's 10–2) and the SEP/dot plot were seen as more hawkish than expected. The median dot implied roughly two more hikes in 2027, with 8 of 18 participants seeing three. J.P. Morgan said the statement language was essentially unchanged from October, but the forecasts signaled more tightening ahead.\n- **Dovish/neutral counterpoint:** Some analysts described a “hawkish dot plot, dovish press conference” split. Chair Warsh said inflation was “too high” but “not deteriorating,” and declined to call overall financial conditions tight. Markets did not fully buy the hawkish path: equities recovered from intraday losses, and Treasury yields fell after the press conference.\n\n**3. Wording changes focused on**\nThe key change was deleting October's line that “the accumulation of more information will help the Committee determine the policy stance,” replaced with “today's policy action will help support a timely return” of inflation to 2%. Commentators read this as shifting from a wait-and-assess stance to action. Economic-description language was largely unchanged.",
+   "brief": "**1. Was the decision expected?** Yes. Multiple sources say the 25bp hike was \"widely expected\" and \"in line with mainstream market expectations\".\n\n**2. Hawkish, dovish, or similar?** Commentators read the *statement itself* as little changed from October, but the *overall package* (dot plot and forecasts) as more hawkish. J.P. Morgan said there were \"essentially no changes to the statement language compared to October,\" while the projections signaled more tightening. Chinese coverage called the signals \"more hawkish than expected\". However, markets reversed intraday: after initially selling off, stocks and long-dated Treasuries rallied during Chair Warsh's press conference, which analysts read as easing fears of over-tightening. So there was disagreement between the hawkish projections and the more measured market reaction to Warsh's remarks.\n\n**3. Wording changes focused on:** The statement dropped October's line that \"the accumulation of more information\" would guide the next move, replacing it with \"today's policy action will help support a timely return of inflation\" to 2%. It also shifted from a 10–2 vote to a unanimous 12–0.",
    "sources": [
     {
-     "title": "美联储加息25个基点！明年幅度或翻倍",
-     "url": "https://finance.sina.com.cn/stock/marketresearch/2026-12-10/doc-inkcqznu6467602.shtml?cre=tianyi&mod=pcpager_news&loc=4&r=0&rfunc=82&tj=cxvertical_pc_pager_news&tr=340#1",
-     "site": "新浪财经",
-     "published": "2026-12-09T16:00:00+00:00"
-    },
-    {
-     "title": "For release at 2:00 p",
-     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf#1",
-     "site": "Federal Reserve Board (.gov)",
-     "published": null
+     "title": "Fed Raises Rates 25 Basis Points at December Meeting, Projects Two or More Hikes in 2027. Warsh Says ‘We’re on the Right Track’ J.P. Morgan",
+     "url": "https://www.jpmorgan.com/insights/markets-and-economy/economy/december-2026-federal-reserve-raises-rates-25-basis-points#1",
+     "site": "J.P. Morgan",
+     "published": "2026-12-10T16:00:00+00:00"
     },
     {
      "title": "December FOMC: The hawkish chorus grows louder",
@@ -32,45 +26,27 @@
      "published": "2026-12-10T16:00:00+00:00"
     },
     {
-     "title": "从＂积累信息＂到＂果断行动＂ 美联储声明之变暗藏＂持久战＂信号",
-     "url": "https://finance.sina.com.cn/money/bond/2026-12-10/doc-inkcrfum5994717.shtml#1",
-     "site": "新浪财经",
-     "published": "2026-12-09T16:00:00+00:00"
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm?slug=forecast&pageNumber=1&s_id=1257163356x34741c265489986t&utm_placement=80ta1f&rewritten=true#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-10-27T16:00:00+00:00"
     },
     {
-     "title": "美联储宣布年内第二次加息！2027年或有大动作？ - 今日头条",
-     "url": "https://www.toutiao.com/article/7717468720137880100/?wid=1797515364259#1",
-     "site": "今日头条",
-     "published": "2026-12-09T16:00:00+00:00"
+     "title": "【环球财经】美联储暂缓加息 美股仍面临利率与业绩双重考验",
+     "url": "https://www.cnfin.com/hs-lb/detail/20261029/4488158_1.html#1",
+     "site": "中国金融信息网",
+     "published": "2026-10-29T16:00:00+00:00"
     },
     {
      "title": "Federal Reserve issues FOMC statement",
-     "url": "https://fraser.stlouisfed.org/assets/js/pdfjs/web/viewer.html?file=%2Ffiles%2Fdocs%2Fhistorical%2FFOMC%2Fmeetingdocuments%2Fmonetary20261028a1.pdf#view=FitB#1",
-     "site": "Federal Reserve Bank of St. Louis",
-     "published": null
-    },
-    {
-     "title": "December FOMC: The hawkish chorus grows louder",
-     "url": "https://am.jpmorgan.com/hk/en/asset-management/adv/insights/market-insights/market-updates/on-the-minds-of-investors/the-hawkish-chorus-grows-louder/#1",
-     "site": "J.P. Morgan",
-     "published": "2026-12-09T16:00:00+00:00"
-    },
-    {
-     "title": "2026年12月美联储议息会议点评",
-     "url": "http://biznews.sohu.com/a/1112786040_115362#1",
-     "site": "手机搜狐网",
-     "published": "2026-12-09T16:00:00+00:00"
-    },
-    {
-     "title": "FOMC Statement: December 2026",
-     "url": "https://am.jpmorgan.com/hk/en/asset-management/adv/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/#1",
-     "site": "J.P. Morgan",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm#1",
+     "site": "Federal Reserve Board (.gov)",
      "published": "2026-12-08T16:00:00+00:00"
     },
     {
-     "title": "美国联邦公开市场委员会12月9日会议声明全文",
-     "url": "https://www.163.com/dy/article/LDONEAOA05198CJN.html?referFrom=#1",
-     "site": "网易手机",
+     "title": "美联储“鹰派加息”落地 长端收益率不升反降折射过度紧缩之忧",
+     "url": "https://finance.cnr.cn/gstj/20261210/t20261210_527899056.shtml#1",
+     "site": "央广财经",
      "published": "2026-12-09T16:00:00+00:00"
     },
     {
@@ -78,6 +54,30 @@
      "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_october2026.pdf#1",
      "site": "Supervision Outreach",
      "published": null
+    },
+    {
+     "title": "美联储“鹰派暂停”叠加基本面强劲 美债收益率曲线趋陡",
+     "url": "https://www.cnfin.com/zs-lb/detail/20261029/4487884_1.html#1",
+     "site": "中国金融信息网",
+     "published": "2026-10-28T16:00:00+00:00"
+    },
+    {
+     "title": "鹰派信号引发市场剧烈博弈 全球资产定价再校准",
+     "url": "https://m.cnfin.com/dz-lb//zixun/20261211/4507540_1.html#1",
+     "site": "Cnfin",
+     "published": "2026-12-10T16:00:00+00:00"
+    },
+    {
+     "title": "For release at 2:00 p",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "U.S. stocks close higher as Fed holds rates steady",
+     "url": "http://english.news.cn/20261029/f80380f9d16c4f11887371493d2b3211/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-10-28T16:00:00+00:00"
     }
    ]
   },
@@ -89,20 +89,36 @@
    "scores": {
     "accuracy": 5,
     "policy_reading": 5,
-    "overreach": 5,
+    "overreach": 4,
     "quotes": 5,
-    "context": 5,
-    "clarity": 5
+    "context": 4,
+    "clarity": 4
    },
    "observations": [
-    "Verified the rate range change: October 3.75%–4.00% to December 4.00%–4.25% matches 'raise... by 1/4 percentage point to 4 to 4-1/4 percent' and is rendered correctly in the summary and note 2.",
-    "Checked the vote change: 10–2 to 12–0 is stated correctly, and the draft identifies Cook and Hammack as the prior dissenters who joined the majority. The market brief confirms the vote was read as more hawkish, and the stance score of 20 with a Hawkish line is consistent with that.",
-    "Verified the quote in note 4: 'today's policy action will help support a timely return of inflation to the Committee's 2 percent goal' is exact from the new statement, and the dropped sentence matches October's wording.",
-    "Checked the 'why_it_matters' items for overreach: note 2 does not claim the statement itself introduced new rate projections but correctly distinguishes the unchanged balance-sheet language from the press conference dot plot, consistent with the brief. Note 1 mentions the median projection's two hikes but does not forecast, only rehearses what the external dot plot implies, which the statement itself does not contain but the brief confirms. No motives, forecasts, or investment advice found.",
-    "Confirmed that note 5 correctly describes the removed dissent paragraph as mechanical given the 12-0 vote, adding no extra signal.",
-    "The summary is two short sentences, and each note adds signal without restating old and new wording; note 4 in particular gives a mechanism (guidance raising the bar for a pause) rather than a generic line."
+    "Verified the exact quoted phrases in note 4: \"the accumulation of more information\" and \"today's policy action will help support a timely return\" match the previous and current statements.",
+    "Checked the vote and dissent details: previous 10–2 with Cook and Hammack dissenting, new 12–0; the notes handle the removed dissent paragraph correctly.",
+    "Tested the policy reading against the market brief: the notes limit themselves to the statement and do not import the dot plot or press conference."
    ],
-   "issues": []
+   "issues": [
+    {
+     "where": "note 4 headline",
+     "severity": "suggestion",
+     "problem": "\"Forward guidance retired\" is slightly too broad: the Committee dropped one data-dependent clause, not all forward-looking language; the price stability commitment remains.",
+     "fix": "Use a narrower headline such as \"Data-dependent clause dropped\" or \"Data-accumulation language removed\"."
+    },
+    {
+     "where": "note 4 why_it_matters",
+     "severity": "suggestion",
+     "problem": "The claim that \"the accumulation of more information\" language \"had appeared only in October\" cannot be verified from the two statements shown; only its presence in October and absence in December is established.",
+     "fix": "If the full statement history does not support \"only in October\", replace with \"appeared in the October statement and was dropped in December\"."
+    },
+    {
+     "where": "stance_score",
+     "severity": "suggestion",
+     "problem": "The raw score of 15 is unanchored without the scale. On a −100/+100 scale it reads as mildly hawkish; on a 0–100 scale it would read as dovish and conflict with the unanimous hike and dropped data clause.",
+     "fix": "State the scale in the product and confirm 15 is the intended mildly hawkish reading, or adjust if the scale is 0–100."
+    }
+   ]
   }
  ]
 }

@@ -65,33 +65,68 @@ const FL_DATA = {
  },
  "analysis": {
   "2026-01-28": {
-   "summary": "The Committee held the federal funds rate at 3.50%–3.75%. The key change is a more upbeat read on the labor market, with the downside-employment-risk language removed and unemployment described as stabilizing.",
-   "stance_score": 25,
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75% after three straight cuts. The statement’s biggest shift was dropping the December judgement that \"downside risks to employment rose in recent months,\" while describing activity as \"solid\" and the labor market as stabilizing.",
+   "stance_score": 58,
    "cards": {
     "1": {
-     "headline": "Activity now solid; unemployment stabilizing",
-     "what_it_means": "The Committee upgraded its read of growth from a \"moderate pace\" to a \"solid pace,\" and now says job gains \"have remained low\" while unemployment \"has shown some signs of stabilization.\" Its inflation characterization is trimmed to simply \"somewhat elevated,\" dropping the December note that inflation had moved up.",
-     "why_it_matters": "Removing the upward inflation qualifier and flagging a stabilizing labor market lowers the risk the Committee cites for further cuts, which can pull short-dated Treasury yields higher and keep borrowing costs for households firmer than December implied."
+     "headline": "Activity upgraded to solid, labor market stabilizing",
+     "what_it_means": "The Committee sounds more upbeat on growth, describing expansion as \"solid\" rather than moderate, and no longer says inflation moved up earlier this year. Its read on the labor market shifts from slowing gains and a rising jobless rate to the unemployment rate having \"shown some signs of stabilization.\"",
+     "why_it_matters": "The upgrades trim the case that the economy still needs support, which raises the bar for another cut. A firmer labor-market and growth read can feed through to higher two-year Treasury yields and a less dovish path priced into rate-sensitive borrowing."
     },
     "2": {
-     "headline": "Downside employment-risk sentence dropped",
-     "what_it_means": "The Committee deletes its December judgment that \"downside risks to employment rose in recent months,\" leaving only the standing line that it is attentive to risks on both sides of the mandate.",
-     "why_it_matters": "With the labor market no longer singled out as the weak side, the bar to hold rates steady sits higher than in December; less concern about employment reduces the case for near-term easing and lends support to longer yields."
+     "headline": "Employment downside-risk language removed",
+     "what_it_means": "The Fed deletes its December judgement that \"downside risks to employment rose in recent months.\" It still says it is \"attentive to the risks to both sides of its dual mandate\" and that uncertainty about the outlook remains elevated, but it no longer flags a specific upward drift in labor-market risk.",
+     "why_it_matters": "Removing the explicit point about rising employment risks is the statement’s clearest hawkish signal: it removes the labor-market justification for easing that the Fed had cited in December. The change signals the Committee sees the job market as more balanced, which reduces market and household expectations of near-term rate relief."
     },
     "3": {
-     "headline": "Rate held at 3.50%–3.75%",
-     "what_it_means": "The Committee maintained the target range at 3-1/2 to 3-3/4 percent, after cutting by a quarter point in December, and kept the standard guidance that future adjustments depend on incoming data, the outlook, and the balance of risks.",
-     "why_it_matters": "The hold was widely anticipated, so the signal lies not in the decision but in the firmer economic read around it; a pause alongside a more upbeat labor-market assessment points away from another cut until data warrant one."
+     "headline": "Rate held after three consecutive cuts",
+     "what_it_means": "The Fed pauses and holds the target range, a widely anticipated move after three reductions, and no longer conditions the decision \"in light of the shift in the balance of risks.\" The remaining guidance on assessing incoming data is unchanged.",
+     "why_it_matters": "Because the pause was expected, it carries little news on its own; the signal comes from the surrounding wording changes rather than the decision. Dropping the balance-of-risks qualifier aligns with the removal of the employment-risk language and reinforces that the bar for further easing has risen."
     },
     "5": {
-     "headline": "Reserve-management paragraph removed",
-     "what_it_means": "The sentence stating the Committee would begin purchases of shorter-term Treasury securities to maintain ample reserves is dropped from the statement.",
-     "why_it_matters": "This is an implementation detail and carries no signal on the policy-rate path; it affects Treasury and funding markets, where expectations of ongoing reserve purchases are not reaffirmed by this statement."
+     "headline": "Reserve-purchase sentence dropped",
+     "what_it_means": "The Fed removes the paragraph stating that reserve balances have declined to ample levels and that it will purchase shorter-term Treasury securities as needed to maintain an ample supply of reserves.",
+     "why_it_matters": "This is an operational detail; the rate outlook is not affected by its removal alone. It matters mainly for the front end of the Treasury market and funding conditions, as the statement no longer spells out the ongoing purchase approach that had been in place since December."
     },
     "6": {
-     "headline": "Two dissents, both favoring a cut",
-     "what_it_means": "The vote was 10–2. Governors Miran and Waller dissented in favor of lowering the target range by a quarter point.",
-     "why_it_matters": "Dissent in the direction of easing, including from a Governor, shows the internal debate now tilts to how soon to resume cuts rather than whether to keep holding, tempering the hawkish edge of the wording changes."
+     "headline": "Dissents narrow to two quarter-point cuts",
+     "what_it_means": "The vote is 10–2. Stephen I. Miran and Christopher J. Waller dissent in favor of a quarter-point cut. Miran had previously preferred a half-point cut, while Waller had voted with the majority, and Austan D. Goolsbee and Jeffrey R. Schmid no longer dissent.",
+     "why_it_matters": "The dissents align on a smaller, quarter-point cut, so the disagreement is now about easing a little rather than a lot. Waller’s shift from the majority to a cut preference adds a Governor to the dovish side, but no dissenter sought a hike, leaving the overall tilt toward holding rather than tightening."
+    }
+   },
+   "review": {
+    "approved": true,
+    "rounds": 3,
+    "scores": {
+     "accuracy": 5,
+     "policy_reading": 5,
+     "overreach": 5,
+     "quotes": 5,
+     "context": 5,
+     "clarity": 5
+    },
+    "writer": "deepseek-v4-pro",
+    "reviewer": "deepseek-v4-pro"
+   }
+  },
+  "2026-03-18": {
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75% and added a sentence flagging uncertainty from developments in the Middle East. The labor market wording was also softened, while the vote narrowed to a single dissent as Waller joined the majority.",
+   "stance_score": 5,
+   "cards": {
+    "1": {
+     "headline": "Unemployment now \"little changed\"",
+     "what_it_means": "The Committee replaced \"has shown some signs of stabilization\" with a plain statement that the unemployment rate has been little changed in recent months, a slightly softer characterization of the labor market.",
+     "why_it_matters": "Dropping the word stabilization trims the Fed’s confidence in the labor market, which keeps the door open to easing without moving the bar for a cut in either direction on its own."
+    },
+    "2": {
+     "headline": "New Middle East uncertainty sentence",
+     "what_it_means": "The Committee added that the implications of developments in the Middle East for the U.S. economy are uncertain, without describing those developments or saying what they might mean for inflation or activity.",
+     "why_it_matters": "This is the first time the statement names the Middle East, adding a fresh risk the Committee says it is weighing. Because the sentence gives no direction, it does not by itself raise or lower the bar for a move, but it signals the Committee is monitoring an energy-sensitive source of uncertainty."
+    },
+    "5": {
+     "headline": "Waller joins majority; lone dissent",
+     "what_it_means": "Christopher J. Waller moved from opposing a quarter-point cut in January to voting with the majority, leaving Stephen I. Miran as the only dissent, still favoring a quarter-point reduction.",
+     "why_it_matters": "Two dissenters in January narrowed to one, meaning fewer policymakers now prefer lower rates. Miran is a Governor, whose dissent carries extra weight as part of the Board. The rate outlook from the statement itself is otherwise unchanged."
     }
    },
    "review": {
@@ -109,24 +144,24 @@ const FL_DATA = {
     "reviewer": "deepseek-v4-pro"
    }
   },
-  "2026-03-18": {
-   "summary": "The Fed held the federal funds rate at 3.50%–3.75% for a second straight meeting, with the dissenting vote narrowing from two to one. The main wording change was a new line noting that the implications of Middle East developments for the U.S. economy are uncertain.",
-   "stance_score": 10,
+  "2026-04-29": {
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75%. The most notable change was an upgrade in the inflation language while three officials dissented specifically against the retained easing bias.",
+   "stance_score": 60,
    "cards": {
     "1": {
-     "headline": "Labor wording shifted to level",
-     "what_it_means": "The Committee replaced the claim that the unemployment rate has shown some signs of stabilization with a plain description that it has been little changed in recent months. The January phrasing carried a faint connotation that conditions may be firming; the new phrasing is purely a statement of the level, de-emphasizing any emerging trend in the unemployment rate.",
-     "why_it_matters": "Dropping the stabilization language removes the mild forward signal that could have been read as validating the pause. It does not change the bar for the next adjustment, but a market reader gets a slightly less directional read on the labor market."
+     "headline": "Inflation upgraded to \"elevated\"",
+     "what_it_means": "The Committee now describes inflation as \"elevated\" rather than \"remains somewhat elevated,\" and attributes part of the current elevation to the recent rise in global energy prices. It also notes job gains have remained low \"on average.\"",
+     "why_it_matters": "The firmer inflation assessment raises the bar for a near-term cut, since the Committee is signaling less comfort that prices are converging on its 2 percent goal. The energy-price attribution softens the signal somewhat by tying part of the elevation to a specific external factor rather than broad-based price pressures."
     },
     "2": {
-     "headline": "Middle East risk flagged as uncertain",
-     "what_it_means": "The Committee added that the implications of developments in the Middle East for the U.S. economy are uncertain. It names a specific source of risk to the outlook, beyond the existing general statement that uncertainty remains elevated, while making no judgement about how those developments will affect growth or inflation.",
-     "why_it_matters": "The line flags an additional uncertainty the Committee is watching, without indicating any directional implication for growth, inflation, or the path of policy. Any potentially inflationary reading comes from the SEP revisions and background commentary, not from this wording; on its own, it leaves the policy bar unchanged while signaling the Fed is closely monitoring the region."
+     "headline": "Middle East uncertainty strengthened",
+     "what_it_means": "The Committee folds the Middle East language into its main uncertainty sentence, saying developments there are \"contributing to a high level of uncertainty.\" The previous statement listed them as a separate uncertainty.",
+     "why_it_matters": "The edit weights the Middle East as a direct driver of the outlook rather than a side risk, reinforcing a cautious stance. It does not by itself change the policy path, but it gives the Committee another reason to wait rather than act."
     },
     "5": {
-     "headline": "Dissent narrows to one",
-     "what_it_means": "Christopher J. Waller joined the majority, leaving Stephen I. Miran as the only voter preferring to lower the federal funds rate by a quarter point. The policy decision itself is unchanged at 3.50%–3.75%.",
-     "why_it_matters": "The prominent signal of division over whether to cut softens, from two dissenters to one, but does not disappear: Miran’s remaining dissent tells markets the discussion on when to cut is still live on the Committee. It is a modest, neutral-to-slightly-firm signal for the policy path that does not by itself shift the rate outlook."
+     "headline": "Three dissenters oppose easing bias",
+     "what_it_means": "Three members—Hammack, Kashkari, and Logan—voted against the action because they supported holding rates but opposed including an easing bias. Miran again dissented in favor of a quarter point cut.",
+     "why_it_matters": "That three officials voted only against the easing bias signals a smaller majority is comfortable signaling further reductions, which raises the bar for a cut even as the decision itself was widely expected. The 8–4 count also marks a wider split than in March."
     }
    },
    "review": {
@@ -138,41 +173,6 @@ const FL_DATA = {
      "overreach": 5,
      "quotes": 5,
      "context": 5,
-     "clarity": 5
-    },
-    "writer": "deepseek-v4-pro",
-    "reviewer": "deepseek-v4-pro"
-   }
-  },
-  "2026-04-29": {
-   "summary": "The Fed held the federal funds rate at 3.50%–3.75% in an 8–4 vote. The tone is slightly more hawkish: inflation is now \"elevated\" rather than \"somewhat elevated,\" and three participants dissented against retaining an easing bias in the statement.",
-   "stance_score": 25,
-   "cards": {
-    "1": {
-     "headline": "Inflation upgraded to \"elevated\"",
-     "what_it_means": "The Committee no longer characterizes inflation as \"somewhat elevated\"; it now says inflation is \"elevated, in part reflecting the recent increase in global energy prices.\" That ties part of the firmer inflation picture to energy, while still describing inflation as high. The jobs sentence adds \"on average,\" acknowledging month-to-month volatility in low job gains.",
-     "why_it_matters": "Dropping the qualifier \"somewhat\" signals the Committee sees less room to tolerate inflation comfortably, which raises the bar for further easing. The energy attribution softens that signal somewhat by pointing to a factor the Fed often treats as temporary."
-    },
-    "2": {
-     "headline": "Middle East now a driver of uncertainty",
-     "what_it_means": "The Committee now says developments in the Middle East are \"contributing to a high level of uncertainty about the economic outlook,\" rather than saying their implications are uncertain. Uncertainty was already described as elevated, and the Middle East is now named as a source of it.",
-     "why_it_matters": "On its own the edit does not change the policy signal, but it concentrates the uncertainty language on the Middle East rather than treating it as a separate risk."
-    },
-    "5": {
-     "headline": "Three additional dissents, eight-to-four vote",
-     "what_it_means": "Hammack, Kashkari, and Logan supported maintaining the target range but voted against the statement’s easing-bias language. Miran again preferred to lower the target range by a quarter point. The vote weakened to 8–4 from 9–1.",
-     "why_it_matters": "Three policymakers—all regional Fed presidents who also vote on future decisions—opposed the statement’s signal that rates remain more likely to fall than rise. That shows internal resistance to the majority’s easing bias, which the majority nevertheless kept intact. For households, this suggests less internal consensus that cuts are still the next move, even though the rate path was not formally changed."
-    }
-   },
-   "review": {
-    "approved": true,
-    "rounds": 2,
-    "scores": {
-     "accuracy": 5,
-     "policy_reading": 5,
-     "overreach": 5,
-     "quotes": 5,
-     "context": 4,
      "clarity": 5
     },
     "writer": "deepseek-v4-pro",
@@ -180,79 +180,79 @@ const FL_DATA = {
    }
   },
   "2026-06-17": {
-   "summary": "The Fed held rates at 3.50%–3.75% with a unanimous 12–0 vote, dropping the easing bias and upgrading its labor-market description to a more hawkish statement.",
-   "stance_score": 45,
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75% on a 12–0 vote. The statement dropped the entire forward-guidance block and the easing bias, replacing it with a pledge to \"deliver price stability.\"",
+   "stance_score": 55,
    "cards": {
     "1": {
-     "headline": "Unanimous 12–0 vote",
-     "what_it_means": "The statement now carries a 12–0 approval vote, with no dissenting votes.",
-     "why_it_matters": "After April’s 8–4 split, in which three officials and a dissenter objected to the easing bias, unanimity shows the full Committee now supports a statement that no longer signals cuts. That raises the bar for a near-term reduction in the federal funds rate."
+     "headline": "Vote is now 12–0",
+     "what_it_means": "The statement opens by recording a unanimous 12–0 vote, after April’s four dissents. The vote detail no longer appears in this statement.",
+     "why_it_matters": "The disappearance of the three hawkish dissents who objected to April’s easing bias is consistent with the committee dropping that bias entirely, so the unanimity does not signal a more dovish committee. The rate decision itself was fully expected."
     },
     "2": {
-     "headline": "Goals and risks paragraph dropped",
-     "what_it_means": "The separate paragraph on maximum employment, inflation, and Middle East uncertainty is gone; its elements are redistributed, with the uncertainty now attributed to the Middle East conflict in the economy paragraph.",
-     "why_it_matters": "The relocation itself carries no policy signal, but it is part of a rewrite that removes the standalone risk framing and the easing bias in favor of firmer inflation language."
+     "headline": "Middle East risk language recast",
+     "what_it_means": "April attributed uncertainty to Middle East developments and said the Committee was attentive to risks to both sides of the dual mandate. Both lines are gone, and the sentence on the dual mandate’s risk balance is dropped altogether.",
+     "why_it_matters": "The removal of the explicit balancing of dual-mandate risks, alongside the new inflation-only commitment below, points toward a policy stance focused on price stability rather than employment. This raises the bar for a cut."
     },
     "3": {
-     "headline": "Easing bias removed",
-     "what_it_means": "The sentence on considering the extent and timing of additional adjustments is gone, along with the pledge of strong commitment to returning inflation to 2 percent; instead the decision is described as in support of the dual mandate, with a reaffirmation of ample reserves.",
-     "why_it_matters": "Dropping the signal that the next move could be a cut removes the downward tilt that had been in place since December. That pushes two-year Treasury yields higher and reduces the prospect of lower loan, card, and mortgage rates. The ample-reserves sentence is operational and does not change the rate outlook."
+     "headline": "Easing bias deleted",
+     "what_it_means": "The Committee kept the 3.50%–3.75% range but removed the sentence about the extent and timing of additional adjustments, and the statement that it is strongly committed to supporting maximum employment and returning inflation to 2 percent. It now states the hold is in support of the dual mandate and reaffirms ample reserves.",
+     "why_it_matters": "Dropping the adjustment language that had appeared in every statement since December is the clearest signal the committee has abandoned its easing bias, raising the bar for a cut. The callout to the dual mandate and ample reserves carries no change to the rate outlook; the reserves line simply restates the balance-sheet stance that keeps short-term funding markets operating smoothly."
     },
     "4": {
-     "headline": "Labor market upgraded",
-     "what_it_means": "The Committee replaces 'job gains have remained low, on average' with 'job gains have kept pace with the workforce', and adds that productivity growth and capital investment are strong.",
-     "why_it_matters": "A pace of hiring that merely keeps up with the workforce lowers the need for rate cuts to support employment, and stronger productivity growth argues against easing. Both raise the bar for the next reduction."
+     "headline": "Labor market described as balanced",
+     "what_it_means": "April said job gains had remained low. June instead says job gains have kept pace with the workforce, alongside strong productivity growth and capital investment, and says uncertainty owed partly to the Middle East conflict.",
+     "why_it_matters": "Upgrading the labor-market description from gains running low to gains matching the workforce removes a justification for cutting and reinforces the sense that the committee sees no employment shortfall pressing for easing."
     },
     "5": {
-     "headline": "Inflation pledge added",
-     "what_it_means": "The Committee says inflation remains elevated relative to its 2 percent goal, in part from supply shocks in sectors including energy, and closes with 'The Committee will deliver price stability.'",
-     "why_it_matters": "The pledge signals a firm posture against inflation and reinforces that the Committee’s emphasis is on restoring price stability rather than easing. That supports higher shorter-maturity yields and works against rate-cut expectations."
+     "headline": "Supply shocks blamed for inflation",
+     "what_it_means": "A new paragraph says inflation remains elevated relative to the 2 percent goal, partly reflecting supply shocks lifting prices in some sectors including energy, and states that the Committee will deliver price stability.",
+     "why_it_matters": "Attributing inflation partly to supply shocks, including energy, frames it as less clearly responsive to tighter policy while the commitment to deliver price stability signals the committee’s priority has shifted decisively away from employment support. That raises the bar for any near-term cut."
     },
     "6": {
      "headline": "Forward guidance removed",
-     "what_it_means": "The paragraph describing how the Committee will assess the appropriate stance, including monitoring incoming information and readiness to adjust if risks emerge, is deleted.",
-     "why_it_matters": "Removing the readiness-to-adjust language makes the statement less contingent on data-triggered cuts and further signals a hold posture rather than a leaning toward easing."
+     "what_it_means": "The full paragraph stating the Committee would assess incoming information and adjust policy as risks emerge is deleted.",
+     "why_it_matters": "Removing the data-dependent adjustment framework means the statement no longer signals any readiness to move in either direction, leaving the market to infer from the inflation-only commitment that the bias is toward holding firm rather than easing."
     },
     "7": {
-     "headline": "Dissents no longer listed",
-     "what_it_means": "The detail of April’s dissenting votes, including one member preferring a quarter-point cut and three opposing the easing bias, is removed.",
-     "why_it_matters": "With no dissenters this time, the internal disagreement over the easing bias has resolved in favor of the harder stance, strengthening the signal that the Committee is no longer leaning toward cuts."
+     "headline": "Dissent detail omitted",
+     "what_it_means": "The paragraph listing names and individual voting positions is no longer included; the statement now records only the 12–0 tally.",
+     "why_it_matters": "This is a formatting change reflecting the unified vote and carries no separate policy signal beyond the unanimity already noted."
     }
    },
    "review": {
     "approved": true,
-    "rounds": 2,
+    "rounds": 1,
     "scores": {
      "accuracy": 5,
      "policy_reading": 5,
-     "overreach": 5,
+     "overreach": 4,
      "quotes": 5,
      "context": 5,
      "clarity": 4
     },
     "writer": "deepseek-v4-pro",
     "reviewer": "deepseek-v4-pro",
-    "open_suggestions": 1
+    "open_suggestions": 3
    }
   },
   "2026-07-29": {
-   "summary": "The Fed held rates at 3.50%–3.75% as expected, but the vote turned 9–3: Hammack, Kashkari and Logan preferred a quarter-point hike after June’s unanimous decision. The rest of the statement was nearly unchanged, and the press conference softened the hawkish read.",
-   "stance_score": 9,
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75%, but the vote split 9–3 as Hammack, Kashkari, and Logan dissented in favor of a hike. The operative wording on the economy, inflation, and the rate path was otherwise unchanged from June.",
+   "stance_score": 62,
    "cards": {
     "1": {
-     "headline": "Vote shifts to 9–3",
-     "what_it_means": "The Committee approved holding rates by a 9–3 vote rather than June’s unanimous 12–0, and three voters formally preferred a quarter-point increase at this meeting.",
-     "why_it_matters": "Hammack, Kashkari and Logan preferred a quarter-point increase, which shows support for tightening among a minority of the Committee rather than a unanimous consensus for holding. This is a hawkish shift from June’s 12–0 vote, though the press conference was read by markets as less hawkish and lowered expectations of a hike at the next meeting."
+     "headline": "Vote splits 9–3 from 12–0",
+     "what_it_means": "Three Committee members opposed the hold, breaking from June’s unanimous vote. The statement itself still keeps the target range at 3-1/2 to 3-3/4 percent, but approval of that action is no longer unanimous.",
+     "why_it_matters": "A fractured vote shows a sizable faction that would raise rates now, which raises the bar for further cuts and suggests the Committee is nearer to a hike than the unchanged language alone would imply. A divided decision feeds back into expectations for short-term Treasury yields and loan pricing."
     },
     "2": {
-     "headline": "Ample-reserves wording updated",
-     "what_it_means": "The statement now says the Committee 'is continuing its policy of maintaining ample reserves,' where June said it 'reaffirmed' that policy. This is a housekeeping edit that carries no change in the policy judgment.",
-     "why_it_matters": "Markets scrutinize every wording shift in this statement for signals about the rate path. Calling this out as housekeeping—rather than a change in the stance or the reserve framework—helps investors avoid reading a policy shift into an editorial update."
+     "headline": "Only a non-signal wording edit",
+     "what_it_means": "The only edit changes 'reaffirmed its policy' to 'is continuing its policy' for maintaining ample reserves.",
+     "why_it_matters": "This carries no policy signal; the stance toward reserves and the rate outlook are unchanged."
     },
     "5": {
-     "headline": "Three dissenters favor a hike",
-     "what_it_means": "Hammack, Kashkari and Logan voted against the action because they preferred to raise the target range by a quarter point, in contrast to a unanimous June vote.",
-     "why_it_matters": "The move from zero to three dissents shows a real split over whether policy is restrictive enough, and it is the main hawkish signal in an otherwise nearly unchanged statement. The statement itself gives no reason for the dissenters' preference."
+     "headline": "Three dissents prefer a quarter-point hike",
+     "what_it_means": "Hammack, Kashkari, and Logan voted against the action and wanted to raise the target range by a quarter point at this meeting. All three are Reserve Bank presidents rather than Governors.",
+     "why_it_matters": "Named dissents in favor of tightening signal genuine conviction that policy is not restrictive enough, reinforced by the statement repeating that inflation remains elevated and that \"The Committee will deliver price stability.\" The unusual level of disagreement ahead of the meeting makes the fact that only three dissented read as a hawkish compromise rather than a dovish signal."
     }
    },
    "review": {
@@ -271,38 +271,38 @@ const FL_DATA = {
    }
   },
   "2026-09-16": {
-   "summary": "The Committee raised the federal funds rate a quarter point to 3.75%–4.00% on a unanimous 12–0 vote, a firmer consensus than markets expected. The most important change is the stripped-down inflation language and the statement that the hike supports a \"timelier return\" to 2 percent.",
-   "stance_score": 62,
+   "summary": "The Fed raised the federal funds rate a quarter point to 3.75%–4.00% by a unanimous 12–0 vote. The statement dropped the \"supply shocks\" explanation for elevated inflation, said the hike will support a timelier return to 2%, and added upbeat language on resilient domestic spending—a more hawkish tone than July.",
+   "stance_score": 68,
    "cards": {
     "1": {
-     "headline": "Unanimous 12–0 vote",
-     "what_it_means": "The three officials who preferred to hike in July now join the majority, leaving no one dissenting against the quarter-point increase.",
-     "why_it_matters": "A unanimous vote signals a firmer consensus behind the direction of policy than July’s 9–3 split, which lowers the bar for the Committee to keep tightening if data allow."
+     "headline": "Vote turns unanimous",
+     "what_it_means": "The Committee approved the rate increase by a 12–0 vote, compared with the 9–3 split in July, when three officials dissented in favor of precisely this hike.",
+     "why_it_matters": "The prior dissents were hawkish, so the shift to 12–0 signals the full Committee now accepts the case for tightening, reinforcing the hawkish vote rather than signaling division."
     },
     "2": {
-     "headline": "Rate raised to 3.75%–4.00%",
-     "what_it_means": "The Committee lifted the target range for the federal funds rate by a quarter point, keeping ample reserves in the banking system.",
-     "why_it_matters": "The hike was expected, so the move itself carried little signal. Higher short-term rates flow through to two-year Treasury yields and to floating-rate borrowing costs; the new guidance rather than the level change is where the policy signal sits."
+     "headline": "Rate raised a quarter point",
+     "what_it_means": "The Committee raised the target range for the federal funds rate by a quarter point to 3.75%–4.00%, ending the hold that had been in place, and reaffirmed it is maintaining ample reserves.",
+     "why_it_matters": "The increase was widely expected, so its signal comes less from the move itself than from the statement’s tone. A higher policy rate feeds through to short-term Treasury yields, and in turn to borrowing costs for loans, cards, and rate-sensitive credit."
     },
     "3": {
-     "headline": "Spending labeled resilient; conflict reference dropped",
-     "what_it_means": "The Committee keeps growth at \"a solid pace\" and now describes domestic spending as resilient, while replacing the July reference to the Middle East conflict with \"geopolitical developments.\" Productivity growth and capital investment are still described as strong and robust.",
-     "why_it_matters": "Swapping the named conflict for broader geopolitical developments and noting that demand has held up removes the suggestion that war-driven uncertainty is restraining activity, which reads as a firmer economic backdrop and less reason to hesitate."
+     "headline": "Domestic spending called resilient",
+     "what_it_means": "The Committee kept its description of activity expanding at a solid pace but now says domestic spending has been resilient alongside strong productivity growth and robust capital investment, while uncertainty is tied to geopolitical developments rather than specifically to the Middle East.",
+     "why_it_matters": "Describing domestic demand as resilient while raising rates frames the economy as strong enough to absorb tighter policy, adding to the statement’s hawkish tone."
     },
     "4": {
-     "headline": "Inflation language simplified, hike tied to 2% goal",
-     "what_it_means": "The Committee drops the supply-shock and energy attribution, saying only that \"Inflation remains elevated,\" and states that today’s move will support \"a timelier return to the Committee’s 2 percent goal.\"",
-     "why_it_matters": "Attributing inflation to shocks implies it would ease on its own; dropping that and linking the hike to returning to target more quickly strengthens the case for action, but the statement sets no explicit bar for future pauses. This is the clearest tightening signal in a statement the market read as more hawkish than expected."
+     "headline": "Supply-shock rationale dropped",
+     "what_it_means": "The statement no longer attributes elevated inflation to supply shocks driving price increases in sectors including energy. In its place, it says today’s policy action will support a timelier return to the 2% goal.",
+     "why_it_matters": "It removes a temporary, policy-independent explanation for inflation and instead points to the Fed’s own tightening as the mechanism for returning inflation to 2%. That is a hawkish turn: the statement stops relying on shocks fading and asserts the rate increase will help bring inflation down."
     },
     "5": {
-     "headline": "Dissents removed",
-     "what_it_means": "The paragraph identifying the three officials who preferred to hike in July no longer appears because the hike is now the Committee’s action.",
-     "why_it_matters": "The three former dissenters' preferred size won out and is now unanimous, so the removal carries no new signal beyond the vote change itself."
+     "headline": "Dissent paragraph removed",
+     "what_it_means": "The paragraph listing three dissents in favor of a quarter-point hike is gone, consistent with the unanimous vote.",
+     "why_it_matters": "With the three hawkish dissents gone, the statement no longer shows a split over whether to hike; the paragraph’s removal adds no separate policy signal beyond the unanimous vote."
     }
    },
    "review": {
     "approved": true,
-    "rounds": 2,
+    "rounds": 5,
     "scores": {
      "accuracy": 5,
      "policy_reading": 5,
@@ -316,33 +316,33 @@ const FL_DATA = {
    }
   },
   "2026-10-28": {
-   "summary": "The Fed held the federal funds rate at 3.75%–4.00% on a 10–2 vote. The key change was upgrading economic activity from a \"solid\" to a \"strong\" pace while dropping the line tying that day’s action to a timelier return to 2% inflation.",
-   "stance_score": 25,
+   "summary": "The Fed held rates at 3.75%–4.00% on a 10–2 vote, with Cook and Hammack dissenting for a quarter-point hike. The statement upgraded activity to a \"strong pace\" and dropped the forward-looking claim that the prior hike would speed the return to 2%, leaving a hawkish pause rather than a pivot.",
+   "stance_score": 65,
    "cards": {
     "1": {
-     "headline": "Vote shifts from unanimous to 10–2",
-     "what_it_means": "Two members, Lisa Cook and Beth Hammack, no longer supported the Committee’s decision and instead preferred a hike.",
-     "why_it_matters": "The loss of unanimity shows a more divided Committee leaning toward tightening. Two dissents in favor of a hike raises the bar for any move lower in the near term."
+     "headline": "Vote shifts to 10–2",
+     "what_it_means": "The Committee was no longer unanimous. Two members now oppose holding rates steady.",
+     "why_it_matters": "Two internal dissents in favor of a hike signal that the bar for the next increase has not risen much; the Committee’s center of gravity remains tilted toward tightening. The dissents cut against reading the hold as a pivot toward easing."
     },
     "2": {
      "headline": "Rate held at 3.75%–4.00%",
-     "what_it_means": "After raising by a quarter point in September, the Committee kept the target range unchanged while keeping ample reserves in place.",
-     "why_it_matters": "The pause was widely expected, so the decision itself carried little signal. The policy path now turns on the language around activity and inflation rather than the rate action."
+     "what_it_means": "After raising by a quarter point in September, the Committee kept the federal funds target range unchanged, while maintaining ample reserves.",
+     "why_it_matters": "The hold was widely expected, so it sends little new signal on its own. This is a pause in the hiking cycle, not a policy reversal; borrowing costs on credit cards and floating-rate loans stay where they were after the September increase."
     },
     "3": {
      "headline": "Activity upgraded to a strong pace",
-     "what_it_means": "The Committee now describes economic activity as expanding at a strong pace rather than a solid one, a firmer assessment of growth.",
-     "why_it_matters": "A stronger growth read reduces the case for near-term easing, since it signals less need for support. This is a step up from the solid pace used in September."
+     "what_it_means": "The Committee now describes economic expansion as at a strong pace, up from solid, while keeping the rest of its assessment of spending, productivity and the labor market unchanged.",
+     "why_it_matters": "An upgrade from solid to strong turns down the urgency to ease; a firmer economy raises the bar for any cut and keeps the door open to further tightening. That lean runs opposite the data-dependence language on inflation elsewhere in the statement."
     },
     "4": {
-     "headline": "Policy guidance no longer tied to the action",
-     "what_it_means": "The Committee dropped the line that the day’s action would support a timelier return to 2%, replacing it with a statement that more information will help determine the appropriate stance.",
-     "why_it_matters": "The switch signals the Committee is no longer claiming its current stance actively drives inflation down and instead wants to watch incoming data. That keeps the bar for the next hike, rather than a cut, in focus while leaving timing open."
+     "headline": "Forward guidance on inflation softened",
+     "what_it_means": "The statement no longer links the September hike to a faster return to 2%. It now says the accumulation of more information will help the Committee determine the policy stance appropriate for a timely return.",
+     "why_it_matters": "This drops the explicit forward link between the prior hike and the inflation goal and replaces it with a data-dependent formulation, a modest dovish element. It does not signal a readiness to cut given the overall hawkish pause; it simply leaves the next move uncommitted."
     },
     "5": {
      "headline": "Cook and Hammack dissent for a hike",
-     "what_it_means": "Lisa Cook and Beth Hammack formally voted against the decision, preferring to raise the target range by a quarter point at this meeting.",
-     "why_it_matters": "Both dissenters are Board members rather than regional presidents. Dissent from a Governor carries added weight for the policy path, signaling pressure toward further tightening."
+     "what_it_means": "Two voters—a Governor and a Bank president—preferred raising the target range by a quarter point at this meeting.",
+     "why_it_matters": "A dissenting Governor carries particular weight because Governors hold permanent votes and sit close to the center of policy. Two hawkish dissents tell markets the Committee is not ready to signal the end of tightening, consistent with the hold being read as a pause rather than a pivot."
     }
    },
    "review": {
@@ -353,37 +353,37 @@ const FL_DATA = {
      "policy_reading": 5,
      "overreach": 5,
      "quotes": 5,
-     "context": 4,
-     "clarity": 5
+     "context": 5,
+     "clarity": 4
     },
     "writer": "deepseek-v4-pro",
     "reviewer": "deepseek-v4-pro",
-    "open_suggestions": 1
+    "open_suggestions": 2
    }
   },
   "2026-12-09": {
-   "summary": "The Fed raised the federal funds rate a quarter point to 4.00%–4.25% in a unanimous 12–0 vote. The key wording change removed the wait-and-assess line about accumulating information and replaced it with a claim that the hike itself supports the timely return of inflation to 2%.",
-   "stance_score": 20,
+   "summary": "The FOMC raised the federal funds rate a quarter point to 4.00%–4.25%, moving from a 10–2 vote to a unanimous 12–0. The statement’s main substantive change removes the \"accumulation of more information\" language, replacing it with a line that today’s action supports a timely return of inflation to 2%.",
+   "stance_score": 15,
    "cards": {
     "1": {
-     "headline": "Vote turns unanimous at 12–0",
-     "what_it_means": "The Committee approved the statement by a 12–0 vote, replacing October’s 10–2 split. Both prior dissenters, Lisa Cook and Beth Hammack, supported the decision, removing the disagreement over whether to raise the rate a quarter point.",
-     "why_it_matters": "A unanimous vote removes a signal of internal division over the direction of policy, lowering the perceived bar for further tightening relative to a meeting where two members were pushing for a hike. With roughly two more hikes implied by the median projection, the unbroken vote carries more weight than a tapered one would."
+     "headline": "Vote turns unanimous",
+     "what_it_means": "The Committee shifted from a split 10–2 vote in October to a unanimous 12–0 vote in favor of raising the federal funds rate.",
+     "why_it_matters": "The two members who dissented in October — Lisa D. Cook and Beth M. Hammack — had preferred to raise the target range by a quarter point at that meeting. That hike is now the Committee’s decision, so their earlier reservations are resolved and the policy move carries no internal opposition."
     },
     "2": {
-     "headline": "Quarter-point hike to 4.00%–4.25%",
-     "what_it_means": "The Committee raised the target range a quarter point to 4.00%–4.25%, after leaving it unchanged in October, in support of the dual mandate.",
-     "why_it_matters": "The hike was widely expected, so the decision itself carries little news. The unchanged line on maintaining ample reserves signals the balance-sheet stance is untouched, keeping gilt focus on the rate path, where the shift in forward guidance rather than the move itself does the signaling."
+     "headline": "Rate raised a quarter point",
+     "what_it_means": "The Committee raised the target range for the federal funds rate by a quarter point, to 4.00%–4.25%, after holding it in October.",
+     "why_it_matters": "The hike was widely expected, so the signal for the policy path rests on the surrounding language rather than the move itself. It passes through to short-term funding costs and, in turn, to borrowing rates on loans, cards and other credit."
     },
     "4": {
-     "headline": "From wait-and-assess to action",
-     "what_it_means": "The Committee dropped the sentence that accumulating more information will help it determine the policy stance, and now states that today’s policy action will help support a timely return of inflation to 2%. This recasts the Fed from gathering information before acting to acting now to secure the goal.",
-     "why_it_matters": "The language shifts the stance from pausing to tightening, raising the bar for pausing again at the next meeting. Because the hike was already priced in, the change reaches markets less through short rates than through the guidance implied by the dot plot, which points to further moves ahead."
+     "headline": "Forward guidance retired",
+     "what_it_means": "The Committee dropped the line that \"the accumulation of more information\" would determine the appropriate policy stance, and instead says \"today’s policy action will help support a timely return\" of inflation to 2%. The commitment to deliver price stability is unchanged.",
+     "why_it_matters": "Removing the data-watching clause lowers the explicit case for waiting and frames the hike itself as the next step toward the inflation goal. The \"accumulation of more information\" language had appeared only in October, so its removal is a fresh rather than recurring shift, even as the statement’s other wording is little changed from the prior meeting."
     },
     "5": {
-     "headline": "Dissent paragraph removed",
-     "what_it_means": "The paragraph listing the votes against the action is gone because there were none; Cook and Hammack joined the majority.",
-     "why_it_matters": "This is a mechanical consequence of the 12–0 vote and adds no new signal beyond the unanimity already noted."
+     "headline": "Dissent paragraph dropped",
+     "what_it_means": "The sentence recording the two dissents is removed because the vote is now unanimous.",
+     "why_it_matters": "The deletion is a housekeeping consequence of the 12–0 vote rather than a separate policy point, and it carries no additional signal beyond the vote itself."
     }
    },
    "review": {
@@ -392,13 +392,14 @@ const FL_DATA = {
     "scores": {
      "accuracy": 5,
      "policy_reading": 5,
-     "overreach": 5,
+     "overreach": 4,
      "quotes": 5,
-     "context": 5,
-     "clarity": 5
+     "context": 4,
+     "clarity": 4
     },
     "writer": "deepseek-v4-pro",
-    "reviewer": "deepseek-v4-pro"
+    "reviewer": "deepseek-v4-pro",
+    "open_suggestions": 3
    }
   }
  },
@@ -487,7 +488,7 @@ const FL_DATA = {
    ]
   }
  ],
- "updated": "2026-12-23T12:32:59Z",
+ "updated": "2026-12-23T13:29:29Z",
  "history": {
   "2026-01-28": [
    {
@@ -656,6 +657,55 @@ const FL_DATA = {
       "open_suggestions": 3
      }
     }
+   },
+   {
+    "replaced_at": "2026-12-23T12:52:18Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 1 round(s))",
+    "analysis": {
+     "summary": "The Committee held the federal funds rate at 3.50%–3.75%. The key change is a more upbeat read on the labor market, with the downside-employment-risk language removed and unemployment described as stabilizing.",
+     "stance_score": 25,
+     "cards": {
+      "1": {
+       "headline": "Activity now solid; unemployment stabilizing",
+       "what_it_means": "The Committee upgraded its read of growth from a \"moderate pace\" to a \"solid pace,\" and now says job gains \"have remained low\" while unemployment \"has shown some signs of stabilization.\" Its inflation characterization is trimmed to simply \"somewhat elevated,\" dropping the December note that inflation had moved up.",
+       "why_it_matters": "Removing the upward inflation qualifier and flagging a stabilizing labor market lowers the risk the Committee cites for further cuts, which can pull short-dated Treasury yields higher and keep borrowing costs for households firmer than December implied."
+      },
+      "2": {
+       "headline": "Downside employment-risk sentence dropped",
+       "what_it_means": "The Committee deletes its December judgment that \"downside risks to employment rose in recent months,\" leaving only the standing line that it is attentive to risks on both sides of the mandate.",
+       "why_it_matters": "With the labor market no longer singled out as the weak side, the bar to hold rates steady sits higher than in December; less concern about employment reduces the case for near-term easing and lends support to longer yields."
+      },
+      "3": {
+       "headline": "Rate held at 3.50%–3.75%",
+       "what_it_means": "The Committee maintained the target range at 3-1/2 to 3-3/4 percent, after cutting by a quarter point in December, and kept the standard guidance that future adjustments depend on incoming data, the outlook, and the balance of risks.",
+       "why_it_matters": "The hold was widely anticipated, so the signal lies not in the decision but in the firmer economic read around it; a pause alongside a more upbeat labor-market assessment points away from another cut until data warrant one."
+      },
+      "5": {
+       "headline": "Reserve-management paragraph removed",
+       "what_it_means": "The sentence stating the Committee would begin purchases of shorter-term Treasury securities to maintain ample reserves is dropped from the statement.",
+       "why_it_matters": "This is an implementation detail and carries no signal on the policy-rate path; it affects Treasury and funding markets, where expectations of ongoing reserve purchases are not reaffirmed by this statement."
+      },
+      "6": {
+       "headline": "Two dissents, both favoring a cut",
+       "what_it_means": "The vote was 10–2. Governors Miran and Waller dissented in favor of lowering the target range by a quarter point.",
+       "why_it_matters": "Dissent in the direction of easing, including from a Governor, shows the internal debate now tilts to how soon to resume cuts rather than whether to keep holding, tempering the hawkish edge of the wording changes."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 1,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
+     }
+    }
    }
   ],
   "2026-03-18": [
@@ -735,6 +785,45 @@ const FL_DATA = {
       "open_suggestions": 4
      }
     }
+   },
+   {
+    "replaced_at": "2026-12-23T12:59:05Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Fed held the federal funds rate at 3.50%–3.75% for a second straight meeting, with the dissenting vote narrowing from two to one. The main wording change was a new line noting that the implications of Middle East developments for the U.S. economy are uncertain.",
+     "stance_score": 10,
+     "cards": {
+      "1": {
+       "headline": "Labor wording shifted to level",
+       "what_it_means": "The Committee replaced the claim that the unemployment rate has shown some signs of stabilization with a plain description that it has been little changed in recent months. The January phrasing carried a faint connotation that conditions may be firming; the new phrasing is purely a statement of the level, de-emphasizing any emerging trend in the unemployment rate.",
+       "why_it_matters": "Dropping the stabilization language removes the mild forward signal that could have been read as validating the pause. It does not change the bar for the next adjustment, but a market reader gets a slightly less directional read on the labor market."
+      },
+      "2": {
+       "headline": "Middle East risk flagged as uncertain",
+       "what_it_means": "The Committee added that the implications of developments in the Middle East for the U.S. economy are uncertain. It names a specific source of risk to the outlook, beyond the existing general statement that uncertainty remains elevated, while making no judgement about how those developments will affect growth or inflation.",
+       "why_it_matters": "The line flags an additional uncertainty the Committee is watching, without indicating any directional implication for growth, inflation, or the path of policy. Any potentially inflationary reading comes from the SEP revisions and background commentary, not from this wording; on its own, it leaves the policy bar unchanged while signaling the Fed is closely monitoring the region."
+      },
+      "5": {
+       "headline": "Dissent narrows to one",
+       "what_it_means": "Christopher J. Waller joined the majority, leaving Stephen I. Miran as the only voter preferring to lower the federal funds rate by a quarter point. The policy decision itself is unchanged at 3.50%–3.75%.",
+       "why_it_matters": "The prominent signal of division over whether to cut softens, from two dissenters to one, but does not disappear: Miran’s remaining dissent tells markets the discussion on when to cut is still live on the Committee. It is a modest, neutral-to-slightly-firm signal for the policy path that does not by itself shift the rate outlook."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
+     }
+    }
    }
   ],
   "2026-04-29": [
@@ -812,6 +901,45 @@ const FL_DATA = {
       "writer": "deepseek-v4-pro",
       "reviewer": "deepseek-v4-pro",
       "open_suggestions": 2
+     }
+    }
+   },
+   {
+    "replaced_at": "2026-12-23T13:03:32Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Fed held the federal funds rate at 3.50%–3.75% in an 8–4 vote. The tone is slightly more hawkish: inflation is now \"elevated\" rather than \"somewhat elevated,\" and three participants dissented against retaining an easing bias in the statement.",
+     "stance_score": 25,
+     "cards": {
+      "1": {
+       "headline": "Inflation upgraded to \"elevated\"",
+       "what_it_means": "The Committee no longer characterizes inflation as \"somewhat elevated\"; it now says inflation is \"elevated, in part reflecting the recent increase in global energy prices.\" That ties part of the firmer inflation picture to energy, while still describing inflation as high. The jobs sentence adds \"on average,\" acknowledging month-to-month volatility in low job gains.",
+       "why_it_matters": "Dropping the qualifier \"somewhat\" signals the Committee sees less room to tolerate inflation comfortably, which raises the bar for further easing. The energy attribution softens that signal somewhat by pointing to a factor the Fed often treats as temporary."
+      },
+      "2": {
+       "headline": "Middle East now a driver of uncertainty",
+       "what_it_means": "The Committee now says developments in the Middle East are \"contributing to a high level of uncertainty about the economic outlook,\" rather than saying their implications are uncertain. Uncertainty was already described as elevated, and the Middle East is now named as a source of it.",
+       "why_it_matters": "On its own the edit does not change the policy signal, but it concentrates the uncertainty language on the Middle East rather than treating it as a separate risk."
+      },
+      "5": {
+       "headline": "Three additional dissents, eight-to-four vote",
+       "what_it_means": "Hammack, Kashkari, and Logan supported maintaining the target range but voted against the statement’s easing-bias language. Miran again preferred to lower the target range by a quarter point. The vote weakened to 8–4 from 9–1.",
+       "why_it_matters": "Three policymakers—all regional Fed presidents who also vote on future decisions—opposed the statement’s signal that rates remain more likely to fall than rise. That shows internal resistance to the majority’s easing bias, which the majority nevertheless kept intact. For households, this suggests less internal consensus that cuts are still the next move, even though the rate path was not formally changed."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 4,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
      }
     }
    }
@@ -948,6 +1076,66 @@ const FL_DATA = {
       "reviewer": "deepseek-v4-pro"
      }
     }
+   },
+   {
+    "replaced_at": "2026-12-23T13:06:53Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Fed held rates at 3.50%–3.75% with a unanimous 12–0 vote, dropping the easing bias and upgrading its labor-market description to a more hawkish statement.",
+     "stance_score": 45,
+     "cards": {
+      "1": {
+       "headline": "Unanimous 12–0 vote",
+       "what_it_means": "The statement now carries a 12–0 approval vote, with no dissenting votes.",
+       "why_it_matters": "After April’s 8–4 split, in which three officials and a dissenter objected to the easing bias, unanimity shows the full Committee now supports a statement that no longer signals cuts. That raises the bar for a near-term reduction in the federal funds rate."
+      },
+      "2": {
+       "headline": "Goals and risks paragraph dropped",
+       "what_it_means": "The separate paragraph on maximum employment, inflation, and Middle East uncertainty is gone; its elements are redistributed, with the uncertainty now attributed to the Middle East conflict in the economy paragraph.",
+       "why_it_matters": "The relocation itself carries no policy signal, but it is part of a rewrite that removes the standalone risk framing and the easing bias in favor of firmer inflation language."
+      },
+      "3": {
+       "headline": "Easing bias removed",
+       "what_it_means": "The sentence on considering the extent and timing of additional adjustments is gone, along with the pledge of strong commitment to returning inflation to 2 percent; instead the decision is described as in support of the dual mandate, with a reaffirmation of ample reserves.",
+       "why_it_matters": "Dropping the signal that the next move could be a cut removes the downward tilt that had been in place since December. That pushes two-year Treasury yields higher and reduces the prospect of lower loan, card, and mortgage rates. The ample-reserves sentence is operational and does not change the rate outlook."
+      },
+      "4": {
+       "headline": "Labor market upgraded",
+       "what_it_means": "The Committee replaces 'job gains have remained low, on average' with 'job gains have kept pace with the workforce', and adds that productivity growth and capital investment are strong.",
+       "why_it_matters": "A pace of hiring that merely keeps up with the workforce lowers the need for rate cuts to support employment, and stronger productivity growth argues against easing. Both raise the bar for the next reduction."
+      },
+      "5": {
+       "headline": "Inflation pledge added",
+       "what_it_means": "The Committee says inflation remains elevated relative to its 2 percent goal, in part from supply shocks in sectors including energy, and closes with 'The Committee will deliver price stability.'",
+       "why_it_matters": "The pledge signals a firm posture against inflation and reinforces that the Committee’s emphasis is on restoring price stability rather than easing. That supports higher shorter-maturity yields and works against rate-cut expectations."
+      },
+      "6": {
+       "headline": "Forward guidance removed",
+       "what_it_means": "The paragraph describing how the Committee will assess the appropriate stance, including monitoring incoming information and readiness to adjust if risks emerge, is deleted.",
+       "why_it_matters": "Removing the readiness-to-adjust language makes the statement less contingent on data-triggered cuts and further signals a hold posture rather than a leaning toward easing."
+      },
+      "7": {
+       "headline": "Dissents no longer listed",
+       "what_it_means": "The detail of April’s dissenting votes, including one member preferring a quarter-point cut and three opposing the easing bias, is removed.",
+       "why_it_matters": "With no dissenters this time, the internal disagreement over the easing bias has resolved in favor of the harder stance, strengthening the signal that the Committee is no longer leaning toward cuts."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 4
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro",
+      "open_suggestions": 1
+     }
+    }
    }
   ],
   "2026-07-29": [
@@ -1014,6 +1202,45 @@ const FL_DATA = {
      "review": {
       "approved": true,
       "rounds": 3,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
+     }
+    }
+   },
+   {
+    "replaced_at": "2026-12-23T13:10:13Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Fed held rates at 3.50%–3.75% as expected, but the vote turned 9–3: Hammack, Kashkari and Logan preferred a quarter-point hike after June’s unanimous decision. The rest of the statement was nearly unchanged, and the press conference softened the hawkish read.",
+     "stance_score": 9,
+     "cards": {
+      "1": {
+       "headline": "Vote shifts to 9–3",
+       "what_it_means": "The Committee approved holding rates by a 9–3 vote rather than June’s unanimous 12–0, and three voters formally preferred a quarter-point increase at this meeting.",
+       "why_it_matters": "Hammack, Kashkari and Logan preferred a quarter-point increase, which shows support for tightening among a minority of the Committee rather than a unanimous consensus for holding. This is a hawkish shift from June’s 12–0 vote, though the press conference was read by markets as less hawkish and lowered expectations of a hike at the next meeting."
+      },
+      "2": {
+       "headline": "Ample-reserves wording updated",
+       "what_it_means": "The statement now says the Committee 'is continuing its policy of maintaining ample reserves,' where June said it 'reaffirmed' that policy. This is a housekeeping edit that carries no change in the policy judgment.",
+       "why_it_matters": "Markets scrutinize every wording shift in this statement for signals about the rate path. Calling this out as housekeeping—rather than a change in the stance or the reserve framework—helps investors avoid reading a policy shift into an editorial update."
+      },
+      "5": {
+       "headline": "Three dissenters favor a hike",
+       "what_it_means": "Hammack, Kashkari and Logan voted against the action because they preferred to raise the target range by a quarter point, in contrast to a unanimous June vote.",
+       "why_it_matters": "The move from zero to three dissents shows a real split over whether policy is restrictive enough, and it is the main hawkish signal in an otherwise nearly unchanged statement. The statement itself gives no reason for the dissenters' preference."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
       "scores": {
        "accuracy": 5,
        "policy_reading": 5,
@@ -1133,6 +1360,55 @@ const FL_DATA = {
       "open_suggestions": 3
      }
     }
+   },
+   {
+    "replaced_at": "2026-12-23T13:21:06Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Committee raised the federal funds rate a quarter point to 3.75%–4.00% on a unanimous 12–0 vote, a firmer consensus than markets expected. The most important change is the stripped-down inflation language and the statement that the hike supports a \"timelier return\" to 2 percent.",
+     "stance_score": 62,
+     "cards": {
+      "1": {
+       "headline": "Unanimous 12–0 vote",
+       "what_it_means": "The three officials who preferred to hike in July now join the majority, leaving no one dissenting against the quarter-point increase.",
+       "why_it_matters": "A unanimous vote signals a firmer consensus behind the direction of policy than July’s 9–3 split, which lowers the bar for the Committee to keep tightening if data allow."
+      },
+      "2": {
+       "headline": "Rate raised to 3.75%–4.00%",
+       "what_it_means": "The Committee lifted the target range for the federal funds rate by a quarter point, keeping ample reserves in the banking system.",
+       "why_it_matters": "The hike was expected, so the move itself carried little signal. Higher short-term rates flow through to two-year Treasury yields and to floating-rate borrowing costs; the new guidance rather than the level change is where the policy signal sits."
+      },
+      "3": {
+       "headline": "Spending labeled resilient; conflict reference dropped",
+       "what_it_means": "The Committee keeps growth at \"a solid pace\" and now describes domestic spending as resilient, while replacing the July reference to the Middle East conflict with \"geopolitical developments.\" Productivity growth and capital investment are still described as strong and robust.",
+       "why_it_matters": "Swapping the named conflict for broader geopolitical developments and noting that demand has held up removes the suggestion that war-driven uncertainty is restraining activity, which reads as a firmer economic backdrop and less reason to hesitate."
+      },
+      "4": {
+       "headline": "Inflation language simplified, hike tied to 2% goal",
+       "what_it_means": "The Committee drops the supply-shock and energy attribution, saying only that \"Inflation remains elevated,\" and states that today’s move will support \"a timelier return to the Committee’s 2 percent goal.\"",
+       "why_it_matters": "Attributing inflation to shocks implies it would ease on its own; dropping that and linking the hike to returning to target more quickly strengthens the case for action, but the statement sets no explicit bar for future pauses. This is the clearest tightening signal in a statement the market read as more hawkish than expected."
+      },
+      "5": {
+       "headline": "Dissents removed",
+       "what_it_means": "The paragraph identifying the three officials who preferred to hike in July no longer appears because the hike is now the Committee’s action.",
+       "why_it_matters": "The three former dissenters' preferred size won out and is now unanimous, so the removal carries no new signal beyond the vote change itself."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
+     }
+    }
    }
   ],
   "2026-10-28": [
@@ -1239,6 +1515,56 @@ const FL_DATA = {
       "reviewer": "deepseek-v4-pro"
      }
     }
+   },
+   {
+    "replaced_at": "2026-12-23T13:24:59Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 2 round(s))",
+    "analysis": {
+     "summary": "The Fed held the federal funds rate at 3.75%–4.00% on a 10–2 vote. The key change was upgrading economic activity from a \"solid\" to a \"strong\" pace while dropping the line tying that day’s action to a timelier return to 2% inflation.",
+     "stance_score": 25,
+     "cards": {
+      "1": {
+       "headline": "Vote shifts from unanimous to 10–2",
+       "what_it_means": "Two members, Lisa Cook and Beth Hammack, no longer supported the Committee’s decision and instead preferred a hike.",
+       "why_it_matters": "The loss of unanimity shows a more divided Committee leaning toward tightening. Two dissents in favor of a hike raises the bar for any move lower in the near term."
+      },
+      "2": {
+       "headline": "Rate held at 3.75%–4.00%",
+       "what_it_means": "After raising by a quarter point in September, the Committee kept the target range unchanged while keeping ample reserves in place.",
+       "why_it_matters": "The pause was widely expected, so the decision itself carried little signal. The policy path now turns on the language around activity and inflation rather than the rate action."
+      },
+      "3": {
+       "headline": "Activity upgraded to a strong pace",
+       "what_it_means": "The Committee now describes economic activity as expanding at a strong pace rather than a solid one, a firmer assessment of growth.",
+       "why_it_matters": "A stronger growth read reduces the case for near-term easing, since it signals less need for support. This is a step up from the solid pace used in September."
+      },
+      "4": {
+       "headline": "Policy guidance no longer tied to the action",
+       "what_it_means": "The Committee dropped the line that the day’s action would support a timelier return to 2%, replacing it with a statement that more information will help determine the appropriate stance.",
+       "why_it_matters": "The switch signals the Committee is no longer claiming its current stance actively drives inflation down and instead wants to watch incoming data. That keeps the bar for the next hike, rather than a cut, in focus while leaving timing open."
+      },
+      "5": {
+       "headline": "Cook and Hammack dissent for a hike",
+       "what_it_means": "Lisa Cook and Beth Hammack formally voted against the decision, preferring to raise the target range by a quarter point at this meeting.",
+       "why_it_matters": "Both dissenters are Board members rather than regional presidents. Dissent from a Governor carries added weight for the policy path, signaling pressure toward further tightening."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 2,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 4,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro",
+      "open_suggestions": 1
+     }
+    }
    }
   ],
   "2026-12-09": [
@@ -1338,6 +1664,50 @@ const FL_DATA = {
       "writer": "deepseek-v4-pro",
       "reviewer": "deepseek-v4-pro",
       "open_suggestions": 2
+     }
+    }
+   },
+   {
+    "replaced_at": "2026-12-23T13:29:29Z",
+    "source": "agent (writer deepseek-v4-pro, reviewer deepseek-v4-pro, 1 round(s))",
+    "analysis": {
+     "summary": "The Fed raised the federal funds rate a quarter point to 4.00%–4.25% in a unanimous 12–0 vote. The key wording change removed the wait-and-assess line about accumulating information and replaced it with a claim that the hike itself supports the timely return of inflation to 2%.",
+     "stance_score": 20,
+     "cards": {
+      "1": {
+       "headline": "Vote turns unanimous at 12–0",
+       "what_it_means": "The Committee approved the statement by a 12–0 vote, replacing October’s 10–2 split. Both prior dissenters, Lisa Cook and Beth Hammack, supported the decision, removing the disagreement over whether to raise the rate a quarter point.",
+       "why_it_matters": "A unanimous vote removes a signal of internal division over the direction of policy, lowering the perceived bar for further tightening relative to a meeting where two members were pushing for a hike. With roughly two more hikes implied by the median projection, the unbroken vote carries more weight than a tapered one would."
+      },
+      "2": {
+       "headline": "Quarter-point hike to 4.00%–4.25%",
+       "what_it_means": "The Committee raised the target range a quarter point to 4.00%–4.25%, after leaving it unchanged in October, in support of the dual mandate.",
+       "why_it_matters": "The hike was widely expected, so the decision itself carries little news. The unchanged line on maintaining ample reserves signals the balance-sheet stance is untouched, keeping gilt focus on the rate path, where the shift in forward guidance rather than the move itself does the signaling."
+      },
+      "4": {
+       "headline": "From wait-and-assess to action",
+       "what_it_means": "The Committee dropped the sentence that accumulating more information will help it determine the policy stance, and now states that today’s policy action will help support a timely return of inflation to 2%. This recasts the Fed from gathering information before acting to acting now to secure the goal.",
+       "why_it_matters": "The language shifts the stance from pausing to tightening, raising the bar for pausing again at the next meeting. Because the hike was already priced in, the change reaches markets less through short rates than through the guidance implied by the dot plot, which points to further moves ahead."
+      },
+      "5": {
+       "headline": "Dissent paragraph removed",
+       "what_it_means": "The paragraph listing the votes against the action is gone because there were none; Cook and Hammack joined the majority.",
+       "why_it_matters": "This is a mechanical consequence of the 12–0 vote and adds no new signal beyond the unanimity already noted."
+      }
+     },
+     "review": {
+      "approved": true,
+      "rounds": 1,
+      "scores": {
+       "accuracy": 5,
+       "policy_reading": 5,
+       "overreach": 5,
+       "quotes": 5,
+       "context": 5,
+       "clarity": 5
+      },
+      "writer": "deepseek-v4-pro",
+      "reviewer": "deepseek-v4-pro"
      }
     }
    }
