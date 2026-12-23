@@ -325,7 +325,6 @@ function redline(fromText, toText, terms) {
 const quoted = (t) => String(t || "").replace(/(\d%?)\u2013(\d)/g, "$1\u2060\u2013\u2060$2").split(/["\u201c]([^"\u201c\u201d]+)["\u201d]/).map((x, i) => (i % 2 ? `<span class="q">“${esc(x)}”</span>` : esc(x))).join("");
 
 const statusWord = { changed: "", added: " · added", removed: " · removed", moved: " · moved", unchanged: " · no change" };
-const toneWord = { hawkish: "Hawkish", dovish: "Dovish", neutral: "Neutral" };
 
 function row(p, num) {
   const grey = p.status === "unchanged";
@@ -337,10 +336,10 @@ function row(p, num) {
   const left = `<div>${label}<p class="stmt">${body}${mark}</p></div>`;
   if (!p.headline) return `<article class="prow">${left}<div class="note g meta soft" style="align-items:center">${grey ? "No change" : "No note on this paragraph."}</div></article>`;
   const part = (l, v) => (v ? `<div><div class="lbl">${l}</div>${quoted(v)}</div>` : "");
-  const tone = grey ? "No change" : toneWord[p.tone] || "Neutral";
+
   return `<article class="prow" id="change-${p.n}">${left}
   <div class="note${grey ? " g" : ""}"><span class="n${grey ? " g" : ""}">${num}</span><div>
-   <h4>${quoted(p.headline)}<span class="tone ${grey ? "neutral" : esc(p.tone)}">● ${tone}</span></h4>
+   <h4>${quoted(p.headline)}${grey ? `<span class="tone neutral">No change</span>` : ""}</h4>
    ${part("What changed", p.what_changed)}${part("What it means", p.what_it_means || p.plain_meaning)}${part("Why it matters", p.why_it_matters)}
    <div class="vote" data-vote><span>Accurate?</span><button class="ul" data-v="yes">Yes</button><button class="ul" data-v="no">No</button></div>
   </div></div></article>`;

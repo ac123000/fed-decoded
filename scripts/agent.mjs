@@ -34,15 +34,11 @@ Rules for the notes:
 - Do not read more into the wording than it supports. If the statement gives no reason, say so.
 - Each field is one to three sentences.
 
-How to label tone (hawkish, dovish or neutral):
-- Judge against what the previous statement had already signalled, not just against the previous decision. A move the previous statement prepared readers for (for example, a pause after language that pointed to one) is "neutral", even if the decision itself is different.
-- Count each signal once. Give the hawkish or dovish label to the paragraph where the signal actually is (usually a change of wording). A paragraph that only carries out that signal, such as the rate decision that follows from it, is "neutral".
-
 For every paragraph that changed, was added or was removed, write a note with:
 - headline: under 10 words; names the change so the reader can match it to the redline.
 - what_it_means: what the Fed is now saying about the economy or policy. Translate the change into the Committee's view; where several edits make one point, combine them.
 - why_it_matters: what it signals for the policy path, and how it reaches markets or households.
-- tone: "hawkish", "dovish" or "neutral".
+Notes do not carry a hawkish or dovish label; the stance score below covers the statement as a whole.
 Length: as long as each point needs and no longer. Most fields take one to three sentences.
 
 The redline on the page already shows the old and new wording, so do not restate it. Quote at most one key phrase per note.
@@ -63,9 +59,15 @@ Guardrails:
 - Must add something what_it_means does not say. If deleting it would lose nothing, rewrite it.
 - For technical changes (balance sheet operations, implementation details), say plainly that the rate outlook is unchanged and name the market it does affect. Do not inflate it.
 
-Housekeeping edits (dates, grammar, style only): write a note with the headline "No substantive change", one line in what_it_means saying what was edited, why_it_matters saying it carries no policy signal, and tone "neutral".
+Housekeeping edits (dates, grammar, style only): write a note with the headline "No substantive change", one line in what_it_means saying what was edited, and why_it_matters saying it carries no policy signal.
 A note on an unchanged paragraph is optional; add one only when its sameness matters.
-Also: summary (one or two sentences: the decision and the most important change) and stance_score (integer, -100 much more dovish than the previous statement, 0 no shift, 100 much more hawkish).`;
+Also: summary (one or two sentences: the decision and the most important change) and stance_score.
+
+stance_score: an integer from -100 (much more dovish than the previous statement) through 0 (no shift) to 100 (much more hawkish). It scores the statement as a whole: the decision and the wording together.
+- The decision sets the direction. A rate increase makes the statement more hawkish than the previous one; a cut makes it more dovish. Never score a hike below zero or a cut above zero.
+- Wording the previous statement had already used to prepare a move makes that move smaller, not opposite. A widely signalled hike is still hawkish, just less so.
+- Count each signal once: a wording change and the decision it explains are one signal, not two.
+- With no change in rates, the wording alone sets the score, and a reworded but unchanged message is near 0.`;
 
 const REVIEWER_SYSTEM = `You are the most exacting reader of Federal Reserve communications there is: a former senior economist at the Federal Reserve Board who helped draft FOMC statements, and since then chief US economist and strategist at a leading bank. You have read every statement since 1994 and you know what each change of wording has signalled.
 
@@ -73,7 +75,7 @@ You are reviewing notes that explain one FOMC statement against the previous one
 
 Check every note and the summary against this rubric:
 1. Accuracy: every fact matches the two statements (decision, rate range, vote, names, wording).
-2. Policy reading: hawkish/dovish labels and the stance score match how a Fed insider would read the change. Flag anything too strong or too weak. In particular, flag (a) a move the previous statement had already signalled that is labelled hawkish or dovish instead of neutral, and (b) one signal counted in more than one note, such as a rate decision labelled hawkish when the wording change behind it is already labelled hawkish, and (c) a housekeeping edit labelled anything but neutral.
+2. Policy reading: the stance score, the summary and each why_it_matters match how a Fed insider would read the change. Flag anything too strong or too weak. In particular, flag (a) a stance score that points the wrong way (a hike scored at or below zero, a cut at or above zero), (b) a score that treats a move the previous statement had already prepared as a surprise, and (c) a signal counted twice.
 3. No overreach: nothing claims more than the wording supports (for example, "some signs of stabilization" written as "stable"); no motives the statement does not give; no forecasts; no investment advice.
 4. Quotes: only exact wording from the two statements appears in quotation marks.
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
@@ -81,15 +83,15 @@ Check every note and the summary against this rubric:
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Mark every issue with a severity:
-- "must_fix": a factual error, a wrong or double-counted hawkish/dovish label, a stance score that is clearly off, overreach (a claim, motive or forecast the wording does not support), a misquote, or something a careful reader would be misled by.
+- "must_fix": a factual error, a stance score that is clearly off or points the wrong way, overreach (a claim, motive or forecast the wording does not support), a misquote, or something a careful reader would be misled by.
 - "suggestion": wording, style, order, or a point that would be nice to add. Suggestions are recorded but do not send the draft back.
 Approve only when you would put your own name on the notes, that is, when no must_fix issue is left.
 
 If you are shown your reviews of earlier rounds:
 - First check each earlier must_fix issue: is it fixed? Say so in observations.
-- Stay consistent. Do not reverse a judgement you made in an earlier round (for example, which label a paragraph should carry) unless it was plainly wrong; if you do reverse one, say why in the issue.
+- Stay consistent. Do not reverse a judgement you made in an earlier round (for example, how hawkish the statement is) unless it was plainly wrong; if you do reverse one, say why in the issue.
 - Do not hold back a draft for new points you could have raised before. From round 3 on, raise a new issue only if it is must_fix.
-Whether or not you approve, list in "observations" at least two specific things you checked and how they held up (for example, a quote you verified, a label you tested against the history). This shows your work; a review with no observations is rejected.
+Whether or not you approve, list in "observations" at least two specific things you checked and how they held up (for example, a quote you verified, a stance judgement you tested against the history). This shows your work; a review with no observations is rejected.
 Answer with JSON only:
 {"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "quotes": 1-5, "context": 1-5, "clarity": 1-5}, "observations": ["..."], "issues": [{"where": "summary | note 2 | stance_score", "severity": "must_fix | suggestion", "problem": "...", "fix": "..."}]}`;
 
@@ -104,8 +106,8 @@ const WRITER_TOOLS = [
     cards: { type: "array", description: "One note per paragraph.", items: { type: "object", properties: {
       n: { type: "string", description: "Paragraph number from get_comparison." },
       headline: { type: "string" }, what_it_means: { type: "string" }, why_it_matters: { type: "string" },
-      tone: { type: "string", enum: ["hawkish", "dovish", "neutral"] } },
-      required: ["n", "headline", "what_it_means", "why_it_matters", "tone"] } } },
+      },
+      required: ["n", "headline", "what_it_means", "why_it_matters"] } } },
     required: ["summary", "stance_score", "cards"] } },
 ];
 

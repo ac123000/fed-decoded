@@ -91,6 +91,10 @@ export function hardChecks(a, cmp) {
   if (!a || typeof a !== "object") return ["The draft is not a JSON object."];
   if (typeof a.summary !== "string" || !a.summary.trim()) errs.push("summary is missing.");
   if (!Number.isInteger(a.stance_score) || a.stance_score < -100 || a.stance_score > 100) errs.push("stance_score must be an integer from -100 to 100.");
+  // A hike is more hawkish than the statement before it, a cut more dovish: the score may not point the other way.
+  const dec = String(cmp.facts?.decision_label || "");
+  if (Number.isInteger(a.stance_score) && /^Raised/.test(dec) && a.stance_score <= 0) errs.push(`The Fed raised rates, so stance_score must be above 0 (it is ${a.stance_score}).`);
+  if (Number.isInteger(a.stance_score) && /^(Cut|Lowered)/.test(dec) && a.stance_score >= 0) errs.push(`The Fed cut rates, so stance_score must be below 0 (it is ${a.stance_score}).`);
   const cards = a.cards || {};
   const byN = Object.fromEntries(cmp.pairs.map((p) => [p.n, p]));
   for (const p of cmp.pairs) if (p.status !== "unchanged" && !cards[p.n]) errs.push(`No note for paragraph ${p.n} (${p.status}).`);
@@ -101,7 +105,6 @@ export function hardChecks(a, cmp) {
       if (typeof c[f] !== "string" || !c[f].trim()) errs.push(`Note ${n}: ${f} is missing.`);
       else texts.push(c[f]);
     }
-    if (!["hawkish", "dovish", "neutral"].includes(c.tone)) errs.push(`Note ${n}: tone must be hawkish, dovish or neutral.`);
   }
   for (const t of texts) {
     if (/markets typically|basis points|\bbp\b/i.test(t || "")) errs.push(`Banned wording in: "${String(t).slice(0, 80)}"`);

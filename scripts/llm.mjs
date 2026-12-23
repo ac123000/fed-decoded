@@ -197,7 +197,7 @@ function mock({ system, convo, json }) {
     mockReviews += 1;
     const ok = process.env.FED_MOCK !== "reject" && mockReviews % 2 === 0; // send back the first draft, approve the second
     return { text: JSON.stringify(ok
-      ? { approved: true, scores: { accuracy: 5, policy_reading: 5, overreach: 5, quotes: 5, context: 4, clarity: 4 }, observations: ["Checked every quote.", "Checked the labels."], issues: [] }
+      ? { approved: true, scores: { accuracy: 5, policy_reading: 5, overreach: 5, quotes: 5, context: 4, clarity: 4 }, observations: ["Checked every quote.", "Checked the stance score."], issues: [] }
       : { approved: false, scores: { accuracy: 4, policy_reading: 3, overreach: 4, quotes: 5, context: 4, clarity: 4 }, observations: ["Checked every quote.", "Policy label too strong."], issues: [{ where: "summary", problem: "Too vague.", fix: "Name the decision." }] }), calls: [] };
   }
   const id = () => "t" + Math.random().toString(36).slice(2, 8);
@@ -208,7 +208,7 @@ function mock({ system, convo, json }) {
   const cards = [];
   for (const p of cmp.paragraphs) if (p.status !== "unchanged") {
     const q = (p.current || p.previous).split(/[.:]/)[0];
-    cards.push({ n: p.n, headline: `${p.section} ${p.status}`, what_it_means: `Now reads "${q}".`, why_it_matters: "Test note.", tone: "neutral" });
+    cards.push({ n: p.n, headline: `${p.section} ${p.status}`, what_it_means: `Now reads "${q}".`, why_it_matters: "Test note." });
   }
   const n = sent.filter((c) => c.name === "submit_draft").length;
   const c = { id: id(), name: "submit_draft", input: { summary: n ? "The Fed changed its statement (test)." : "Test.", stance_score: 0, cards } };
