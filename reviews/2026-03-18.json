@@ -1,0 +1,52 @@
+{
+ "date": "2026-03-18",
+ "compared_with": "2026-01-28",
+ "ok": true,
+ "transcript": [
+  {
+   "round": 1,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": true,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 5,
+    "overreach": 4,
+    "quotes": 5,
+    "context": 5,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified exact quoted phrases: 'little changed in recent months' and 'shown some signs of stabilization' are exact substrings of the current and previous statements; the Middle East sentence is also exact.",
+    "Checked the vote: the new statement lists 11 voters in favor and one dissenter, so the summary's 11–1 is correct, and card 5 correctly says Waller joined the majority.",
+    "Tested the hawkish/neutral labels: the labor-language change is a mild firming, the Middle East addition is neutral, and the narrower dovish dissent is mildly hawkish; no double-counting with the unchanged policy decision."
+   ],
+   "issues": [
+    {
+     "where": "card 5 | why_it_matters",
+     "severity": "suggestion",
+     "problem": "The note says the vote change 'carries no new information about the rate path itself' but then says it is 'modestly raising the bar for a cut,' which is slightly contradictory.",
+     "fix": "Clarify that the vote change carries no new formal forward guidance, but markets may read the narrower dissent as mildly reducing perceived support for imminent easing."
+    },
+    {
+     "where": "card 1 | why_it_matters",
+     "severity": "suggestion",
+     "problem": "The phrase 'rather than deteriorating slightly' goes a step beyond the previous wording, which said the unemployment rate had 'shown some signs of stabilization' rather than saying it was deteriorating.",
+     "fix": "Use 'rather than merely showing signs of stabilizing' to stay closer to the prior statement."
+    },
+    {
+     "where": "card 2 | headline and why_it_matters",
+     "severity": "suggestion",
+     "problem": "The note uses 'risks' and 'material new risk,' while the statement says the implications of Middle East developments are uncertain.",
+     "fix": "Stick to 'uncertainty' or 'new source of uncertainty' rather than 'material new risk' to avoid overstating the statement."
+    },
+    {
+     "where": "summary | card 5",
+     "severity": "suggestion",
+     "problem": "The notes use 'Stephen Miran' while the statement uses 'Stephen I. Miran'.",
+     "fix": "Use the full name 'Stephen I. Miran' on first reference to match the statement."
+    }
+   ]
+  }
+ ]
+}

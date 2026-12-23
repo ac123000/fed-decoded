@@ -123,33 +123,42 @@ const FL_DATA = {
    }
   },
   "2026-03-18": {
-   "summary": "Rates held at 3.50% to 3.75%. The Fed added a line on uncertainty from the Middle East, and Waller dropped his call for a cut. This meeting also brought new economic projections, including the “dot plot” of officials’ rate forecasts, which often move markets more than the statement itself.",
-   "stance_score": 10,
+   "summary": "The Fed held the federal funds rate at 3.50%–3.75% on an 11–1 vote, with Stephen Miran dissenting in favor of a quarter-point cut. The main changes were fresh language on the Middle East introducing a new uncertainty into the outlook, and a slightly firmer description of the labor market (\"little changed in recent months\" replacing \"shown some signs of stabilization\").",
+   "stance_score": 5,
    "cards": {
     "1": {
-     "headline": "Unemployment described as stable",
-     "what_changed": "\"The unemployment rate has shown some signs of stabilization\" becomes \"has been little changed in recent months\".",
-     "plain_meaning": "January said unemployment was starting to stabilize; March says it has held steady for several months. Growth (\"solid\") and inflation (\"somewhat elevated\") are described exactly as before.",
-     "why_it_matters": "A steady jobless rate gives the Fed time to wait and weakens the job-market case for a cut.",
-     "tone": "neutral",
-     "confidence": "medium"
+     "headline": "Unemployment described as little changed",
+     "what_it_means": "The Committee now says the unemployment rate has been little changed in recent months, replacing the earlier note that it had shown some signs of stabilization. This suggests the Committee sees the labor market as having steadied, rather than merely stabilizing.",
+     "why_it_matters": "A labor market that is holding steady rather than deteriorating slightly lowers the urgency for further easing, and carries a marginally smaller signal of weakness to two-year Treasury yields and rate-sensitive borrowing costs.",
+     "tone": "hawkish"
     },
     "2": {
-     "headline": "Middle East added as a source of uncertainty",
-     "what_changed": "New sentence: \"The implications of developments in the Middle East for the U.S. economy are uncertain.\"",
-     "plain_meaning": "The Committee names a specific outside risk for the first time this year, without saying which way it cuts.",
-     "why_it_matters": "A Middle East shock can push energy prices and inflation up while slowing growth, so it argues for patience rather than a move in either direction.",
-     "tone": "neutral",
-     "confidence": "medium"
+     "headline": "Middle East risks added to the outlook",
+     "what_it_means": "The Committee added a new sentence noting that the implications of developments in the Middle East for the U.S. economy are uncertain. This sits alongside the existing statement that uncertainty about the economic outlook remains elevated, and the Committee reiterates it is attentive to risks to both sides of its dual mandate.",
+     "why_it_matters": "The addition points to a new source of two-sided uncertainty, so it does not by itself push policy in a single direction. It does signal the Committee is watching a material new risk, which could affect how it weighs incoming data on its dual mandate.",
+     "tone": "neutral"
     },
     "5": {
-     "headline": "Waller drops his dissent",
-     "what_changed": "\"Voting against this action were Stephen I. Miran and Christopher J. Waller\" becomes \"Voting against this action was Stephen I. Miran\"; Waller moves to the list of those voting for.",
-     "plain_meaning": "One of January’s two members pushing for a cut now supports holding. Only Miran still wants a 1/4 point cut.",
-     "why_it_matters": "Less support for a near-term cut shows up first in short-term rates: two-year Treasury yields and futures pricing for the next cut. Mortgage rates follow the 10-year Treasury and react far less to a single vote.",
-     "tone": "hawkish",
-     "confidence": "medium"
+     "headline": "Waller joins the majority; Miran is lone dissenter",
+     "what_it_means": "Christopher Waller, who dissented in January in favor of a quarter-point cut, voted with the majority this time, while Stephen Miran again dissented for a cut.",
+     "why_it_matters": "A narrower dissent weakens the signal for imminent easing compared with January’s two-vote margin, modestly raising the bar for a cut. The vote change carries no new information about the rate path itself, but leaves less visible support on the Committee for lowering rates soon.",
+     "tone": "hawkish"
     }
+   },
+   "review": {
+    "approved": true,
+    "rounds": 1,
+    "scores": {
+     "accuracy": 5,
+     "policy_reading": 5,
+     "overreach": 4,
+     "quotes": 5,
+     "context": 5,
+     "clarity": 4
+    },
+    "writer": "deepseek-v4-pro",
+    "reviewer": "deepseek-v4-pro",
+    "open_suggestions": 4
    }
   },
   "2026-04-29": {
@@ -498,7 +507,7 @@ const FL_DATA = {
    ]
   }
  ],
- "updated": "2026-12-22T21:27:03Z",
+ "updated": "2026-12-23T11:49:51Z",
  "history": {
   "2026-01-28": [
    {
@@ -547,6 +556,42 @@ const FL_DATA = {
        "why_it_matters": "Governors rarely vote against the Chair, so Waller’s dissent carries extra weight. It shows a minority pushing to keep cutting even as the statement itself turned firmer.",
        "tone": "dovish",
        "confidence": "high"
+      }
+     }
+    }
+   }
+  ],
+  "2026-03-18": [
+   {
+    "replaced_at": "2026-12-23T11:49:51Z",
+    "source": "hand-written",
+    "analysis": {
+     "summary": "Rates held at 3.50% to 3.75%. The Fed added a line on uncertainty from the Middle East, and Waller dropped his call for a cut. This meeting also brought new economic projections, including the “dot plot” of officials’ rate forecasts, which often move markets more than the statement itself.",
+     "stance_score": 10,
+     "cards": {
+      "1": {
+       "headline": "Unemployment described as stable",
+       "what_changed": "\"The unemployment rate has shown some signs of stabilization\" becomes \"has been little changed in recent months\".",
+       "plain_meaning": "January said unemployment was starting to stabilize; March says it has held steady for several months. Growth (\"solid\") and inflation (\"somewhat elevated\") are described exactly as before.",
+       "why_it_matters": "A steady jobless rate gives the Fed time to wait and weakens the job-market case for a cut.",
+       "tone": "neutral",
+       "confidence": "medium"
+      },
+      "2": {
+       "headline": "Middle East added as a source of uncertainty",
+       "what_changed": "New sentence: \"The implications of developments in the Middle East for the U.S. economy are uncertain.\"",
+       "plain_meaning": "The Committee names a specific outside risk for the first time this year, without saying which way it cuts.",
+       "why_it_matters": "A Middle East shock can push energy prices and inflation up while slowing growth, so it argues for patience rather than a move in either direction.",
+       "tone": "neutral",
+       "confidence": "medium"
+      },
+      "5": {
+       "headline": "Waller drops his dissent",
+       "what_changed": "\"Voting against this action were Stephen I. Miran and Christopher J. Waller\" becomes \"Voting against this action was Stephen I. Miran\"; Waller moves to the list of those voting for.",
+       "plain_meaning": "One of January’s two members pushing for a cut now supports holding. Only Miran still wants a 1/4 point cut.",
+       "why_it_matters": "Less support for a near-term cut shows up first in short-term rates: two-year Treasury yields and futures pricing for the next cut. Mortgage rates follow the 10-year Treasury and react far less to a single vote.",
+       "tone": "hawkish",
+       "confidence": "medium"
       }
      }
     }
