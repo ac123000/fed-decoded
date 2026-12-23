@@ -4,91 +4,103 @@
  "ok": true,
  "transcript": [
   {
-   "round": 1,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 3,
-    "clarity": 4
-   },
-   "observations": [
-    "Quote check: 'solid pace', 'some signs of stabilization', 'downside risks to employment rose in recent months', and the rate range all match the two statements exactly.",
-    "Label double-counting check: Card 1 labels the stronger growth characterization hawkish; the rate decision in Card 3 is correctly labelled neutral because the hawkish shift in the risk balance that preceded it is captured elsewhere. Card 2 is separate removal of the risk clause, not the same signal as Card 1.",
-    "Vote detail check: The dissenters in the new statement are Miran and Waller preferring a quarter-point cut; the December statement had three dissenters (Miran preferring a half-point cut, Goolsbee and Schmid preferring no change). The names in Card 6 match the new statement.",
-    "Context check on balance sheet: The statement says the Committee 'will initiate purchases of shorter-term Treasury securities as needed to maintain an ample supply of reserves on an ongoing basis' in December, now removed. Calling it an 'implementation detail' undersells a sentence that had been the first explicit balance-sheet guidance in several years, but the neutral tone is still right."
-   ],
-   "issues": [
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?** Yes. Coverage describes the hold at 3.50%–3.75% as \"widely anticipated\" and \"very much in line with market expectations\".\n\n**2. Hawkish, dovish, or about the same?** Commentators read the statement as somewhat more hawkish than December's, though not unanimously. ING cited a \"hawkish twist,\" pointing to the removal of language on downside employment risks as a signal that policymakers see the labor market stabilizing. Allied Irish Bank said the amendments showed a \"more upbeat view\" of the economy than in December. JPMorgan said the recent stabilization in unemployment \"should finally bring some cohesion to the FOMC\". Disagreement came from Principal Asset Management, which noted that with a leadership change approaching, the Fed may place slightly more emphasis on the employment side of its mandate. Two dissents (Miran, Waller) favored a 25bp cut.\n\n**3. Wording changes in focus:** \"Moderate\" upgraded to \"solid pace\" for economic activity; unemployment described as showing \"signs of stabilization\" versus \"edged up\"; the phrase \"downside risks to employment have increased in recent months\" was removed; and inflation was described simply as \"somewhat elevated,\" with the December reference to inflation having risen dropped.",
+   "sources": [
     {
-     "where": "note 5",
-     "severity": "must_fix",
-     "problem": "The note says the purchase plan 'appeared only in the December statement' and calls it an 'implementation detail.' The sentence first appeared in December and was an unusual addition at the time; removing it without replacement one meeting later is more than routine housekeeping. The neutral label is defensible, but the context line is wrong enough to mislead.",
-     "fix": "Rewrite to say the sentence first appeared in the December statement and has now been withdrawn altogether, and soften the 'implementation detail' phrasing to something like 'a reserve-maintenance tool' while keeping the neutral tone."
+     "title": "Transcript of Chair Powell's Press Conference Opening Statement January 28, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
     },
     {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary says the Fed 'dropped its judgment that downside employment risks had risen,' which is accurate but could read as if the risks themselves disappeared rather than the judgment being removed.",
-     "fix": "Consider 'dropped its judgment that downside employment risks had risen in December' or 'no longer says downside employment risks have risen.'"
+     "title": "U.S. Fed keeps interest rate unchanged at 3.5-3.75 pct",
+     "url": "https://english.news.cn/20260129/79cbdab00ba9488eb8bb593d94ac40f6/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-01-28T16:00:00+00:00"
     },
     {
-     "where": "note 3",
-     "severity": "suggestion",
-     "problem": "The note says the pause 'carries little new signal on its own' because it follows from removed language. That is right, but it also drops the phrase 'in light of the shift in the balance of risks,' which is a wording change a sharp reader will notice.",
-     "fix": "Add one short clause that the rationale 'in light of the shift in the balance of risks' has also been removed, without assigning a new hawkish or dovish label to that removal."
+     "title": "Transcript of Chair Powell's Press Conference Opening Statement December 10, 2025",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20251210.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
     },
     {
-     "where": "note 1",
-     "severity": "suggestion",
-     "problem": "The phrase 'the removal of the inflation-acceleration line' could seem to say the Fed no longer sees inflation as elevated, when the statement still says 'remains somewhat elevated.'",
-     "fix": "Keep it, but consider adding 'while still saying inflation remains somewhat elevated' to the why_it_matters sentence to avoid a misread."
+     "title": "Transcript",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/take-five-transcripts/2026/january-take-five-transcript-final.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
+    },
+    {
+     "title": "the American people.",
+     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260128.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "U.S. stocks close mixed as Fed holds interest rate steady",
+     "url": "https://english.news.cn/20260129/e22fc79e8b794b9bb8027b970ac8ea9d/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-01-28T16:00:00+00:00"
+    },
+    {
+     "title": "美联储再加息25个基点 符合市场预期",
+     "url": "https://m.sohu.com/coo/zmtq/1113275019_121857546?scm=10008.7964_13-7964_13-1111_1111.0-0.0-1-0-0-0.0&spm=smwp.content-zmtq.fd-d.13.1796965839806DSWXNav&_trans_=000020_zgzx#1",
+     "site": "Sohu",
+     "published": "2026-12-10T16:00:00+00:00"
+    },
+    {
+     "title": "Fed on hold and no sign of any near term easing",
+     "url": "https://aibgb.co.uk/content/dam/aib/fxcentre/docs/fed-watch/fed-watch-january-2026.pdf#1",
+     "site": "Allied Irish Bank (GB)",
+     "published": null
+    },
+    {
+     "title": "FOMC Keeps Policy Unchanged in January, Remains Well Positioned to Respond to an Evolving Economic Outlook",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five-talking-points_january-2026.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
+    },
+    {
+     "title": "Talking Points",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2025/take-five-talking-points-and-resources-december-2025.pdf?sc_lang=en#1",
+     "site": "Supervision Outreach",
+     "published": null
+    },
+    {
+     "title": "Key Changes in January FOMC Statement Compared to Previous Meeting - Yonhap Infomax",
+     "url": "https://en.infomaxai.com/news/articleView.html?idxno=102591#1",
+     "site": "Yonhap Infomax",
+     "published": "2026-01-28T16:00:00+00:00"
+    },
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm?utm_source=896309&utm_medium=email#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-01-27T16:00:00+00:00"
     }
    ]
   },
   {
-   "round": 2,
+   "round": 1,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
    "scores": {
     "accuracy": 5,
     "policy_reading": 5,
-    "overreach": 4,
+    "overreach": 5,
     "quotes": 5,
-    "context": 4,
-    "clarity": 4
+    "context": 5,
+    "clarity": 5
    },
    "observations": [
-    "Verified the vote count and names against the new statement: 10 for, 2 against (Miran and Waller), and the dissenting preference for a quarter-point cut all match. Note 6 accurately reflects the December comparison.",
-    "Tested the hawkish label on note 2 against the statement history. The removed sentence ('downside risks to employment rose in recent months') was a dovish signal when added in December; removing it is correctly read as hawkish relative to December, and the note avoids double-counting because note 3 (the hold) is labeled neutral.",
-    "Checked the stance_score of 25 against the labeled notes: two hawkish (notes 1 and 2) and one dovish (note 6) on a 0–100 scale is consistent. Policy readings are appropriately calibrated.",
-    "Confirmed the December-only history of the Treasury purchase sentence in note 5. It first appeared in December 2025 and is now removed with no replacement; the note's context reflects this correctly.",
-    "Checked the summary's claim that the Fed 'dropped its announced Treasury purchase plan' against note 5 — the wording matches and is accurately hedged ('announced')."
+    "Checked every quote against the two statements. 'moderate pace', 'solid pace', 'have remained low', 'has shown some signs of stabilization', 'somewhat elevated', 'downside risks to employment rose in recent months', and the reserve-sentence phrasing all match exactly.",
+    "Tested the stance score of 25 against the market brief (hawkish twist, more upbeat view, cohesion from labor stabilization). A mildly hawkish score sits correctly between neutral 20 and clearly hawkish 30, and the note 6 why_it_matters properly tempers it with the two easing dissents.",
+    "Confirmed the balance-sheet sentence is an implementation detail and the draft does not overstate it, noting correctly that it carries no policy-rate signal.",
+    "Verified the summary is two short sentences and that each why_it_matters adds a mechanism (yield effects, bar to hold, signal location, funding-market expectation) not repeated in what_it_means."
    ],
-   "issues": [
-    {
-     "where": "note 1",
-     "severity": "suggestion",
-     "problem": "The clause 'job gains remain low and the unemployment rate shows some signs of stabilization' sits inside what_it_means but is not reflected in why_it_matters.",
-     "fix": "Consider folding it into why_it_matters, for example: 'The stronger growth characterization and the removal of the inflation-acceleration line — even while easing concerns about the labor market through 'some signs of stabilization' — together raise the bar for another cut.'"
-    },
-    {
-     "where": "note 3",
-     "severity": "suggestion",
-     "problem": "The phrase 'the rationale in light of the shift in the balance of risks has also been struck' appears to repeat the what_it_means statement 'no longer citing a shift in the balance of risks to justify the move.'",
-     "fix": "In why_it_matters, drop the repetition and fold in the rationale once, for example: 'The pause was the expected follow-on from the removed downside-risk language, so it carries little new signal, and the now-unconditional 'in support of its goals' framing leaves the data-dependent guidance carrying the weight.'"
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary says the Fed 'no longer says downside employment risks have risen,' which could be read to mean the risks themselves have disappeared rather than that the judgment was deleted.",
-     "fix": "Consider 'dropped its judgment that downside employment risks had risen' or 'removed its December judgment on downside employment risks.'"
-    }
-   ]
+   "issues": []
   }
  ]
 }

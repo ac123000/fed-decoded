@@ -4,135 +4,93 @@
  "ok": true,
  "transcript": [
   {
-   "round": 1,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 4,
-    "policy_reading": 2,
-    "overreach": 3,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 4
-   },
-   "observations": [
-    "Verified the quote \"deliver price stability\" against the new statement: exact match, no misquote.",
-    "Checked the rate range against the statements: both say 3-1/2 to 3-3/4 percent, and the 3.50%–3.75% rendering is correct.",
-    "Tested the hawkish label on the unanimous vote: the 12–0 implies the prior three members who wanted the easing bias removed no longer objected, but the vote itself is not a hawkish signal; it is better read as neutral-to-mildly-hawkish and should not carry an independent hawkish label.",
-    "Tested the removal of the Middle East sentence against the new statement: the conflict is still cited in the economy paragraph as a source of elevated uncertainty, so claiming the statement 'no longer cites developments in the Middle East' is inaccurate."
-   ],
-   "issues": [
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?** Yes. The rate hold at 3.50%–3.75% was widely anticipated; CME FedWatch showed a 99.6% probability before the release, and multiple outlets described it as in line with expectations.\n\n**2. Hawkish, dovish, or about the same?** Commentators overwhelmingly read the June statement as **more hawkish** than April’s. The shift came mainly from the accompanying Summary of Economic Projections (SEP) and dot plot, not the rate decision itself. Nine of 18 officials projected at least one hike in 2026, versus none previously; the 2026 median fed funds forecast rose to 3.8% from 3.4%, and 2026 PCE inflation was revised up to 3.6% from 2.7%. ING’s James Knightley called it “a clear hawkish shift,” while Wellington’s Brij Khurana said the statement’s inflation language was “明显偏鹰派” (clearly hawkish). Some nuance: ING still expected an extended pause, and Syz Group characterized the minutes as “hold, but no longer leaning toward cuts” rather than a new tightening cycle.\n\n**3. Wording changes focused on:** Removal of the April language about “considering the extent and timing of additional adjustments” (read as an easing bias); replacement of “job gains have remained low” with “job gains have kept pace with the workforce”; addition of “productivity growth and capital investment are strong”; and the closing pledge “The Committee will deliver price stability”. The 12–0 vote (versus April’s 8–4) was also highlighted.",
+   "sources": [
     {
-     "where": "note 1",
-     "severity": "must_fix",
-     "problem": "The unanimous vote is labelled hawkish, but a unanimous vote carries no independent hawkish signal. The policy signal is already captured in the removal of the easing bias and the dissents. Labelling the vote itself hawkish double-counts the hawkishness and overstates what the vote count alone shows.",
-     "fix": "Change the tone to neutral and explain in what_it_means that the unanimous vote ends the split recorded in April without drawing a hawkish conclusion from the vote count itself."
+     "title": "鹰派点阵图冲击短端美债 沃什“首秀”开启美联储沟通新纪元",
+     "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/zs-lb//zixun/20260618/4428565_1.html#1",
+     "site": "Cnfin",
+     "published": "2026-06-17T16:00:00+00:00"
     },
     {
-     "where": "note 2",
-     "severity": "must_fix",
-     "problem": "The note says the statement 'no longer cites developments in the Middle East as contributing to a high level of uncertainty,' but the new statement does still cite the conflict in the Middle East in the economy paragraph as a source of elevated uncertainty. The removed sentence is specifically the one that paired the uncertainty with attentiveness to risks on both sides of the mandate.",
-     "fix": "Correct the what_it_means to state that the specific sentence tying Middle East uncertainty to two-sided mandate risks was removed, while the economy paragraph still cites the conflict as contributing to elevated uncertainty."
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm?url=https%3a%2f%2fnaga.com%2f#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-06-16T16:00:00+00:00"
     },
     {
-     "where": "note 3",
-     "severity": "must_fix",
-     "problem": "The removal of the easing bias is labelled hawkish, but the easing bias language ('extent and timing of additional adjustments') had already been in the statement for months without a change in stance; removing it is a hawkish signal, but the note also claims 'keeping the rate flat on its own was neutral.' This is internally confusing: the note seems to double-count the held-rate decision as neutral and the language removal as hawkish, which is acceptable, but the framing is muddled and the hawkish label is diluted.",
-     "fix": "Keep the hawkish label on the language removal but rewrite the why_it_matters to state clearly that the rate decision itself was neutral and that the hawkish signal comes solely from the removal of the easing-bias language."
+     "title": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+     "url": "https://federalreserve.gov/monetarypolicy/files/monetary20260429a1.pdf",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
     },
     {
-     "where": "note 4",
-     "severity": "must_fix",
-     "problem": "The note claims the brighter jobs read 'removes a reason the Committee had previously given for leaning toward support' and 'lowers the case for cutting.' This is an overreach: the statement does not say the Committee was leaning toward support, and the characterization of job gains alone does not establish a change in the Committee's policy lean.",
-     "fix": "Rewrite the why_it_matters to describe the change in characterization without drawing a conclusion about the Committee's policy lean or the case for cutting."
+     "title": "[国研专稿]2026年第二季度全球主要央行货币政策",
+     "url": "https://d.drcnet.com.cn/?chnid=7624&leafid=26111&docid=8294179&uid=90030103&version=edu#1",
+     "site": "国研网",
+     "published": "2026-07-23T16:00:00+00:00"
     },
     {
-     "where": "note 5",
-     "severity": "must_fix",
-     "problem": "The note claims that the absence of a reference to maximum employment in the price-stability pledge 'signals that fighting inflation now dominates the policy calculus.' This overreaches: the statement does not say inflation dominates, and the dual mandate is still referenced in the policy decision paragraph.",
-     "fix": "Soften the why_it_matters to say the direct pledge, with no offsetting reference to maximum employment in the same paragraph, puts more emphasis on the inflation side of the mandate, without claiming it dominates."
+     "title": "USA-Stocks",
+     "url": "https://www.cctvplus.com/news/20260618/8485106.shtml#!language=1#1",
+     "site": "cctv+",
+     "published": "2026-06-17T16:00:00+00:00"
     },
     {
-     "where": "note 7",
-     "severity": "suggestion",
-     "problem": "The note is largely redundant with note 1, and the mention of the header as a replacement could be clearer for a non-specialist.",
-     "fix": "Consider merging note 7 into note 1, since both concern the shift from recorded dissents to a unanimous vote, or make note 7 purely about the removal of the voting detail sentence without restating the hawkish conclusion."
+     "title": "June 2026 FOMC: Rates unchanged while new Fed Chairman Warsh announces five task forces on monetary policy",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_june_final.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
     },
     {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary is accurate but leans on the hawkish read without noting the neutral rate decision itself, which could mislead a reader into thinking the meeting was more hawkish than the statement alone supports.",
-     "fix": "Add a clause such as 'while the rate decision itself was neutral' after the first sentence."
+     "title": "the American people.",
+     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260429.pdf#4",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
     },
     {
-     "where": "stance_score",
-     "severity": "suggestion",
-     "problem": "A score of 40 is defensible given the hawkish language changes, but because the unanimous vote and dissents removal are double-counted as independent hawkish signals, the score is slightly elevated.",
-     "fix": "After removing the hawkish label from note 1, recompute to a slightly lower score, around 30–35."
+     "title": "A change of direction?",
+     "url": "https://blog.syzgroup.com/fast-food-for-thought/a-change-of-direction#1",
+     "site": "Syz Group",
+     "published": "2026-07-09T16:00:00+00:00"
+    },
+    {
+     "title": "凌晨重磅！美联储维持利率不变，预期今年会加息，美股三大指数重挫",
+     "url": "https://www.stcn.com/article/detail/3967666.html#1",
+     "site": "证券时报",
+     "published": "2026-06-17T16:00:00+00:00"
+    },
+    {
+     "title": "FOMC Minutes, June 16-17, 2026 - Participants generally acknowledged that while the economy had demonstrated resilience to date, uncertainty surrounding the econ...",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm#2",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-06-16T16:00:00+00:00"
+    },
+    {
+     "title": "Full text of Federal Open Market Committee Meeting Minutes, Transcripts, and Other Documents : Meeting, April 28-29, 2026 : Statement (Including Implementation Note)",
+     "url": "https://fraser.stlouisfed.org/title/federal-open-market-committee-meeting-minutes-transcripts-documents-677/meeting-april-28-29-2026-724400/content/fulltext/monetary20260429a1",
+     "site": "Federal Reserve Bank of St. Louis",
+     "published": "2026-04-28T16:00:00+00:00"
+    },
+    {
+     "title": "沃什大幅调整美联储利率声明！全文对比美联储6月会议声明有何变化",
+     "url": "https://www.itiger.com/hans/news/2644729092#1",
+     "site": "Tiger Brokers",
+     "published": null
     }
+   ]
+  },
+  {
+   "round": 1,
+   "stage": "hard_checks",
+   "passed": false,
+   "errors": [
+    "Claims a review: \"The statement now opens by noting it was approved by a 12–0 vote, with no dissen\""
    ]
   },
   {
    "round": 2,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 3,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 3,
-    "clarity": 4
-   },
-   "observations": [
-    "I verified the quotes against the statements: \"deliver price stability\" in the summary and note 5 is exact, and the rate range in cards 1, 3, and the summary matches the decision paragraph.",
-    "I checked the April-vote history against the removed paragraph: one cut dissenter (Miran) and three no-easing-bias objectors (Hammack, Kashkari, Logan) is correctly summarized in note 1.",
-    "I tested the easing-bias label against note 3's claim that the prior statement 'had already signaled a hold.' The hold itself was indeed signaled, so the note's separation of the neutral rate decision from the hawkish language removal is the right structure, but I still flag a remaining overlap.",
-    "I reviewed whether round 1 fixes held: the earlier Middle East error in what became note 2 is fixed, the neutral vote label in note 1 is fixed, and the overreach about the Committee's policy lean in the jobs note is softened."
-   ],
-   "issues": [
-    {
-     "where": "note 2",
-     "severity": "must_fix",
-     "problem": "The note labels the removal of the two-sided risk sentence as hawkish, but the March 2026 statement initially added this sentence when the Committee was still actively signaling a cut was imminent (the March statement included the easing bias). The removal of the sentence therefore represents a loss of balance rather than a hawkish tightening signal on its own. In a statement where the easing bias was simultaneously removed, the balance-of-risks sentence was already carrying no independent weight: the easing bias had been the operative signal. Labelling this sentence as hawkish double-counts the hawkishness already scored in note 3.",
-     "fix": "Change the tone to neutral and rewrite why_it_matters to say the removal ends the explicit balanced-risk framing, but the hawkish inference is already fully captured by the removal of the easing-bias language in note 3."
-    },
-    {
-     "where": "note 6",
-     "severity": "must_fix",
-     "problem": "The forward-guidance paragraph removal is labelled hawkish, but this is the same paragraph whose removal is largely the same action as the easing-bias removal in note 3. The offending phrase 'extent and timing of additional adjustments' lived inside this paragraph, and the monitoring and data list were supporting detail. Scoring both the specific phrase removal (note 3) and the entire paragraph removal (note 6) as independent hawkish signals double-counts one editorial decision.",
-     "fix": "Change the tone to neutral and explain that this is the container for the easing-bias language already covered in note 3; the additional descriptive text removed carries no independent policy signal."
-    },
-    {
-     "where": "note 4",
-     "severity": "suggestion",
-     "problem": "The why_it_matters sentence about rate-sensitive borrowing costs is muddled: it compares the jobs read to 'rate-sensitive borrowing costs that follow the policy path,' which is neither a comparison to the prior statement nor a clear mechanism. It reads as filler.",
-     "fix": "Cut the tail of that sentence and state the mechanism simply: a firmer labor-market read gives the Committee less reason to signal cuts."
-    },
-    {
-     "where": "note 4",
-     "severity": "suggestion",
-     "problem": "The tone is labelled hawkish for a change in labor-market characterization, but this flirts with overreach: job gains 'keeping pace with the workforce' vs. 'low, on average' is a significant upgrade, but the statement never says the labor market is strong, only that it is not deteriorating. A hawkish label is defensible but on the strong side.",
-     "fix": "Consider lowering tone to slightly hawkish or neutral-hawkish, and do not revisit this point in later rounds."
-    },
-    {
-     "where": "stance_score",
-     "severity": "must_fix",
-     "problem": "The score of 32 still reflects the double-counted hawkish labels on notes 2 and 6. After reclassifying those two as neutral, the remaining hawkish signals are the easing-bias removal (note 3), the price-stability pledge (note 5), and the labor-market upgrade (note 4), which is being softened to slightly hawkish. A score around 18–22 is more consistent with the signal actually present.",
-     "fix": "Recompute the stance score to approximately 18–22 after reclassifying notes 2 and 6 as neutral and note 4 as slightly hawkish."
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary is accurate but so spare that it omits the dissents removal and the Middle East/uncertainty detail, both of which shaped the rewrite.",
-     "fix": "Consider adding half a sentence, e.g., 'The statement dropped the explicit two-sided risk acknowledgement and the standing data-monitoring list, and the Committee no longer records dissents.'"
-    }
-   ]
-  },
-  {
-   "round": 3,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -142,17 +100,23 @@
     "overreach": 5,
     "quotes": 5,
     "context": 5,
-    "clarity": 5
+    "clarity": 4
    },
    "observations": [
-    "Verified the quote in note 5 ('deliver price stability') against the new statement, and confirmed the summary uses it only in exact form.",
-    "Checked the double-counting issue from rounds 1 and 2: notes 2 and 6 are now neutral, and note 3 carries the hawkish signal for the easing-bias removal alone. The stance score of 20 matches the remaining hawkish signals (notes 3, 4, 5).",
-    "Confirmed note 2 explicitly preserves the Middle East reference in the economy paragraph, so the removal is correctly framed as specific to the two-sided risk sentence.",
-    "Checked note 1 against the vote line ('12–0 vote') and the previous statement's dissent detail; the historical characterization of April's split is accurate.",
-    "Looked for any residual overreach (e.g., motives not in the statement, claims about policy lean beyond what wording supports); found none. Note 4 has been pulled back from round 1's overreach and now says only 'less reason to signal cuts'.",
-    "Confirmed note 5 no longer claims inflation 'dominates'; the revised phrasing ('puts more emphasis on the inflation side') is proportionate and consistent with round 1 feedback."
+    "Verified the vote: the new statement carries a 12–0 approval vote, and the previous dissent detail (Miran cutting, Hammack/Kashkari/Logan opposing the easing bias) is removed, matching notes 1 and 7.",
+    "Tested the easing-bias reading against the history: the removed phrase 'extent and timing of additional adjustments' is exactly the language markets read as an easing bias, and its deletion accompanied a hawkish September 2023-style hold signal; the stance score of 45 (mildly hawkish) matches the market brief's 'hold but no longer leaning toward cuts' nuance.",
+    "Checked the removed strong commitment sentence ('strongly committed to...returning inflation to its 2 percent objective') and its replacement with 'The Committee will deliver price stability'; the note correctly reads the replacement as firmer, not weaker.",
+    "Confirmed no overreach: note 5 states supply shocks drove price increases 'in certain sectors, including energy,' which mirrors the statement's wording exactly rather than generalizing to broad-based inflation.",
+    "Verified the 12–0 approval vote line was 'added' (it did not appear in the April statement) and matches the draft's note 1."
    ],
-   "issues": []
+   "issues": [
+    {
+     "where": "summary",
+     "severity": "suggestion",
+     "problem": "The summary runs to one sentence in the draft but includes several clauses; it could be tightened.",
+     "fix": "Consider splitting into two short sentences: 'The Fed held rates at 3.50%–3.75% with a unanimous 12–0 vote. The statement dropped the easing bias and upgraded its labor-market description.'"
+    }
+   ]
   }
  ]
 }

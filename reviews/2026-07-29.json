@@ -4,78 +4,143 @@
  "ok": true,
  "transcript": [
   {
-   "round": 1,
-   "stage": "hard_checks",
-   "passed": false,
-   "errors": [
-    "Claims a review: \"The statement was approved by a 9–3 vote rather than the previous 12–0, meaning \""
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?** Yes. Multiple outlets say holding rates at 3.50%–3.75% matched market expectations, with some noting roughly a 30% pre-meeting probability of a 25bp hike .\n\n**2. Hawkish, dovish, or same?** Commentators called it a “hawkish hold” . The main hawkish signal was the vote: three dissents (Hammack, Kashkari, Logan) favoring a 25bp hike, versus a 12–0 unanimous vote in June . BarCap called it “hawkish hold” . But there was disagreement: Warsh’s press conference was read as offsetting the hawkish vote—Barclays said the hawkish signal was “offset by dovish press conference content,” and markets cut September hike bets . Morgan Stanley IM described the press conference as “less hawkish-than-expected” . Some analysts said the mixed signals reflected Warsh’s “constructive ambiguity” communication style .\n\n**3. Wording changes focused on?** Very few. The statement was “virtually identical” to June ; one analysis found only two changes: adding the dissent paragraph and changing “reaffirmed” to “is continuing” on ample reserves . Economic and inflation language was unchanged . Coverage focused more on the 9–3 vote than on wording .",
+   "sources": [
+    {
+     "title": "美联储“按兵不动” 30年期美债收益率冲破5.2%",
+     "url": "https://www.cnfin.com/zs-lb/detail/20260730/4448179_1.html#1",
+     "site": "中国金融信息网",
+     "published": "2026-07-29T16:00:00+00:00"
+    },
+    {
+     "title": "美联储利率“五连停” 加息窗口指向9月",
+     "url": "https://d.drcnet.com.cn/?docid=8299959&leafid=3015#1",
+     "site": "国研网",
+     "published": "2026-07-30T16:00:00+00:00"
+    },
+    {
+     "title": "威灵顿投资：美联储出手托底市场的可能性远低于预期",
+     "url": "https://www.sohu.com/a/1038454031_120988576#1",
+     "site": "手机搜狐网",
+     "published": "2026-06-18T16:00:00+00:00"
+    },
+    {
+     "title": "美联储决策的变与不变：维持利率和从12-0到9-3",
+     "url": "https://www.163.com/dy/article/L32EBBQJ05568W0A.html?referFrom=#1",
+     "site": "网易手机",
+     "published": "2026-07-29T16:00:00+00:00"
+    },
+    {
+     "title": "Kevin Warsh Says Fed Will 'Deliver Price Stability' After Decision to Hold Rates at July Meeting. Will There Be a Hike in September? J.P. Morgan",
+     "url": "https://www.jpmorgan.com/insights/markets-and-economy/economy/kevin-warsh-july-2026-federal-reserve-will-deliver-price-stability?workspace_id=58169&utm_source_platform=hearsay&suggested_content_id=16554&social_network=linkedin&jp_cmp=pw/SMContent/soc/HearsayLI07312026/JPMA&hss_meta=eyJvcmdhbml6YXRpb25faWQiOiAxMTUsICJncm91cF9pZCI6IDU4MTY5LCAiYXNzZXRfaWQiOiA0NjM1MjEsICJncm91cF9jb250ZW50X2lkIjogNzk3MTU1LCAiZ3JvdXBfbmV0d29ya19jb250ZW50X2lkIjogODIwMzg4fQ%3D%3D#1",
+     "site": "J.P. Morgan",
+     "published": "2026-07-30T16:00:00+00:00"
+    },
+    {
+     "title": "美联储继续按兵不动但暗示鹰派倾向",
+     "url": "https://d.drcnet.com.cn/?docid=8264545&leafid=16344&chnid=4288#1",
+     "site": "国研网",
+     "published": "2026-06-17T16:00:00+00:00"
+    },
+    {
+     "title": "美联储宣布维持利率不变",
+     "url": "https://m.163.com/dy/article/L35VFDQ405199NHJ.html?spss=adap_pc#1",
+     "site": "手机网易网",
+     "published": "2026-07-30T16:00:00+00:00"
+    },
+    {
+     "title": "美联储今年连续第5次宣布维持利率不变",
+     "url": "https://news.sina.com.cn/w/2026-07-30/doc-inikphnz2234419.shtml?cre=tianyi&mod=pcpager_fintoutiao&loc=23&r=0&rfunc=93&tj=cxvertical_pc_pager_spt&tr=174#1",
+     "site": "新浪网",
+     "published": "2026-07-29T16:00:00+00:00"
+    },
+    {
+     "title": "中国证券报 - 加息交易降温 美元指数震荡",
+     "url": "https://app.cnstock.com/zzb/zgzqb/html/2026-08/01/nw.D110000zgzqb_20260801_4-A03.htm#1",
+     "site": "上海证券报",
+     "published": "2026-07-31T16:00:00+00:00"
+    },
+    {
+     "title": "Morgan Stanley INVESTMENT MANAGEMENT",
+     "url": "https://prod-mssip.morganstanley.com/content/dam/im/assets/publication/thought-leadership/article/article_julymarketrecap.pdf#1",
+     "site": "Morgan Stanley",
+     "published": null
+    },
+    {
+     "title": "MUFG Focus USA",
+     "url": "https://www.bk.mufg.jp/report/whatsnew/MUFG-FOCUSUSAJ-06-17-2026.pdf#1",
+     "site": "三菱ＵＦＪ銀行",
+     "published": null
+    },
+    {
+     "title": "MUFG Focus USA",
+     "url": "https://www.bk.mufg.jp/report/whatsnew/MUFG-FOCUSUSAJ-07-29-2026.pdf#1",
+     "site": "三菱ＵＦＪ銀行",
+     "published": null
+    }
    ]
   },
   {
-   "round": 2,
+   "round": 1,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": false,
    "scores": {
     "accuracy": 5,
-    "policy_reading": 2,
+    "policy_reading": 4,
     "overreach": 4,
     "quotes": 5,
-    "context": 3,
-    "clarity": 4
+    "context": 4,
+    "clarity": 3
    },
    "observations": [
-    "Verified the quotes in card 2 against the two statements: 'reaffirmed its policy of maintaining ample reserves' and 'is continuing its policy of maintaining ample reserves' are exact, as is 'maintaining ample reserves' in the headnote.",
-    "Tested the dissent reading against the statement: the new statement names Hammack, Kashkari, and Logan and states they preferred to raise by 1/4 point, which matches. But the votes and dissents are one policy action reported in sections 1 and 5, so the hawkish signal should be counted once.",
-    "Checked the 'first dissent' claim in the summary against the provided statements: the previous statement says 'approved... by a 12–0 vote,' but the pack covers only two meetings, so 'since the recent easing cycle' cannot be verified from the materials and is an unsupported historical claim."
+    "I verified the dissent names and vote count against the new statement: Hammack, Kashkari, Logan preferred a 1/4 point hike, vote 9–3, and all three names and the rate range are quoted correctly.",
+    "I tested the stance score of 10 against the market brief. The brief supports a 'hawkish hold' read, with the vote as the main hawkish signal and the press conference offsetting it. A score of 10 (moderately hawkish relative to neutral) is defensible, but the summary does not state the score and the cards only partially carry the weight; see policy_reading issue.",
+    "I checked every quoted phrase against the two statements: 'is continuing its policy of maintaining ample reserves' matches n.2 current; 'reaffirmed' matches n.2 previous; the dissent sentence matches n.5. No misquotes found.",
+    "I checked the factual claim that June's vote was unanimous 12–0 against the previous statement's vote line: confirmed."
    ],
    "issues": [
     {
      "where": "card 1",
      "severity": "must_fix",
-     "problem": "The vote margin is the same fact as the dissents in card 5: the statement is approved 9–3 and three voters dissent in favor of a hike. Labelling both card 1 and card 5 hawkish double-counts one signal as two hawkish changes, which inflates the hawkish read and the stance score.",
-     "fix": "Make card 1 neutral in tone or fold it into card 5. If kept separate, card 1 should describe the vote margin as a mechanical consequence of the dissents and carry a neutral label, with card 5 carrying the hawkish label once."
+     "problem": "The why_it_matters says the three dissents 'signal a meaningfully higher bar for holding rather than moving on rates' and 'a live internal case for tightening.' The statement itself gives no reason for their preference beyond the rate decision, and the draft reaches into motives (a higher internal bar, a live case) that the wording does not support. A careful reader could be misled into thinking these reasons came from the Committee.",
+     "fix": "Reword to: 'Three dissenters—including Presidents Hammack, Kashkari and Logan—preferred a quarter-point increase, which shows support for tightening among a minority of the Committee rather than a unanimous consensus for holding. This is a hawkish shift from June's 12–0 vote.' Keep the press-conference offset sentence as is, since it reflects the market brief, and attribute it clearly as a market read."
     },
     {
      "where": "card 1",
      "severity": "must_fix",
-     "problem": "The last sentence, 'That raises the bar for further cuts and was not telegraphed by the prior statement,' is overreach. The statement gives no indication about future cuts or how the dissents affect the path of policy, and the previous statement's 12–0 vote does not in itself 'telegraph' future votes.",
-     "fix": "Delete the sentence or replace it with a wording-supported point, e.g. that the dissent reveals a revealed preference for tightening among three voters at this meeting."
-    },
-    {
-     "where": "stance_score",
-     "severity": "must_fix",
-     "problem": "A score of 30 implies a moderately hawkish statement when the only substantive change is a 9–3 vote with three hawkish dissents. The dissents are one signal, not two; the reserves edit is housekeeping and neutral. On the site's scale, the statement should be roughly neutral-to-mildly-hawkish (closer to 10–20), not 30.",
-     "fix": "Revise the stance score downward after removing the double-count, to roughly 10–15, depending on how the scale treats a hawkish dissent."
-    },
-    {
-     "where": "summary",
-     "severity": "must_fix",
-     "problem": "The claim 'That is the first dissent since the recent easing cycle' cannot be supported from the two statements provided. The prior statement shows a 12–0 vote, but no earlier statements are included to establish a dissent-free easing cycle.",
-     "fix": "Remove 'the first dissent since the recent easing cycle' or replace it with a verifiable point, e.g. 'the previous statement was approved 12–0.'"
+     "problem": "The why_it_matters uses 'including presidents Hammack, Kashkari and Logan.' Only Hammack and Logan are Reserve Bank presidents; Kashkari is a president, but the phrase 'including presidents' before all three names implies all three are presidents, which is also slightly redundant with the what_it_means line. More importantly, card 5 correctly states 'two Reserve Bank presidents and one Governor,' so card 1's phrasing conflicts with card 5.",
+     "fix": "Remove 'presidents' before the names in card 1, or write 'Hammack, Kashkari and Logan' only, and let card 5 carry the role detail."
     },
     {
      "where": "card 5",
-     "severity": "suggestion",
-     "problem": "The claim that 'Logan is a Dallas Fed President whose views carry weight' is not supported by the statement and reads like editorializing. It also risks overreaching by implying her dissent matters more than the others'.",
-     "fix": "Drop the sentence about Logan's weight, or replace it with a neutral observation that the three named voters preferred a quarter-point increase."
-    },
-    {
-     "where": "card 5",
-     "severity": "suggestion",
-     "problem": "The phrase 'raises the hurdle for additional easing' repeats the unsupported forward-looking claim already flagged in card 1 and would remain even if card 1 is fixed.",
-     "fix": "Replace with a wording-supported consequence, e.g. that the dissent bloc evidently preferred a different policy action at this meeting rather than holding steady."
+     "severity": "must_fix",
+     "problem": "The why_it_matters says 'two Reserve Bank presidents and one Governor,' which is factually correct (Hammack and Logan are presidents; Kashkari is a Governor). This is good, but it is still a bit of a hedge: it does not name which is which, which is fine. The larger problem is that the phrase 'raises the bar for continued holds' asserts a motive or consequence the statement does not state. The dissent paragraph only reports their preferred action.",
+     "fix": "Reword to remove the unsupported causal claim: 'The move from zero to three dissents shows a real split over whether policy is restrictive enough, and it is the main hawkish signal in an otherwise nearly unchanged statement. The statement itself gives no reason for the dissenters' preference.'"
     },
     {
      "where": "card 2",
      "severity": "suggestion",
-     "problem": "The card is accurate and correctly neutral, but the why_it_matters could be trimmed since it repeats the point that the substance is unchanged.",
-     "fix": "Consider shortening to: 'The verb change carries no policy signal; ample reserves remains the stated policy.'"
+     "problem": "The what_it_means is solid, but the why_it_matters is somewhat redundant with the what_it_means ('housekeeping edit' and 'no new signal' say nearly the same thing). A tighter why_it_matters would point to the one thing that could matter: markets often scan every wording change for signals, so an explicit no-signal note has value because it pre-empts speculation.",
+     "fix": "Change why_it_matters to: 'Markets scrutinize every wording shift in this statement for signals about the rate path. Calling this out as housekeeping—rather than a change in the stance or the reserve framework—helps investors avoid reading a policy shift into an editorial update.'"
+    },
+    {
+     "where": "summary",
+     "severity": "suggestion",
+     "problem": "The summary is three clauses and approaches but slightly exceeds two short sentences. It also does not explicitly name the dissenting preferences (a quarter-point hike) which is the single most important fact in the statement.",
+     "fix": "Tighten to two sentences: 'The Fed held rates at 3.50%–3.75% as expected, but the vote turned 9–3: Hammack, Kashkari and Logan preferred a quarter-point hike after June's unanimous decision. The rest of the statement was nearly unchanged, and the press conference softened the hawkish read.'"
+    },
+    {
+     "where": "stance_score",
+     "severity": "suggestion",
+     "problem": "The score of 10 is within the range a Fed insider might assign to a 'hawkish hold' with a dissenting pro-hike bloc offset by a dovish press conference. However, the score is not visible or explained anywhere on the draft, and the cards do not carry enough of the hawkish weight—especially card 1's 'live internal case for tightening' which is partly overreach—to justify the number to a reader.",
+     "fix": "Either keep 10 and make the card language match that weight precisely without overreach, or move to 8-9 to reflect the heavy offset from the press conference. If keeping 10, ensure the summary or a visible note says why the vote-based hawkish signal outweighs the press-conference offset."
     }
    ]
   },
   {
-   "round": 3,
+   "round": 2,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -88,10 +153,11 @@
     "clarity": 5
    },
    "observations": [
-    "Verified the vote count against the new statement: the 9–3 vote and the three named dissenters are accurately reproduced.",
-    "Checked the stance score against the double-counting concern from round 2: the score is now 12, consistent with one hawkish signal (the dissents) and one neutral edit (the reserves wording).",
-    "Confirmed the quote in card 2 matches the two statements exactly, including the change from 'reaffirmed' to 'is continuing'.",
-    "Verified the summary no longer contains the unsupported claim about the 'first dissent since the recent easing cycle' and now sticks to the two statements provided."
+    "Quote verification: Card 2 uses 'is continuing its policy of maintaining ample reserves' against the new statement and 'reaffirmed' from June. Both match the aligned text exactly.",
+    "Policy reading: The stance_score of 9 matches the market brief (a 'hawkish hold' with a pro-hike dissenting bloc softened by the press conference) and is now supported by the summary explicitly saying the press conference softened the read. The earlier overreach on motives is gone.",
+    "Dissent names: Card 1 now avoids the 'presidents' error from round 1. It lists only the names, and card 5 confirms the detail.",
+    "Overreach check: Card 5 no longer claims the dissents raise the bar for holds or assert a motive; it states only what the statement says and attributes the split as the main hawkish signal, consistent with market commentary.",
+    "Clarity check: The summary is two short sentences, and the why_it_matters entries add mechanism (market scrutiny of wording, pre-empting speculation) without restating the wording changes."
    ],
    "issues": []
   }

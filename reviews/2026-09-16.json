@@ -4,44 +4,159 @@
  "ok": true,
  "transcript": [
   {
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?** Yes. Multiple reports say the 25bp hike was widely expected and did not itself move markets.\n\n**2. Hawkish, dovish, or about the same?** Commentators read it as **more hawkish than expected**, mainly because of the unanimous 12–0 vote (versus 9–3 in July) and signals of another hike this year. Econoday said the announcement \"sounded more hawkish than markets expected,\" citing the unanimous vote, the projection of at least one more increase, and Warsh's comment that the move removed \"a dose of accommodation\" rather than calling policy restrictive. Janney Montgomery Scott was more nuanced: it called the stronger inflation language \"maybe a slight hawkish tilt\" but said the statement lacked an explicit tightening bias, leaving a \"neutral tone\". Some analysts stressed that the hike itself was not the shock; the dot plot and unanimity were.\n\n**3. Wording changes in focus.** The shift from July's \"inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks... including energy\" to September's flat \"Inflation remains elevated\". Also noted: removal of the Middle East conflict reference in favor of \"geopolitical developments\" and \"domestic spending has been resilient\"; addition of \"Today's policy action will support a timelier return\" to 2 percent; and the unanimous vote replacing July's three dissents. Coverage is moderate; no major disagreement on the hawkish read, only on degree.",
+   "sources": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-09-15T16:00:00+00:00"
+    },
+    {
+     "title": "Econoday Economic Report: United States",
+     "url": "https://cmegroup.econoday.com/byevent?fid=705073&lid=0&wiconly=1&year=2026#1",
+     "site": "econoday.com",
+     "published": null
+    },
+    {
+     "title": "UniCredit Group",
+     "url": "https://kursinfo.bankaustria.at/IBT-BA-HP/news/v2/search.html?codeArticle=60430f921e11e4a6&flowToken=1747581842352&formSent=1&offset=1#1",
+     "site": "bankaustria.at",
+     "published": null
+    },
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm?utm_source=1004930&utm_medium=email#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-07-28T16:00:00+00:00"
+    },
+    {
+     "title": "Transcript of Chairman Warsh's Press Conference September 16, 2026",
+     "url": "https://link.axios.com/click/47555768.47706/aHR0cHM6Ly93d3cuZmVkZXJhbHJlc2VydmUuZ292L21lZGlhY2VudGVyL2ZpbGVzL0ZPTUNwcmVzY29uZjIwMjYwOTE2LnBkZj91dG1fc291cmNlPW5ld3NsZXR0ZXImdXRtX21lZGl1bT1lbWFpbCZ1dG1fY2FtcGFpZ249bmV3c2xldHRlcl9heGlvc21hY3JvJnN0cmVhbT1idXNpbmVzcw/5e146a70cac67b00170004b3Be845b0a0#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "Markets Breathe Again, Work to Undo Post-Fed Pulldown",
+     "url": "https://www.cboe.com/insights/posts/markets-breathe-again-work-to-undo-post-fed-pulldown#1",
+     "site": "Cboe Global Markets",
+     "published": null
+    },
+    {
+     "title": "UniCredit Group",
+     "url": "https://kursinfo.bankaustria.at/IBT-BA-HP/index/news.html?idNotation=325104&offset=0&codeArticle=41730d40134652fa&formSent=1&flowToken=1772799027875#1",
+     "site": "bankaustria.at",
+     "published": null
+    },
+    {
+     "title": "Transcript of Chairman Warsh's Press ConferenceJuly 29, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260729.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "September 16, 2026",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260916.pdf?kuid=9883268c-1e0a-4576-b19e-be981fa86047-1797949010&kref=CHun5yKBPw9c#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "SEPT 16, 2026",
+     "url": "https://www.janney.com/docs/default-source/latest-articles-insights/isg/guy-lebas/janney-isg-fomc-commentary-sept-2026.pdf?sfvrsn=f5ad995_3#1",
+     "site": "Janney Montgomery Scott",
+     "published": null
+    },
+    {
+     "title": "Talking Points",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_july.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
+    },
+    {
+     "title": "FOMC Minutes, September 15-16, 2026 - A few participants flagged emerging concerns regarding potential repercussions associated with rapid adoption of AI, including c...",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm#2",
+     "site": "Federal Reserve Board (.gov)",
+     "published": "2026-09-15T16:00:00+00:00"
+    }
+   ]
+  },
+  {
    "round": 1,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": false,
+   "scores": {
+    "accuracy": 4,
+    "policy_reading": 5,
+    "overreach": 3,
+    "quotes": 4,
+    "context": 5,
+    "clarity": 5
+   },
+   "observations": [
+    "Quotes verified: \"Inflation remains elevated,\" \"geopolitical developments,\" \"domestic spending has been resilient,\" \"solid pace,\" \"timelier return\" are all in the new statement.",
+    "Stance score of 55 tested against the market brief: brief says 'more hawkish than expected.' A 55 is neutral-ish, not hawkish. This should be at least 60, likely 65, given markets read it as more hawkish than expected and the summary itself calls the inflation change most important.",
+    "The vote count checked: July was 9–3, new is 12–0, so the statement that all three former dissenters joined the majority is arithmetically exact.",
+    "Rate math checked: 3.5–3.75 raised by 25bp yields 3.75–4.00, matching the card.",
+    "Dissent removal card checked: the new statement contains no dissenting paragraph, matching the aligned statement."
+   ],
+   "issues": [
+    {
+     "where": "stance_score",
+     "severity": "must_fix",
+     "problem": "A stance score of 55 is neutral, but the brief and the draft summary agree the statement is more hawkish than expected. This is inconsistent.",
+     "fix": "Raise to 60–65."
+    },
+    {
+     "where": "note 3",
+     "severity": "must_fix",
+     "problem": "It says the Committee 'drops the separate mention of capital investment and productivity strength from July's fuller list.' That is wrong: the new statement says 'Productivity growth is strong, and capital investment is robust.' Only the wording changed; the concepts remain.",
+     "fix": "Rewrite so the point is that the July Middle East reference is replaced by geopolitical developments and domestic spending resilience, not that capital investment and productivity were dropped."
+    },
+    {
+     "where": "note 4",
+     "severity": "must_fix",
+     "problem": "It says dropping the attribution 'raises the bar for pausing.' That is overreach: nothing in the statement says the bar for pausing is higher or lower.",
+     "fix": "Change to: dropping the supply-shock attribution removes the implication that inflation will ease on its own, which strengthens the case for action but does not directly set a bar for future pauses."
+    },
+    {
+     "where": "note 2",
+     "severity": "must_fix",
+     "problem": "The mechanism is partly wrong: 'trimming the return-edge banks face on deposits only gradually' is unclear and unsupported. Also, 'floating-rate loan, card, and auto borrowing costs' suggests the mechanism flows through to card and auto, but those are not necessarily floating-rate products tied to the fed funds rate as the statement implies.",
+     "fix": "Keep the point about two-year Treasury yields and floating-rate borrowing costs; drop the card and auto claim or qualify it as rates already priced off market expectations, not the fed funds rate directly."
+    },
+    {
+     "where": "summary",
+     "severity": "suggestion",
+     "problem": "The summary identifies the inflation change and 'timelier return' as most important, but the brief and the unanimity card both identify the unanimous vote as a key signal. The summary omits the unanimity point.",
+     "fix": "Add 'on a unanimous 12-0 vote' to the summary or note that the unanimity was the main surprise relative to expectations."
+    }
+   ]
+  },
+  {
+   "round": 2,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
    "scores": {
     "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 4,
+    "policy_reading": 5,
+    "overreach": 5,
     "quotes": 5,
     "context": 5,
-    "clarity": 4
+    "clarity": 5
    },
    "observations": [
-    "Verified quotes against both statements: 'geopolitical developments', 'domestic spending has been resilient', 'Productivity growth is strong, and capital investment is robust', 'timelier return to the Committee's 2 percent goal' all appear exactly as written.",
-    "Checked the 'Rate lifted' card for double-counting: it is labelled neutral and explicitly states the prior dissent pointed toward the move, which aligns with the rubric's rule that a pre-signalled move should be neutral.",
-    "Tested card 4 against history: removing the supply-shock explanation is a material shift in the inflation paragraph and a hawkish read is defensible; no earlier statement history on this site was available to contradict it.",
-    "Confirmed the vote count (9–3 to 12–0) and rate range (3.75%–4.00%) match the FOMC statements and the extracted facts."
+    "Verified the stance_score change: 62 now sits in the 60–65 range I suggested and matches the brief's 'more hawkish than expected' reading with a moderate tilt, not an overstatement.",
+    "Checked note 3 against the statements: the new text keeps 'Productivity growth is strong, and capital investment is robust,' so the revision correctly fixes the round-1 error about dropping capital investment and productivity.",
+    "Read note 4 carefully for overreach: it now says the change 'strengthens the case for action' but 'sets no explicit bar for future pauses,' directly addressing my round-1 must_fix without overclaiming.",
+    "Confirmed every quotation matches the September statement exactly, including 'solid pace,' 'geopolitical developments,' 'resilient,' 'Inflation remains elevated,' and 'a timelier return to the Committee's 2 percent goal.'",
+    "Checked the summary: it now includes the unanimous 12–0 vote as the key surprise, is two sentences, and a non-specialist can follow it.",
+    "Tested note 2's mechanism: it now limits the transmission to two-year Treasury yields and floating-rate borrowing costs, dropping the unsupported card and auto claim from round 1.",
+    "Read note 5 against the removed dissents paragraph: it correctly states the removal adds nothing beyond the vote change and does not invent a motive."
    ],
-   "issues": [
-    {
-     "where": "card 4",
-     "severity": "suggestion",
-     "problem": "The why_it_matters uses 'rather than only partly a transitory effect' but the previous statement's supply-shock language did not say 'transitory'; the Committee never used that word in the aligned text.",
-     "fix": "Replace with: 'Dropping the supply-shock framing signals the Committee now treats elevated inflation as something rate policy should directly counter rather than an effect it must work around.'"
-    },
-    {
-     "where": "card 2",
-     "severity": "suggestion",
-     "problem": "The why_it_matters mentions 'Short-end Treasury yields and floating-rate borrowing costs key off this range' but the mechanism is not fully specified.",
-     "fix": "Consider: '...so this raises the floor under short-end Treasury yields and floating-rate borrowing costs immediately.'"
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary says 'the most important change beyond the hike itself' which slightly undersells the vote shift to 12–0, a second material change.",
-     "fix": "Consider: 'The Committee raised the federal funds rate a quarter point to 3.75%–4.00% on a unanimous 12–0 vote. Beyond the hike, two changes stand out: the inflation paragraph drops the supply-shock explanation and ties the action directly to a timelier return to the 2% goal, and the vote itself shifted from 9–3 to unanimous.'"
-    }
-   ]
+   "issues": []
   }
  ]
 }

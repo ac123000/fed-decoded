@@ -4,66 +4,85 @@
  "ok": true,
  "transcript": [
   {
-   "round": 1,
-   "stage": "hard_checks",
-   "passed": false,
-   "errors": [
-    "Claims a review: \"The statement was approved by a 12–0 vote, after a 10–2 vote in October.\""
-   ]
-  },
-  {
-   "round": 2,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 2,
-    "overreach": 3,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 4
-   },
-   "observations": [
-    "Verified the vote change (10–2 to 12–0) and rate range (3.75%–4.00% to 4.00%–4.25%) against both statements; card 2 and card 1 state them correctly.",
-    "Checked the inflation language change word-for-word: 'The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return...' vs 'Today's policy action will help support a timely return...'. Card 4's use of 'Today's policy action' is an exact quote; 'more information' is correctly paraphrased rather than quoted. The card's interpretation that the statement 'raises the bar for additional tightening' reads more dovish than hawkish, which conflicts with its hawkish label.",
-    "Reviewed the dissent paragraph removal against the prior statement; card 5 correctly names Cook and Hammack and their position."
-   ],
-   "issues": [
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?**\nYes. The 25bp hike to 4.00%–4.25% was widely expected and largely priced in before the meeting.\n\n**2. Hawkish, dovish, or about the same?**\nCoverage is **mixed but leans hawkish**, with notable disagreement over the statement versus the press conference.\n\n- **Hawkish read:** The unanimous 12–0 vote (versus October's 10–2) and the SEP/dot plot were seen as more hawkish than expected. The median dot implied roughly two more hikes in 2027, with 8 of 18 participants seeing three. J.P. Morgan said the statement language was essentially unchanged from October, but the forecasts signaled more tightening ahead.\n- **Dovish/neutral counterpoint:** Some analysts described a “hawkish dot plot, dovish press conference” split. Chair Warsh said inflation was “too high” but “not deteriorating,” and declined to call overall financial conditions tight. Markets did not fully buy the hawkish path: equities recovered from intraday losses, and Treasury yields fell after the press conference.\n\n**3. Wording changes focused on**\nThe key change was deleting October's line that “the accumulation of more information will help the Committee determine the policy stance,” replaced with “today's policy action will help support a timely return” of inflation to 2%. Commentators read this as shifting from a wait-and-assess stance to action. Economic-description language was largely unchanged.",
+   "sources": [
     {
-     "where": "card 4 | stance_score",
-     "severity": "must_fix",
-     "problem": "The tone is labeled 'hawkish', but the change — dropping 'more information will help determine the policy stance' in favor of 'Today's policy action will help support a timely return' — reads dovish to a Fed insider. The prior language implied the Committee needed further data to decide, which is hawkish-asymmetry; the new language implies confidence the current action is sufficient, reducing the bar for tightening and signalling less likelihood of further hikes. The card's own why_it_matters text ('raises the bar for additional tightening') describes a dovish net effect, contradicting the hawkish label. The stance score of 15 (moderately hawkish) flows from this mislabel and is therefore off.",
-     "fix": "Change card 4's tone to 'dovish' and lower the stance score to roughly 5–10, depending on how much weight the vote unification carries. Alternatively, if you want to keep a hawkish read on the paragraph, reframe why_it_matters to argue the statement elevates the hike's credibility as a tightening tool — but that contradicts the text's plain meaning, so the dovish label is the defensible one."
+     "title": "美联储加息25个基点！明年幅度或翻倍",
+     "url": "https://finance.sina.com.cn/stock/marketresearch/2026-12-10/doc-inkcqznu6467602.shtml?cre=tianyi&mod=pcpager_news&loc=4&r=0&rfunc=82&tj=cxvertical_pc_pager_news&tr=340#1",
+     "site": "新浪财经",
+     "published": "2026-12-09T16:00:00+00:00"
     },
     {
-     "where": "card 2",
-     "severity": "must_fix",
-     "problem": "Why_it_matters says the quarter-point hike 'adds little new signal beyond what the vote count reveals' — but then the rate move and the vote count are both counted as neutral cards. In fact, the rate hike narrows the gap between the December action and what the October dissenters wanted, which is exactly the signal the vote card already captures. This double-counts the same neutral signal and would mislead a reader into thinking the rate decision itself carries information it does not.",
-     "fix": "Keep the tone neutral but make why_it_matters explicitly state: 'The quarter-point hike was already priced into the October dissenters' preferred action, so no additional directional signal beyond the vote change. Its main effect is mechanical: the policy rate sets the floor for overnight funding costs and anchors the front of the yield curve.'"
+     "title": "For release at 2:00 p",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
     },
     {
-     "where": "card 4",
-     "severity": "must_fix",
-     "problem": "The clause 'raises the bar for additional tightening' overreaches. The statement says only that today's action 'will help support a timely return' — it does not say or imply that further tightening is less likely, more likely, or that a bar has been raised. That is an analytic inference absent from the text.",
-     "fix": "Rewrite why_it_matters: 'The prior language assumed the Committee still needed more data before deciding; the new language asserts the current hike itself moves inflation toward target. That shifts the conditional stance from dependent-on-incoming-data to action-already-taken, which markets read as lowering the odds of near-term additional hikes. The yield-curve and borrowing-cost channel you mention can stay but should be tied to this mechanism, not the 'bar' claim.'"
+     "title": "December FOMC: The hawkish chorus grows louder",
+     "url": "https://am.jpmorgan.com/sg/en/asset-management/adv/insights/market-insights/market-updates/on-the-minds-of-investors/the-hawkish-chorus-grows-louder/#1",
+     "site": "J.P. Morgan",
+     "published": "2026-12-09T16:00:00+00:00"
     },
     {
-     "where": "summary",
-     "severity": "must_fix",
-     "problem": "The summary repeats the same dovish interpretation as card 4 without a corresponding stance score to match: it says 'the statement now says the action itself will help return inflation to target rather than awaiting more information' but does not apply a hawkish/dovish label. With card 4 fixed to dovish, the summary would then describe the dominant signal as dovish while the stance score is 15 (hawkish).",
-     "fix": "Add a sentence or phrase to the summary explicitly characterizing this paragraph change as dovish and explaining how the vote unification is neutral-to-slightly-hawkish in net, so the stance score (likely 5–10 after fixing card 4) follows from the summary."
+     "title": "美联储加息靴子落地 全球紧缩周期料进一步延长",
+     "url": "https://stcn.com/article/detail/4376173.html#1",
+     "site": "证券时报",
+     "published": "2026-12-10T16:00:00+00:00"
     },
     {
-     "where": "card 1",
-     "severity": "suggestion",
-     "problem": "The vote change from 10–2 to 12–0 is correctly described as neutral in itself, but why_it_matters states the dissenters' objections 'are resolved' which implies the dissenters changed their minds. The statement offers no evidence for that — they may simply not have dissented this time, which is different from actively endorsing the hike.",
-     "fix": "Change 'are resolved' to 'were no longer dissented this time' or 'were dropped in the vote count', leaving open whether their views changed."
+     "title": "从＂积累信息＂到＂果断行动＂ 美联储声明之变暗藏＂持久战＂信号",
+     "url": "https://finance.sina.com.cn/money/bond/2026-12-10/doc-inkcrfum5994717.shtml#1",
+     "site": "新浪财经",
+     "published": "2026-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "美联储宣布年内第二次加息！2027年或有大动作？ - 今日头条",
+     "url": "https://www.toutiao.com/article/7717468720137880100/?wid=1797515364259#1",
+     "site": "今日头条",
+     "published": "2026-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "url": "https://fraser.stlouisfed.org/assets/js/pdfjs/web/viewer.html?file=%2Ffiles%2Fdocs%2Fhistorical%2FFOMC%2Fmeetingdocuments%2Fmonetary20261028a1.pdf#view=FitB#1",
+     "site": "Federal Reserve Bank of St. Louis",
+     "published": null
+    },
+    {
+     "title": "December FOMC: The hawkish chorus grows louder",
+     "url": "https://am.jpmorgan.com/hk/en/asset-management/adv/insights/market-insights/market-updates/on-the-minds-of-investors/the-hawkish-chorus-grows-louder/#1",
+     "site": "J.P. Morgan",
+     "published": "2026-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "2026年12月美联储议息会议点评",
+     "url": "http://biznews.sohu.com/a/1112786040_115362#1",
+     "site": "手机搜狐网",
+     "published": "2026-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "FOMC Statement: December 2026",
+     "url": "https://am.jpmorgan.com/hk/en/asset-management/adv/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-december-2026/#1",
+     "site": "J.P. Morgan",
+     "published": "2026-12-08T16:00:00+00:00"
+    },
+    {
+     "title": "美国联邦公开市场委员会12月9日会议声明全文",
+     "url": "https://www.163.com/dy/article/LDONEAOA05198CJN.html?referFrom=#1",
+     "site": "网易手机",
+     "published": "2026-12-09T16:00:00+00:00"
+    },
+    {
+     "title": "Talking Points",
+     "url": "https://www.supervisionoutreach.org/-/media/files/supervisionoutreach/talking-points-for-t5/2026/take-five_talkingpoints_october2026.pdf#1",
+     "site": "Supervision Outreach",
+     "published": null
     }
    ]
   },
   {
-   "round": 3,
+   "round": 1,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -72,29 +91,18 @@
     "policy_reading": 5,
     "overreach": 5,
     "quotes": 5,
-    "context": 4,
-    "clarity": 4
+    "context": 5,
+    "clarity": 5
    },
    "observations": [
-    "Verified the quote in card 4: the new statement reads 'Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal,' and the draft's quotation matches exactly.",
-    "Tested card 4's dovish label against the history: the removed language ('The accumulation of more information will help the Committee determine...') implied a higher bar for further action, so its replacement with an assertion that today's action is sufficient is dovish. The label is consistent with my round 2 finding.",
-    "Checked card 2 against card 1 for double counting: card 2 now explicitly says the hike 'carries no directional signal beyond the vote change,' which fixes the double-counting issue from round 2.",
-    "Checked the stance score: 8 is a modest dovish score matching the summary's net modestly dovish characterization, consistent with the single dovish card and neutral vote cards."
+    "Verified the rate range change: October 3.75%–4.00% to December 4.00%–4.25% matches 'raise... by 1/4 percentage point to 4 to 4-1/4 percent' and is rendered correctly in the summary and note 2.",
+    "Checked the vote change: 10–2 to 12–0 is stated correctly, and the draft identifies Cook and Hammack as the prior dissenters who joined the majority. The market brief confirms the vote was read as more hawkish, and the stance score of 20 with a Hawkish line is consistent with that.",
+    "Verified the quote in note 4: 'today's policy action will help support a timely return of inflation to the Committee's 2 percent goal' is exact from the new statement, and the dropped sentence matches October's wording.",
+    "Checked the 'why_it_matters' items for overreach: note 2 does not claim the statement itself introduced new rate projections but correctly distinguishes the unchanged balance-sheet language from the press conference dot plot, consistent with the brief. Note 1 mentions the median projection's two hikes but does not forecast, only rehearses what the external dot plot implies, which the statement itself does not contain but the brief confirms. No motives, forecasts, or investment advice found.",
+    "Confirmed that note 5 correctly describes the removed dissent paragraph as mechanical given the 12-0 vote, adding no extra signal.",
+    "The summary is two short sentences, and each note adds signal without restating old and new wording; note 4 in particular gives a mechanism (guidance raising the bar for a pause) rather than a generic line."
    ],
-   "issues": [
-    {
-     "where": "context",
-     "severity": "suggestion",
-     "problem": "The phrase 'The Committee will deliver price stability' is unchanged but unusual and has appeared in prior statements; the draft does not flag it as a continuing signal.",
-     "fix": "Consider adding a brief note in card 4 or the summary that this phrase is a standing commitment, not a new signal, so readers do not overread it."
-    },
-    {
-     "where": "clarity",
-     "severity": "suggestion",
-     "problem": "Card 1's why_it_matters says 'Their objections were dropped from the vote count' immediately after saying the prior dissenters had preferred a quarter-point hike and the decision delivers exactly that. A non-specialist might ask whether the dissenters got what they wanted or changed their minds, and the note already handles this carefully, but the phrase 'dropped from the vote count' could imply the objections were somehow deleted rather than simply not repeated.",
-     "fix": "Consider 'They did not dissent this time' instead of 'Their objections were dropped from the vote count,' to keep the distinction between a changed vote and a changed mind."
-    }
-   ]
+   "issues": []
   }
  ]
 }

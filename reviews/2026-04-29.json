@@ -4,214 +4,144 @@
  "ok": true,
  "transcript": [
   {
+   "stage": "market_brief",
+   "brief": "**1. Was the decision expected?**\nYes. Multiple sources say holding rates at 3.50%–3.75% matched market expectations.\n\n**2. Hawkish, dovish, or about the same?**\nCommentators read the statement as **slightly more hawkish / less dovish than March**, mainly because of the dissents and inflation language—not because the rate decision changed. J.P. Morgan said the Fed “held rates steady as previously expected” and that the majority did not formally shift guidance away from easing. Bankinter called it “not a significant change” from March but said it kept alive a “higher-for-longer” scenario. The clearest hawkish signal was the vote: three participants (Hammack, Kashkari, Logan) supported holding rates but opposed keeping an “easing bias” in the statement. Chinese coverage described the 8–4 vote as the largest dissent since 1992 and said the Fed’s stance was becoming more cautious. Some disagreement appeared in interpretation: J.P. Morgan stressed the statement still retained an easing bias, while Chinese analysts emphasized the hawkish dissent and reduced odds of near-term cuts.\n\n**3. Wording changes in focus**\n- Inflation changed from “somewhat elevated” (March) to “elevated, in part reflecting the recent increase in global energy prices”.\n- Middle East language shifted from “implications … are uncertain” to “contributing to a high level of uncertainty”.\n- The “easing bias” wording drew the most attention because three dissents targeted it.",
+   "sources": [
+    {
+     "title": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+     "url": "https://federalreserve.gov/monetarypolicy/files/monetary20260429a1.pdf",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "Implementation Note issued March 18, 2026",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a1.htm#1",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "通胀风险高悬加剧美联储分歧 美债收益率跃升8个基点",
+     "url": "https://m.cnfin.com/zs-lb//zixun/20260430/4407062_1.html#1",
+     "site": "Cnfin",
+     "published": "2026-04-29T16:00:00+00:00"
+    },
+    {
+     "title": "美联储内部“鹰风阵阵” 通胀担忧升温推高加息声浪",
+     "url": "https://www.cnfin.com/hs-lb/detail/20260522/4415954_1.html#1",
+     "site": "中国金融信息网",
+     "published": "2026-05-21T16:00:00+00:00"
+    },
+    {
+     "title": "NEXUS338",
+     "url": "https://nexus338.com/wp-content/uploads/FOMC-2026-04-29-Press-Release-Change-Web-Nexus338.pdf#1",
+     "site": "Nexus338",
+     "published": null
+    },
+    {
+     "title": "the American people.",
+     "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20260429.pdf#4",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "【环球财经】美联储宣布维持利率不变",
+     "url": "https://www.cnfin.com/hs-lb/detail/20260319/4388025_1.html#1",
+     "site": "中国金融信息网",
+     "published": "2026-03-18T16:00:00+00:00"
+    },
+    {
+     "title": "美联储，“分裂”了",
+     "url": "https://www.163.com/dy/article/KS08L86R0514BE2Q.html?referFrom=#1",
+     "site": "网易手机",
+     "published": "2026-05-02T16:00:00+00:00"
+    },
+    {
+     "title": "FOMC Statement: April 2026",
+     "url": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-april-2026",
+     "site": "J.P. Morgan",
+     "published": "2026-04-28T16:00:00+00:00"
+    },
+    {
+     "title": "ANALISIS Y MERCADOS Comunicado de la Fed (FOMC)",
+     "url": "https://broker.bankinter.com/www/es-es/cgi/broker+binarios?secc=ASES&subs=IMAS&nombre=FOMC_statement_29_abril_2026.pdf#1",
+     "site": "Bankinter",
+     "published": null
+    },
+    {
+     "title": "The manager turned first to an overview of market developments during the intermeeting period.",
+     "url": "http://federalreserve.gov/monetarypolicy/files/fomcminutes20260429.pdf#2",
+     "site": "Federal Reserve Board (.gov)",
+     "published": null
+    },
+    {
+     "title": "U.S. Fed keeps interest rate unchanged amid high energy prices",
+     "url": "http://english.news.cn/20260430/397eecd0887646ef8db7b0f0beaf8485/c.html#1",
+     "site": "Xinhua",
+     "published": "2026-04-29T16:00:00+00:00"
+    }
+   ]
+  },
+  {
    "round": 1,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": false,
    "scores": {
-    "accuracy": 5,
-    "policy_reading": 2,
-    "overreach": 1,
-    "quotes": 1,
-    "context": 3,
-    "clarity": 3
+    "accuracy": 4,
+    "policy_reading": 4,
+    "overreach": 3,
+    "quotes": 5,
+    "context": 4,
+    "clarity": 4
    },
    "observations": [
-    "Verified the vote count: 8 for, 4 against (Miran plus Hammack, Kashkari, Logan), matching the current statement. The rate range 3.50%–3.75% matches.",
-    "Checked 'somewhat elevated' to 'elevated' against the wording: quote in summary is accurate. Checked 'on average' and 'in part reflecting' quotes in card 1: exact.",
-    "Tested the hawkish label on card 1 against the change in inflation wording: the upgrade in the inflation description is hawkish, but the job-gains softening and the energy attribution both cut the other way, so the single hawkish label with a stance score of 40 seems overstated.",
-    "Checked card 2 against the old statement: the old statement said 'The implications of developments in the Middle East for the U.S. economy are uncertain.' The new one says they are 'contributing to a high level of uncertainty.' That is a substantive upgrade, not just consolidation.",
-    "Checked card 5 against history: no prior statement shows Hammack, Kashkari or Logan dissenting on an easing bias, so the context needs care. The claim about bank presidents' regional weight is not sourced to any statement and reads like unsupported commentary."
+    "Verified the rate range and vote are consistent with the facts read from the statement: 3.50%–3.75% and an 8–4 vote, with the three additional dissents named correctly.",
+    "Checked the stance score against the market brief. The brief says 'slightly more hawkish / less dovish than March,' and the summary and inflation card lean hawkish, so a 25 (mildly hawkish) is defensible, though it is borderline given voting dissents are formal not policy.",
+    "Verified the inflation quote: the statement says 'elevated, in part reflecting the recent increase in global energy prices,' and the card quotes this correctly.",
+    "Checked the January/February 2026 history of 'some signs of stabilization' for context; no such phrase appears in these statements, so no historical term was misused.",
+    "Compared the Middle East card to the exact old and new wording; the card paraphrases accurately but the why_it_matters attributes a motive—'a reason to proceed carefully'—not stated in the statement."
    ],
    "issues": [
     {
-     "where": "card 1",
+     "where": "note 5 why_it_matters",
      "severity": "must_fix",
-     "problem": "The first sentence of why_it_matters says the change 'lowers the bar for keeping policy restrictive,' but the statement does not mention the policy bar, holding policy restrictive, or how long it will do so. This is an inference about the Committee's reaction function that the wording does not support.",
-     "fix": "Replace with something the wording supports, e.g., 'The stronger inflation description in the official statement is a more categorical acknowledgement of price pressures, which markets often read as pushing the first cut further out.' Or cut the sentence."
+     "problem": "The sentence 'Two of them regional Fed presidents who also vote on future decisions' is factually imprecise and misleading. All three-Hammack (Cleveland), Kashkari (Minneapolis), and Logan (Dallas)-are regional Fed presidents, and all are voting members in 2026. Saying 'two of them' is wrong.",
+     "fix": "Say 'three of them regional Fed presidents who also vote on future decisions' or simply remove the parenthetical 'three of them' if it does not add value."
     },
     {
-     "where": "card 1",
+     "where": "note 2 why_it_matters",
      "severity": "must_fix",
-     "problem": "The why_it_matters second sentence says 'the signal on underlying inflation is less clear-cut than the headline read suggests,' but the note itself never establishes a headline read. The reader is told the headline is hawkish and then told the headline read is ambiguous, without explanation of what the ambiguity is (the energy-price attribution could be read as temporary, or the 'on average' wording as a slight downgrade of the jobs picture).",
-     "fix": "Either explain the ambiguity concretely, e.g., 'Attributing part of the rise to energy prices could be read as temporary rather than persistent inflation,' or delete this sentence."
+     "problem": "The final sentence, 'It does not by itself change the policy signal but reinforces the Committee's emphasis on uncertainty as a reason to proceed carefully,' claims a motive the statement does not give. The statement does not say uncertainty is a reason to proceed carefully; it says the Committee is attentive to risks. This is the kind of overreach the rubric prohibits.",
+     "fix": "Rewrite: 'On its own the edit does not change the policy signal, but it concentrates the uncertainty language on the Middle East rather than treating it as a separate risk.'"
     },
     {
-     "where": "card 1",
-     "severity": "must_fix",
-     "problem": "The first quote is wrong: the statement says 'Inflation is elevated,' and the note renders it as inflation 'is elevated rather than somewhat elevated,' embedding the old wording in quotes with the current wording. It should be 'Inflation is elevated' in quotes, with the old wording unquoted or in its own quotes.",
-     "fix": "Rewrite as: The Committee now says 'Inflation is elevated' rather than 'somewhat elevated.'"
+     "where": "note 1 why_it_matters",
+     "severity": "suggestion",
+     "problem": "The claim 'the Fed usually looks through' energy prices is a general analytical statement that may be accurate but is not derived from the statement and could mislead a non-specialist into thinking this is settled Fed doctrine.",
+     "fix": "Soften to 'a factor the Fed often treats as temporary' or drop the phrase."
     },
     {
-     "where": "card 1",
-     "severity": "must_fix",
-     "problem": "The last sentence of what_it_means says the jobs-gains change 'softens a description that previously stood on its own,' which is imprecise and reads as editorializing about the old wording's dignity. The actual change is adding 'on average' to 'Job gains have remained low.' That addition could equally be read as a qualification (low on average, but not always).",
-     "fix": "Make the wording precise: 'It also adds \"on average\" to \"Job gains have remained low,\" which could be read as a slight qualification of that description.' Drop 'that previously stood on its own.'"
-    },
-    {
-     "where": "card 2",
-     "severity": "must_fix",
-     "problem": "The what_it_means calls this 'a consolidation rather than a change in substance,' but the new sentence makes Middle East developments 'contributing to a high level of uncertainty about the economic outlook,' which is a stronger causal claim than the old 'The implications... are uncertain.' The old wording left open who or what was uncertain; the new wording attributes the high uncertainty to Middle East developments.",
-     "fix": "Change the sentence to something like: 'The Committee ties the elevated uncertainty about the outlook directly to Middle East developments, whereas before it stated the implications of those developments were uncertain. The uncertainty level (\"elevated\" vs \"high\") is essentially unchanged, but the causality is now explicit.' Keep the neutral tone."
-    },
-    {
-     "where": "card 2",
-     "severity": "must_fix",
-     "problem": "The why_it_matters says 'it does not by itself shift the bar for the next move.' The statement neither mentions a next move nor a bar. Given that this sentence makes a claim the wording does not support, it should be rewritten or dropped.",
-     "fix": "Either drop the final sentence or replace with one that is internal to the statement, e.g., 'The risk assessment remains subject to the same two-sided attention sentence that closes the paragraph.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "must_fix",
-     "problem": "The last sentence of why_it_matters says the three dissenters' regional rather than board-level weight is why their dissent 'carries regional rather than board-level weight.' This states a motive or significance the statement does not give. It also invites the reader to weigh the dissent by institution type, which is analysis beyond the statement.",
-     "fix": "Delete the sentence, or replace with something the statement supports, e.g., 'The last time three policymakers dissented over statement language alone is well outside recent history, which is why markets read it as a signal.' (If that history is accurate, which the reviewer does not have, then it needs a source.) Safer: delete."
-    },
-    {
-     "where": "stance_score",
-     "severity": "must_fix",
-     "problem": "A stance score of 40 seems too hawkish for the set of changes. The inflation upgrade is hawkish, but it is accompanied by an energy-price attribution that could be read as indicating temporary, not persistent, inflation, and by the 'on average' qualification on jobs, which cuts the other way. The Middle East change is being credited as neutral and is substantive. The easing-bias dissent is hawkish. A score in the low-to-mid 60s would be more consistent with a mixed read; 40 implies a largely hawkish statement when only part of it is hawkish.",
-     "fix": "Set stance_score to around 60–65, with a note in the summary that the statement is hawkish on the surface but hedged, or set it to neutral-to-slightly-hawkish (55–60) and adjust the summary to match."
+     "where": "note 5 what_it_means",
+     "severity": "suggestion",
+     "problem": "The phrase 'voted with the majority on the rate' is slightly off: they supported the rate decision but voted against the action as stated. A careful reader may find 'voted with the majority on the rate' imprecise.",
+     "fix": "Say 'supported maintaining the target range but voted against the statement's easing-bias language.'"
     },
     {
      "where": "summary",
      "severity": "suggestion",
-     "problem": "The summary says 'three policymakers dissented specifically over the statement's easing bias' but does not mention that the dissent vote is 8–4 including Miran, which would help the reader place the new dissent.",
-     "fix": "Add a phrase like 'with Miran again dissenting for a cut' to make the 8–4 split clear."
+     "problem": "The summary says 'the main change is more hawkish,' which slightly overstates the market brief, where J.P. Morgan said the majority did not formally shift guidance away from easing and the rate path was unchanged.",
+     "fix": "Say 'the statement skewed modestly more hawkish' or 'the tone is slightly more hawkish.'"
     },
     {
-     "where": "card 2",
+     "where": "stance_score",
      "severity": "suggestion",
-     "problem": "The what_it_means says the Committee 'merges two earlier sentences into one' but then only quotes the new causal attribution and not the dropped sentence. It would be clearer to name the two sentences.",
-     "fix": "Fold the old wording into the explanation, e.g., 'The old statement said the implications were uncertain; the new one says Middle East developments are contributing to a high level of uncertainty.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "suggestion",
-     "problem": "The what_it_means says 'Alongside Miran, who again preferred a quarter-point cut' — the 'again' is accurate in that Miran dissented in the previous statement too, but this is the only place in the draft where history is used, and it is not checked against the context rubric in a way the reader can see.",
-     "fix": "Keep the 'again' since it is accurate, but it would help to state the reason (he preferred the same cut last meeting) in the same sentence if space allows."
+     "problem": "A stance score of 25 is defensible against the brief, but the draft itself says 'the main change is more hawkish.' If the intended scale ranges from very dovish to very hawkish with 50 neutral, 25 is close to neutral-mildly hawkish. This is the right neighborhood but could be questioned.",
+     "fix": "Keep 25 and ensure the summary says 'slightly more hawkish' as above, or adjust to 30 to reflect three hawkish dissents."
     }
    ]
   },
   {
    "round": 2,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 1,
-    "quotes": 1,
-    "context": 4,
-    "clarity": 3
-   },
-   "observations": [
-    "I verified the exact wording of the inflation change in the new statement: 'Inflation is elevated, in part reflecting the recent increase in global energy prices.' This confirms the substance of card 1's headline, but the card's what_it_means renders the change with both old and new wording inside quotes, which is the same quote problem I flagged in round 1.",
-    "I tested the stance score against the changes. Setting it to 60 aligns with my round 1 fix, but the summary text still reads hawkishly without acknowledging the hedge, which is a policy-reading mismatch.",
-    "I checked that Miran's dissent appeared in the previous statement. It did, with the same language, so the 'again' on card 5 is accurate.",
-    "I compared the new statement's vote paragraph to the card 5 what_it_means. The statement names Hammack, Kashkari and Logan as preferring no easing bias; the card says they joined dissent 'over holding the easing bias.' This is accurate in substance, but the word 'holding' is the card's, not the statement's, and it is not in quotes."
-   ],
-   "issues": [
-    {
-     "where": "card 1",
-     "severity": "must_fix",
-     "problem": "The quote in what_it_means embeds the old wording inside quotes: 'says inflation is elevated rather than somewhat elevated' presents the whole phrase as if both parts are quoted from the statement, but only 'Inflation is elevated' is in the new statement. The old wording 'somewhat elevated' belongs to the previous statement and must be separated from the quoted current wording.",
-     "fix": "Rewrite as: 'The Committee now says \\\"Inflation is elevated\\\" rather than \\\"somewhat elevated,\\\" and attributes part of it to the recent increase in global energy prices.' Or: 'The Committee drops the qualifier \\\"somewhat\\\" and now says \\\"Inflation is elevated.\\\"'"
-    },
-    {
-     "where": "card 2",
-     "severity": "must_fix",
-     "problem": "why_it_matters says the risk picture is 'tilted to the upside for the policy path' (meaning skewed toward higher rates). The statement does not indicate that the risk tilt points to higher rates or to the upside. This is an inference about the direction of the risk that the wording does not support.",
-     "fix": "Replace with something the wording supports, e.g., 'The risk assessment still closes with the same two-sided attention to both sides of the dual mandate, but the uncertainty is now pinned to a specific source.' Or cut the sentence."
-    },
-    {
-     "where": "card 5",
-     "severity": "must_fix",
-     "problem": "why_it_matters says 'This removes a statement that was previously unanimous at 11-0.' The statement itself does not say the easing-bias sentence was previously unanimous; the 11-0 vote in the previous statement was for the policy action, not for every sentence in the statement. This is a misreading of the vote. The previous statement's 11-0 vote does not prove every sentence was agreed to by all voters; only the policy action was voted on.",
-     "fix": "Delete 'that was previously unanimous at 11-0' or reword to: 'This is the first time in the current cycle that policymakers other than Miran have dissented, and their dissent is over the statement's easing bias rather than the rate decision itself.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "must_fix",
-     "problem": "why_it_matters says the dissent 'will likely be read as a signal that the easing path is less cleared than markets expected.' This is a forecast of market reaction and an assertion about what the easing bias means for the future, neither of which the statement supports.",
-     "fix": "Replace with a mechanism the statement supports, e.g., 'The three dissenters supported the same rate decision but not the easing bias, which is a concrete withdrawal of support from the forward guidance even while the rate vote stands.'"
-    },
-    {
-     "where": "summary",
-     "severity": "must_fix",
-     "problem": "The summary says the inflation upgrade and the energy attribution together as the first change, which is accurate, but it describes the statement as having 'upgraded its inflation description' without mentioning the hedge (the energy attribution) that the notes elsewhere say 'tempers the hawkish read.' A reader who only reads the summary would get a more hawkish impression than the notes justify.",
-     "fix": "Add a hedged phrase to the summary, e.g., 'The Fed held the federal funds rate at 3.50%–3.75%. The statement upgraded its inflation description to elevated but tied part of it to global energy prices, tempering the hawkish signal, while...'"
-    },
-    {
-     "where": "card 2",
-     "severity": "suggestion",
-     "problem": "The what_it_means says 'The uncertainty level is essentially unchanged,' which is accurate in substance ('elevated' vs 'high') but does not name the words, leaving the reader to infer what the old and new levels were.",
-     "fix": "Spell out the words: 'The uncertainty level moves from \\\"elevated\\\" to \\\"high,\\\" which is essentially unchanged, but the source is now explicit.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "suggestion",
-     "problem": "The what_it_means says the three dissenters 'joined dissent over holding the easing bias.' 'Joined dissent' is accurate in substance, but the statement does not use that phrase; the three supported the rate decision but did not support the easing bias. A non-specialist may not know whether 'joined dissent' means they joined Miran's dissent (they didn't) or dissented in their own way (they did).",
-     "fix": "Write: 'The vote is 8-4, with three new dissenters—Hammack, Kashkari and Logan—who supported holding rates but not the statement's easing bias, in addition to Miran, who again preferred a quarter-point cut.'"
-    }
-   ]
-  },
-  {
-   "round": 3,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 4,
-    "overreach": 3,
-    "quotes": 4,
-    "context": 4,
-    "clarity": 3
-   },
-   "observations": [
-    "Verified card 1 quotes: 'Inflation is elevated' matches the new statement exactly, and 'somewhat elevated' appears in the previous statement, so both are correctly quoted.",
-    "Compared the stance score of 60 to the draft's own card labels (hawkish, neutral, hawkish) and the summary's tempering language; 60 is defensible, though a little high given two of the three cards are hawkish.",
-    "Confirmed card 2's new wording 'contributing to a high level of uncertainty' is now quoted accurately and the dropped sentence is paraphrased, not quoted.",
-    "Checked the dissent history claim on card 5: 'first time in the current cycle that policymakers other than Miran have dissented' is consistent with the previous statement showing a lone Miran dissent.",
-    "Scanned for double-counting: the inflation upgrade is labelled hawkish on card 1 and the vote card's hawkish label is about the easing-bias dissent, so no double count there.",
-    "Noted the easing-bias language on card 5 is not quoted anywhere, which is acceptable because the page shows the two statements, but the note should still make the causal link sharper."
-   ],
-   "issues": [
-    {
-     "where": "card 1",
-     "severity": "must_fix",
-     "problem": "why_it_matters says 'Attributing part of the rise to energy prices could be read as temporary rather than persistent inflation, which tempers the hawkish read of the headline.' This is a market or reader interpretation, not something the Committee states. The statement gives no indication that it views the energy-price increase as temporary or persistent. This is inference presented as a counterweight to the inflation upgrade.",
-     "fix": "Replace the second sentence with one that sticks to the statement, e.g., 'The statement also attributes part of the increase to global energy prices, which means the acceleration is not entirely attributable to domestic factors.' Or: 'The addition of the energy-price attribution gives the statement a more granular account of the acceleration than the previous text offered.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "must_fix",
-     "problem": "why_it_matters says the three new dissenters' opposition is 'a concrete withdrawal of support from the forward guidance.' The statement does not have a forward-guidance section that the three dissenters withdrew support from; the easing bias is a sentence in the policy-decision paragraph. Calling it 'forward guidance' is inaccurate and conflates two different instruments.",
-     "fix": "Replace with: 'That is a concrete withdrawal of support from the statement's easing bias even while the rate decision itself stands at 8–4.'"
-    },
-    {
-     "where": "summary",
-     "severity": "suggestion",
-     "problem": "The summary says 'three other policymakers dissented over the statement's easing bias' without naming them or noting that they supported the rate decision, while card 5 names all three. The summary should at least name them, since card 5 does, and the names are in the vote.",
-     "fix": "Add the names: '...three other policymakers—Hammack, Kashkari, and Logan—dissented over the statement's easing bias.'"
-    },
-    {
-     "where": "card 2",
-     "severity": "suggestion",
-     "problem": "what_it_means says 'The uncertainty level moves from elevated to high, which is essentially unchanged.' This is accurate, but a non-specialist may not know that 'elevated' and 'high' are treated as equivalent by FOMC watchers. A short clause would make the point clear without condescension.",
-     "fix": "Add a clause like '—the two adjectives are in practice read as equivalent—' after 'essentially unchanged.'"
-    },
-    {
-     "where": "card 1",
-     "severity": "suggestion",
-     "problem": "The headline says 'Inflation upgraded to elevated, tied to energy prices' but does not mention that 'on average' was added to the jobs gain sentence. The card covers two changes; the headline only names one.",
-     "fix": "Change the headline to: 'Inflation upgraded to elevated, tied to energy; jobs gains now \"on average\".' Or, if the jobs point is not worth the headline, cut it from the card. A headline should cover the card."
-    }
-   ]
-  },
-  {
-   "round": 4,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": true,
@@ -220,31 +150,17 @@
     "policy_reading": 5,
     "overreach": 5,
     "quotes": 5,
-    "context": 5,
-    "clarity": 4
+    "context": 4,
+    "clarity": 5
    },
    "observations": [
-    "Verified the quote in card 1: the statement says 'Inflation is elevated' and 'somewhat elevated' only appears in the previous statement; the revised wording correctly puts each in its own quotes.",
-    "Checked the dissent count: 11 voters minus Miran (cut) minus Hammack, Kashkari, Logan (easing-bias) leaves 8 voters, matching the 8-4 vote in the facts.",
-    "Tested the easing-bias dissent against the policy-decision text: the easing bias lives in the policy-decision paragraph ('In considering the extent and timing of additional adjustments...'), so referring to it as 'the statement's easing bias' rather than 'forward guidance' is correct.",
-    "Tested card 2's neutral label against the history: the Middle East sentence was substantive when it changed, but the substance lies in naming the source of uncertainty, not in the level of uncertainty, and the closing risk sentence is unchanged; neutral is right.",
-    "Checked that no card restates the policy vote as hawkish or dovish: the rate hold itself is not counted as a signal anywhere, so nothing is double-counted.",
-    "Confirmed that the previous must_fix issues from round 3 — the temporary/persistent inference in card 1, the 'forward guidance' mislabel in card 5, and the tempered summary — are all addressed without introducing new overreach."
+    "Verified note 1 headline's quote against both statements: the new statement says \"elevated, in part reflecting the recent increase in global energy prices\"; the previous says \"somewhat elevated.\" The change is accurately reflected. Confirmed the jobs language change from \"Job gains have remained low\" to \"Job gains have remained low, on average\" is correctly captured.",
+    "Checked stance_score of 25 against the market brief. The brief says the statement was read as slightly more hawkish but not a significant change, matching a score near neutral-mildly hawkish (0=dovish, 50=neutral, 100=hawkish). The summary now says \"slightly more hawkish,\" fixing the round 1 overstatement.",
+    "Confirmed vote detail: Hammack, Kashkari, and Logan are indeed the three regional Fed presidents (Cleveland, Minneapolis, and Dallas respectively) who voted against the action while supporting the rate level. The round 1 must_fix issue about 'two of them' is fixed in the new draft.",
+    "Examined note 2's what_it_means and why_it_matters for overreach. The new why_it_matters no longer claims the Committee is using uncertainty as a reason to proceed carefully; it now only says the edit concentrates the uncertainty language on the Middle East, which is exactly what the wording change does.",
+    "Verified that no quotes other than from the two statements appear in quotation marks, and that note 5's why_it_matters no longer contains the imprecise 'voted with the majority on the rate' phrasing."
    ],
-   "issues": [
-    {
-     "where": "card 1",
-     "severity": "suggestion",
-     "problem": "what_it_means says the 'on average' addition 'could be read as a slight qualification of that description.' This is appropriately hedged, but the mechanism is implied rather than stated. A reader may not see what 'on average' qualifies. One clause would make it concrete: the old wording implied low job gains in every month; the new wording allows that some months were stronger.",
-     "fix": "Append, e.g., '—that is, gains were low across the months taken together, not necessarily every month—' after 'qualification of that description.'"
-    },
-    {
-     "where": "card 5",
-     "severity": "suggestion",
-     "problem": "what_it_means says 'with three new dissenters' — 'new' is accurate in that Hammack, Kashkari and Logan did not dissent in the previous statement, but a reader who has not seen the previous statement may not know what 'new' contrasts with. Miran's 'again' is explained later in the same sentence, so the reader can infer it, but a small clarification would make the contrast explicit.",
-     "fix": "Write: 'with three new dissenters — Hammack, Kashkari and Logan — who supported holding rates but not the statement's easing bias, in addition to Miran, who again preferred a quarter-point cut as he did at the March meeting.'"
-    }
-   ]
+   "issues": []
   }
  ]
 }
