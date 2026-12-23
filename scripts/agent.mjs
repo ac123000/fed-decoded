@@ -80,10 +80,18 @@ Check every note and the summary against this rubric:
 6. Clarity and register: a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
-Approve only when you would put your own name on the notes. If anything needs fixing, do not approve.
+Mark every issue with a severity:
+- "must_fix": a factual error, a wrong or double-counted hawkish/dovish label, a stance score that is clearly off, overreach (a claim, motive or forecast the wording does not support), a misquote, or something a careful reader would be misled by.
+- "suggestion": wording, style, order, or a point that would be nice to add. Suggestions are recorded but do not send the draft back.
+Approve only when you would put your own name on the notes, that is, when no must_fix issue is left.
+
+If you are shown your reviews of earlier rounds:
+- First check each earlier must_fix issue: is it fixed? Say so in observations.
+- Stay consistent. Do not reverse a judgement you made in an earlier round (for example, which label a paragraph should carry) unless it was plainly wrong; if you do reverse one, say why in the issue.
+- Do not hold back a draft for new points you could have raised before. From round 3 on, raise a new issue only if it is must_fix.
 Whether or not you approve, list in "observations" at least two specific things you checked and how they held up (for example, a quote you verified, a label you tested against the history). This shows your work; a review with no observations is rejected.
 Answer with JSON only:
-{"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "quotes": 1-5, "context": 1-5, "clarity": 1-5}, "observations": ["..."], "issues": [{"where": "summary | note 2 | stance_score", "problem": "...", "fix": "..."}]}`;
+{"approved": false, "scores": {"accuracy": 1-5, "policy_reading": 1-5, "overreach": 1-5, "quotes": 1-5, "context": 1-5, "clarity": 1-5}, "observations": ["..."], "issues": [{"where": "summary | note 2 | stance_score", "severity": "must_fix | suggestion", "problem": "...", "fix": "..."}]}`;
 
 // ---------- tools for the writer ----------
 // cards is a list (not a keyed object) because Gemini's function schemas do not allow free-form keys.
@@ -159,10 +167,12 @@ export async function writeNotes(data, cmp, log = console.log) {
         continue;
       }
 
-      const review = await reviewDraft(models.reviewer, cmp, draft);
+      const earlier = transcript.filter((t) => t.stage === "review");
+      const review = await reviewDraft(models.reviewer, cmp, draft, earlier);
       reviewerUsed = review.model || reviewerUsed;
       transcript.push({ round, stage: "review", model: review.model, approved: review.approved, scores: review.scores, observations: review.observations, issues: review.issues });
-      log(`Round ${round}: reviewer ${review.approved ? "approved" : `sent back ${review.issues.length} issue(s)`} ${JSON.stringify(review.scores)}`);
+      const mustFix = review.issues.filter((x) => x.severity !== "suggestion"), suggestions = review.issues.filter((x) => x.severity === "suggestion");
+      log(`Round ${round}: reviewer ${review.approved ? "approved" : `sent back ${mustFix.length} must-fix issue(s)`}${suggestions.length ? `, ${suggestions.length} suggestion(s)` : ""} ${JSON.stringify(review.scores)}`);
       if (review.approved) {
         const clean = (c) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, typeof v === "string" ? typo(v) : v]));
         return {
@@ -170,24 +180,27 @@ export async function writeNotes(data, cmp, log = console.log) {
           analysis: {
             summary: typo(draft.summary), stance_score: draft.stance_score,
             cards: Object.fromEntries(Object.entries(draft.cards).map(([n, c]) => [n, clean(c)])),
-            review: { approved: true, rounds: round, scores: review.scores, writer: writerUsed, reviewer: reviewerUsed },
+            review: { approved: true, rounds: round, scores: review.scores, writer: writerUsed, reviewer: reviewerUsed, ...(suggestions.length ? { open_suggestions: suggestions.length } : {}) },
           },
           transcript,
         };
       }
-      results.push({ id: call.id, name: call.name, content: `The reviewer sent the draft back. Address every point, then submit the full draft again:\n${review.issues.map((x, i) => `${i + 1}. [${x.where}] ${x.problem} Fix: ${x.fix}`).join("\n")}` });
+      const list = (xs) => xs.map((x, i) => `${i + 1}. [${x.where}] ${x.problem} Fix: ${x.fix}`).join("\n");
+      results.push({ id: call.id, name: call.name, content: `The reviewer sent the draft back. Fix every must-fix point, then submit the full draft again. Keep what the reviewer did not question.\nMust fix:\n${list(mustFix)}${suggestions.length ? `\n\nOptional suggestions (use your judgement):\n${list(suggestions)}` : ""}` });
     }
     convo.push({ role: "tool", results });
   }
   return { ok: false, transcript, rounds: round };
 }
 
-async function reviewDraft(model, cmp, draft) {
+async function reviewDraft(model, cmp, draft, earlier = []) {
   const text = [
     `Previous statement (${cmp.fromDate}) and new statement (${cmp.toDate}), aligned and numbered:`,
     JSON.stringify(cmp.pairs, null, 1),
     `Facts read from the new statement: ${JSON.stringify(cmp.facts)}`,
-    `Draft notes to review:`,
+    ...(earlier.length ? [`Your reviews of earlier rounds of this draft (most recent last):`,
+      JSON.stringify(earlier.map((t) => ({ round: t.round, scores: t.scores, issues: t.issues })), null, 1)] : []),
+    `Draft notes to review${earlier.length ? ` (round ${earlier.at(-1).round + 1})` : ""}:`,
     JSON.stringify(draft, null, 1),
   ].join("\n\n");
   for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -200,9 +213,12 @@ async function reviewDraft(model, cmp, draft) {
       if (r && typeof r.approved === "boolean" && observations.length >= 2 && dims.every((d) => Number.isFinite(Number(r.scores?.[d])))) {
         const issues = Array.isArray(r.issues) ? r.issues : [];
         const scores = Object.fromEntries(dims.map((d) => [d, Number(r.scores[d])]));
-        // Code, not the model, decides approval: the judge's yes, no open issues, every criterion at 4 or above.
-        const approved = r.approved && !issues.length && dims.every((d) => scores[d] >= 4);
-        if (r.approved && !approved && !issues.length) issues.push({ where: "scores", problem: `The reviewer approved but scored ${dims.filter((d) => scores[d] < 4).join(", ")} below 4.`, fix: "Raise those parts of the notes to the reviewer's bar." });
+        // Code, not the model, decides approval: every criterion at 4 or above and no must-fix issue left.
+        // An issue without a clear "suggestion" label counts as must-fix. Suggestions alone do not hold a draft back.
+        for (const x of issues) x.severity = x.severity === "suggestion" ? "suggestion" : "must_fix";
+        const lowScores = dims.filter((d) => scores[d] < 4);
+        const approved = !lowScores.length && !issues.some((x) => x.severity === "must_fix");
+        if (!approved && !issues.some((x) => x.severity === "must_fix")) issues.push({ where: "scores", severity: "must_fix", problem: `The reviewer scored ${lowScores.join(", ")} below 4 without naming a must-fix issue.`, fix: "Raise those parts of the notes to the reviewer's bar." });
         return { approved, scores, observations, issues, model: out.model };
       }
     } catch { /* retry */ }
