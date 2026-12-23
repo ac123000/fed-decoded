@@ -83,7 +83,7 @@ aside.dec p{margin:0;border-top:1px solid var(--hair);padding:8px 12px}
   <div>
    <h1 class="title" id="h1"></h1>
    <div class="sum"><p class="lead" id="summary"></p></div>
-   <p class="meta warn" style="margin:10px 0 0;max-width:544px"><span>For information only, not investment advice. Notes are AI-assisted readings of the Fed’s wording, not forecasts, and may contain errors. Not affiliated with the Federal Reserve.</span></p>
+   <p class="meta warn" style="margin:10px 0 0;max-width:544px"><span>For information only, not investment advice. Notes are drafted by one AI agent and checked by another; they are readings of the Fed’s wording, not forecasts, and may contain errors. Not affiliated with the Federal Reserve.</span></p>
   </div>
   <aside class="dec"><div class="hd meta b">Decision</div><dl id="dec"></dl><p class="meta soft" id="votedetail" hidden></p></aside>
  </div>
@@ -156,8 +156,8 @@ tbody tr.on{background:var(--panel)}tr.lockrow td{color:var(--soft)}tbody tr.on 
  <section id="archive" style="padding-top:36px">
   <div class="shead"><h2 class="read b">Archive</h2></div>
   <div class="tbl"><table>
-   <colgroup><col style="width:38%"><col style="width:30%"><col class="sm" style="width:20%"><col class="sm" style="width:12%"></colgroup>
-   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm">Target range</th><th class="sm r">Vote</th></tr></thead>
+   <colgroup><col style="width:34%"><col style="width:30%"><col class="sm" style="width:22%"><col class="sm" style="width:14%"></colgroup>
+   <thead><tr><th>Statement date</th><th>Decision</th><th class="sm r">Target range</th><th class="sm r">Vote</th></tr></thead>
    <tbody id="arch"></tbody>
   </table></div>
  </section>
@@ -204,7 +204,7 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 <footer>
  <div class="wrap">
   <div class="a">
-   <p class="meta soft" style="max-width:80ch">Fed Decoded is an independent reading of Federal Reserve statements and is not affiliated with the Federal Reserve System. It is not investment, legal or tax advice, and not a recommendation to buy or sell anything. Notes are AI-assisted interpretations, not forecasts, and may contain errors. Statement text is the Federal Reserve’s, reproduced for comparison. Provided as is; markets involve risk, including loss of principal.</p>
+   <p class="meta soft" style="max-width:80ch">Fed Decoded is an independent reading of Federal Reserve statements and is not affiliated with the Federal Reserve System. It is not investment, legal or tax advice, and not a recommendation to buy or sell anything. Notes are written and reviewed by AI agents; they are interpretations, not forecasts, and may contain errors. Statement text is the Federal Reserve’s, reproduced for comparison. Provided as is; markets involve risk, including loss of principal.</p>
    <div class="links meta">
     <a class="ul" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noreferrer">FOMC calendar</a>
     <a class="ul" href="https://www.federalreserve.gov/monetarypolicy/materials/" target="_blank" rel="noreferrer">Source releases</a>
@@ -368,7 +368,7 @@ function render(date) {
     const locked = !isPremium && d !== order[0];
     const lock = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px;vertical-align:-1px"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
     return `<tr class="${on ? "on" : ""}${locked ? " lockrow" : ""}"><td><button class="ul tnum read" data-date="${d}"${locked ? ` aria-label="${fmt(d, true)}, Premium feature"` : ""}>${fmt(d, true)}${locked ? lock : ""}</button>${on ? `<span class="meta soft" style="margin-left:8px">viewing</span>` : locked ? `<span class="meta soft" style="margin-left:8px">Premium</span>` : ""}</td>
-    <td>${esc(f.decision_label)}</td><td class="tnum sm">${esc(f.rate_range)}</td><td class="tnum sm r">${esc(f.vote)}</td></tr>`;
+    <td>${esc(f.decision_label)}</td><td class="tnum sm r">${esc(f.rate_range)}</td><td class="tnum sm r">${esc(f.vote)}</td></tr>`;
   }).join("");
   document.title = `Fed Decoded — FOMC statement of ${fmt(c.to_date)}`;
 }
