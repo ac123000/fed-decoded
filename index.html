@@ -40,7 +40,34 @@ a{color:inherit}
 #theme{width:44px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--soft)}#theme:hover{color:var(--ink)}
 @media(max-width:639px){.mast .brand{flex-direction:column;gap:2px}}@media(max-width:767px){#stamp{display:none}}
 </style>
-<div class="beta" role="alert"><strong>Heads up:</strong> AI is rewriting the notes on this site right now, so some information may be wrong. Please read with care.</div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="box">
+  <h2 id="gate-title">We're updating this site</h2>
+  <p>AI is rewriting the notes on this site right now, so the site is closed for the moment. Please check back soon.</p>
+  <form id="gate-form"><label for="gate-pw" class="meta" style="position:absolute;left:-9999px">Password</label><input id="gate-pw" type="password" placeholder="Password (authorized only)" autocomplete="off" aria-describedby="gate-err"><button type="submit">Enter</button></form>
+  <div class="err" id="gate-err" aria-live="polite"></div>
+ </div>
+</div>
+<script>
+// Soft lock while the notes are being rewritten. This is a courtesy gate, not security: the data files stay public.
+(function () {
+  const gate = document.getElementById("gate"), KEY = "fd-gate-ok";
+  const hash = (t) => { let h = 5381; for (const c of t) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h; };
+  const open = () => { gate.remove(); document.body.classList.remove("locked"); };
+  let ok = false; try { ok = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (ok) return open();
+  document.body.classList.add("locked");
+  const pw = document.getElementById("gate-pw"), err = document.getElementById("gate-err");
+  pw.addEventListener("input", () => { err.textContent = ""; });
+  document.getElementById("gate-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!pw.value) { err.textContent = "Enter the password first."; return; }
+    if (hash(pw.value) === 2490740899) { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} open(); }
+    else { err.textContent = "That password is not right."; pw.select(); }
+  });
+  pw.focus();
+})();
+</script>
 <header class="mast">
  <div class="wrap">
   <div class="top">
@@ -52,7 +79,13 @@ a{color:inherit}
 
 <style>
 @media(max-width:639px){#whybtn{margin-left:0!important}}
-.beta{background:#B3261E;color:#fff;text-align:center;padding:12px 16px;font-size:16px;line-height:1.4}.beta strong{font-weight:700}
+#gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,20,20,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#gate .box{background:var(--paper);color:var(--ink);max-width:440px;width:100%;padding:28px 28px 24px;border-top:4px solid #B3261E;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#gate h2{font-size:24px;font-weight:500;margin:0 0 10px}#gate p{font-size:16px;line-height:1.5;margin:0 0 18px;color:var(--soft)}
+#gate form{display:flex;gap:8px}#gate input{flex:1;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--hair);background:var(--paper);color:var(--ink)}
+#gate button{font:inherit;font-size:16px;padding:8px 16px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+#gate .err{color:#B3261E;font-size:14px;min-height:20px;margin-top:8px}
+body.locked{overflow:hidden}
 .metarow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-top:14px}
 .metarow div{display:flex;gap:20px}
 .headgrid{margin-top:10px;display:grid;gap:28px;padding-bottom:8px}
