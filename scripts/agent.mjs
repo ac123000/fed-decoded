@@ -141,7 +141,7 @@ export async function writeNotes(data, cmp, log = console.log) {
   while (round < MAX_ROUNDS && toolCalls <= 80) {
     const out = await llm({ model: models.writer, system: WRITER_SYSTEM, convo, tools: WRITER_TOOLS });
     writerUsed = out.model || writerUsed;
-    convo.push({ role: "assistant", text: out.text, calls: out.calls });
+    convo.push({ role: "assistant", text: out.text, calls: out.calls, reasoning: out.reasoning });
     if (!out.calls.length) { convo.push({ role: "user", text: "Use your tools, and finish by calling submit_draft with the full draft." }); toolCalls += 1; continue; }
 
     const results = [];

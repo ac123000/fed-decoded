@@ -1,40 +1,53 @@
 // One small layer over the model APIs, so the agents do not care which one is used.
+//   DEEPSEEK_API_KEY set   -> DeepSeek writes (deepseek-v4-pro); the reviewer comes from another family (Gemini, else Claude)
 //   GEMINI_API_KEY set     -> Google Gemini (free tier works; calls are paced and retried)
 //   ANTHROPIC_API_KEY set  -> Claude
+// Each model id says which API it goes to: deepseek-*, gemini-*, claude-*.
 //   FED_MOCK set           -> offline stand-in for tests
 // WRITER_MODEL / REVIEWER_MODEL override the automatic choice.
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai";
+const OPENAI_STYLE = {
+  gemini: { name: "Gemini", base: GEMINI, key: "GEMINI_API_KEY", gapMs: () => Number(process.env.GEMINI_MIN_GAP_MS || 6000) }, // free tier: stay under the per-minute limit
+  deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0 },
+};
+const apiFor = (model) => (process.env.FED_MOCK ? "mock" : /^deepseek/.test(model) ? "deepseek" : /^claude/.test(model) ? "anthropic" : "gemini");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class QuotaError extends Error {}
 
-export const provider = () => (process.env.FED_MOCK ? "mock" : process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null);
+export const provider = () => (process.env.FED_MOCK ? "mock" : process.env.DEEPSEEK_API_KEY ? "deepseek" : process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null);
 
 // ---------- choosing models ----------
 const ver = (id) => (id.match(/(\d+)\.(\d+)/) || [0, 0, 0]).slice(1).map(Number);
 const newestFirst = (a, b) => { const [x1, y1] = ver(a), [x2, y2] = ver(b); return x2 - x1 || y2 - y1; };
 
-export async function pickModels() {
-  const p = provider();
-  if (!p) throw new Error("Set GEMINI_API_KEY or ANTHROPIC_API_KEY.");
-  if (p === "mock") return { writer: ["mock-writer"], reviewer: ["mock-reviewer"] };
-  if (p === "anthropic") return {
-    writer: [process.env.WRITER_MODEL || "claude-sonnet-5-5"],
-    reviewer: [process.env.REVIEWER_MODEL || "claude-opus-5-5"],
-  };
+async function geminiModels() {
   const res = await fetch(`${GEMINI}/models`, { headers: { authorization: `Bearer ${process.env.GEMINI_API_KEY}` } });
   if (!res.ok) throw new Error(`Gemini model list ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const ids = (await res.json()).data.map((m) => String(m.id).replace(/^models\//, ""))
     .filter((id) => /^gemini-\d+(\.\d+)?-(pro|flash)/.test(id) && !/image|tts|audio|live|embedding|exp/.test(id));
-  const pro = ids.filter((id) => /-pro/.test(id)).sort(newestFirst);
-  const flash = ids.filter((id) => /-flash(-preview.*)?$/.test(id) && !/lite/.test(id)).sort(newestFirst);
-  const lite = ids.filter((id) => /flash-lite/.test(id)).sort(newestFirst);
-  const env = (v) => (v ? [v] : []);
   return {
-    writer: [...env(process.env.WRITER_MODEL), ...flash, ...lite],
-    reviewer: [...env(process.env.REVIEWER_MODEL), ...pro, ...flash, ...lite],
+    pro: ids.filter((id) => /-pro/.test(id)).sort(newestFirst),
+    flash: ids.filter((id) => /-flash(-preview.*)?$/.test(id) && !/lite/.test(id)).sort(newestFirst),
+    lite: ids.filter((id) => /flash-lite/.test(id)).sort(newestFirst),
   };
+}
+
+export async function pickModels() {
+  const p = provider();
+  if (!p) throw new Error("Set DEEPSEEK_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY.");
+  if (p === "mock") return { writer: ["mock-writer"], reviewer: ["mock-reviewer"] };
+  const env = (v) => (v ? [v] : []);
+  const g = process.env.GEMINI_API_KEY ? await geminiModels() : { pro: [], flash: [], lite: [] };
+  const claude = (m) => (process.env.ANTHROPIC_API_KEY ? [m] : []);
+  // Writer: DeepSeek when its key is set, else Gemini Flash, else Claude.
+  const writer = [...env(process.env.WRITER_MODEL),
+    ...(process.env.DEEPSEEK_API_KEY ? ["deepseek-v4-pro"] : []), ...g.flash, ...g.lite, ...claude("claude-sonnet-5-5")];
+  // Reviewer: a different family from the writer where possible, so it does not grade its own kind of writing.
+  const reviewer = [...env(process.env.REVIEWER_MODEL), ...g.pro, ...claude("claude-opus-5-5"), ...g.flash, ...g.lite,
+    ...(process.env.DEEPSEEK_API_KEY && !g.pro.length && !process.env.ANTHROPIC_API_KEY ? ["deepseek-v4-pro"] : [])];
+  return { writer, reviewer };
 }
 
 // ---------- one call ----------
@@ -59,46 +72,51 @@ export async function llm({ model, system, convo, tools, json = false }) {
       console.log(`  ${m} unavailable (${e.message.slice(0, 120)}); trying the next model.`);
     }
   }
-  if (last?.daily || last?.transient) throw new QuotaError(`No Gemini model is available right now (free quota used up or not answering). The quota resets at midnight Pacific. Last error: ${last.message.slice(0, 200)}`);
+  if (last?.daily || last?.transient) throw new QuotaError(`No model is available right now (quota or balance used up, or not answering). The Gemini free quota resets at midnight Pacific. Last error: ${last.message.slice(0, 200)}`);
   throw last || new Error("No model available.");
 }
 
 async function callOnce(model, args) {
-  const p = provider();
-  if (p === "mock") return mock(args);
-  return p === "gemini" ? gemini(model, args) : anthropic(model, args);
+  const api = apiFor(model);
+  if (api === "mock") return mock(args);
+  if (api === "anthropic") return anthropic(model, args);
+  return openaiStyle(OPENAI_STYLE[api], model, args);
 }
 
-// ---------- Gemini (OpenAI-compatible endpoint) ----------
-let lastCall = 0;
-async function gemini(model, { system, convo, tools, json }) {
+// ---------- Gemini and DeepSeek (both OpenAI-compatible) ----------
+const lastCall = {};
+async function openaiStyle(api, model, { system, convo, tools, json }) {
+  if (!process.env[api.key]) { const e = new Error(`${api.key} is not set`); e.tryNext = true; throw e; }
   const messages = [{ role: "system", content: system }];
   for (const m of convo) {
     if (m.role === "user") messages.push({ role: "user", content: m.text });
-    else if (m.role === "assistant") messages.push({ role: "assistant", content: m.text || null, ...(m.calls?.length ? { tool_calls: m.calls.map((c) => c.raw) } : {}) });
+    else if (m.role === "assistant") messages.push({ role: "assistant", content: m.text || null,
+      // DeepSeek's thinking mode needs its reasoning sent back on every later request that has tools.
+      ...(m.reasoning ? { reasoning_content: m.reasoning } : {}),
+      ...(m.calls?.length ? { tool_calls: m.calls.map((c) => c.raw) } : {}) });
     else for (const r of m.results) messages.push({ role: "tool", tool_call_id: r.id, name: r.name, content: r.content });
   }
-  const body = { model, messages, max_tokens: 8192 };
+  const body = { model, messages, max_tokens: api.name === "DeepSeek" ? 32000 : 8192 }; // DeepSeek thinking counts toward output
   if (tools) body.tools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.parameters.properties || {}).length ? { parameters: t.parameters } : {}) } }));
   if (json) body.response_format = { type: "json_object" };
 
-  const gap = Number(process.env.GEMINI_MIN_GAP_MS || 6000); // free tier: stay under the per-minute limit
+  const gap = api.gapMs();
   for (let attempt = 1; ; attempt += 1) {
-    const wait = lastCall + gap - Date.now();
+    const wait = (lastCall[api.name] || 0) + gap - Date.now();
     if (wait > 0) await sleep(wait);
-    lastCall = Date.now();
+    lastCall[api.name] = Date.now();
     let res;
     try {
-      res = await fetch(`${GEMINI}/chat/completions`, {
+      res = await fetch(`${api.base}/chat/completions`, {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
+        headers: { "content-type": "application/json", authorization: `Bearer ${process.env[api.key]}` },
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(180000),
       });
     } catch (e) {
       // Timeouts and dropped connections are temporary: retry, then give up on this model.
       if (attempt < 3) { await sleep(10000 * attempt); continue; }
-      const err = new Error(`Gemini did not answer (${e.name}: ${e.message})`);
+      const err = new Error(`${api.name} did not answer (${e.name}: ${e.message})`);
       err.tryNext = true; err.transient = true;
       throw err;
     }
@@ -110,10 +128,11 @@ async function gemini(model, { system, convo, tools, json }) {
         const raw = { ...tc, id: tc.id || `call_${Date.now()}_${i}` };
         return { id: raw.id, name: tc.function.name, input, raw };
       });
-      return { text: msg.content || "", calls };
+      return { text: msg.content || "", calls, reasoning: msg.reasoning_content || "" };
     }
     const errText = await res.text();
-    const err = new Error(`Gemini ${res.status}: ${errText.slice(0, 400)}`);
+    const err = new Error(`${api.name} ${res.status}: ${errText.slice(0, 400)}`);
+    if (res.status === 402) { err.tryNext = true; err.daily = true; throw err; } // DeepSeek: account balance used up
     if (res.status === 404 || res.status === 403 || (res.status === 429 && /limit:\s*0\b/.test(errText))) { err.tryNext = true; throw err; }
     if (res.status === 429 && /per ?day|PerDay|RPD|exceeded your current quota/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // this model is out of quota; try the next one
     if ((res.status === 429 || res.status >= 500) && attempt < 7) {
