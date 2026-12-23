@@ -378,7 +378,7 @@ const FL_DATA = {
     "4": {
      "headline": "Forward guidance retired",
      "what_it_means": "The Committee dropped the line that \"the accumulation of more information\" would determine the appropriate policy stance, and instead says \"today’s policy action will help support a timely return\" of inflation to 2%. The commitment to deliver price stability is unchanged.",
-     "why_it_matters": "Removing the data-watching clause lowers the explicit case for waiting and frames the hike itself as the next step toward the inflation goal. The \"accumulation of more information\" language had appeared only in October, so its removal is a fresh rather than recurring shift, even as the statement’s other wording is little changed from the prior meeting."
+     "why_it_matters": "Removing the data-watching clause lowers the explicit case for waiting and frames the hike itself as the next step toward the inflation goal."
     },
     "5": {
      "headline": "Dissent paragraph dropped",
