@@ -65,6 +65,8 @@ Also: summary and stance_score.
 - summary: at most two short sentences, under 50 words in all: the decision and the single most important change. No list of every edit.
 - stance_score: an integer from -100 (much more dovish than the previous statement) through 0 (no shift) to 100 (much more hawkish). Base it on how markets and commentators actually read this statement, as given in the market brief, and on the statement itself.
 
+The notes explain this statement only. Do not bring in other releases from the same day (the projections or "dot plot", the press conference, the minutes) or market moves after the release, even if the market brief mentions them.
+
 If you are given a market brief (what markets and commentators said about this statement), use it to judge whether the decision was expected and how the change was read. Do not copy its wording, do not quote or name its sources in the notes, and do not report market moves as fact unless the brief gives them.`;
 
 const REVIEWER_SYSTEM = `You are the most exacting reader of Federal Reserve communications there is: a former senior economist at the Federal Reserve Board who helped draft FOMC statements, and since then chief US economist and strategist at a leading bank. You have read every statement since 1994 and you know what each change of wording has signalled.
@@ -74,10 +76,10 @@ You are reviewing notes that explain one FOMC statement against the previous one
 Check every note and the summary against this rubric:
 1. Accuracy: every fact matches the two statements (decision, rate range, vote, names, wording).
 2. Policy reading: the stance score, the summary and each why_it_matters match how a Fed insider would read the change, and how markets and commentators read it where a market brief is given. Flag anything too strong or too weak, and a stance score that disagrees with the brief without a good reason.
-3. No overreach: nothing claims more than the wording supports (for example, "some signs of stabilization" written as "stable"); no motives the statement does not give; no forecasts; no investment advice.
+3. No overreach: nothing draws on releases other than this statement (the projections or "dot plot", the press conference); nothing claims more than the wording supports (for example, "some signs of stabilization" written as "stable"); no motives the statement does not give; no forecasts; no investment advice.
 4. Quotes: only exact wording from the two statements appears in quotation marks.
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
-6. Clarity and register: the summary is at most two short sentences. a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
+6. Clarity and register: the summary is at most two short sentences. Every sentence makes sense on its own and every term is used correctly for the US (for example, Treasuries, not gilts or bunds); flag any garbled or wrong term as must_fix. a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Mark every issue with a severity:
