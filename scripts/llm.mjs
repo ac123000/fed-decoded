@@ -10,7 +10,7 @@
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai";
 const OPENAI_STYLE = {
   gemini: { name: "Gemini", base: GEMINI, key: "GEMINI_API_KEY", gapMs: () => Number(process.env.GEMINI_MIN_GAP_MS || 6000) }, // free tier: stay under the per-minute limit
-  deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0 },
+  deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0, noJsonMode: true },
   // QWEN_BASE_URL can point at a workspace endpoint (https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1).
   qwen: { name: "Qwen", base: process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", key: "QWEN_API_KEY", gapMs: () => 0, noJsonMode: true },
 };
@@ -51,7 +51,8 @@ export async function pickModels() {
   const qwen = process.env.QWEN_API_KEY ? ["qwen4-max", "qwen3.8-max", "qwen3-max"] : []; // newest first; a missing one is skipped
   const reviewer = [...env(process.env.REVIEWER_MODEL), ...qwen, ...g.pro, ...claude("claude-opus-5-5"), ...g.flash, ...g.lite,
     ...(process.env.DEEPSEEK_API_KEY && !g.pro.length && !process.env.ANTHROPIC_API_KEY ? ["deepseek-v4-pro"] : [])];
-  return { writer, reviewer };
+  const uniq = (l) => [...new Set(l)];
+  return { writer: uniq(writer), reviewer: uniq(reviewer) };
 }
 
 // ---------- one call ----------
