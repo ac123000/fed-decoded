@@ -53,7 +53,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           # Reviewer model. Default: DeepSeek, same as the writer. To use another, set the repo variable REVIEWER_MODEL (e.g. qwen4-max).
           REVIEWER_MODEL: ${{ vars.REVIEWER_MODEL || 'deepseek-v4-pro' }}
-          # DeepSeek thinking: writer off, reviewer on, unless these repo variables say on/off.
+          # DeepSeek thinking: off for both, unless these repo variables say on.
           WRITER_THINKING: ${{ vars.WRITER_THINKING }}
           REVIEWER_THINKING: ${{ vars.REVIEWER_THINKING }}
           QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}

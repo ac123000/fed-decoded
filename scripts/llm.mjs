@@ -103,11 +103,9 @@ async function openaiStyle(api, model, { system, convo, tools, json, role }) {
   }
   const body = { model, messages, max_tokens: api.name === "DeepSeek" ? 32000 : 8192 }; // DeepSeek thinking counts toward output
   if (tools) body.tools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.parameters.properties || {}).length ? { parameters: t.parameters } : {}) } }));
-  // DeepSeek thinking: off for the writer (speed), on for the reviewer (steadier judgement).
-  // Override per role with WRITER_THINKING / REVIEWER_THINKING = on or off.
+  // DeepSeek thinking: off for both roles (speed). Turn it on per role with WRITER_THINKING / REVIEWER_THINKING = on.
   if (api.name === "DeepSeek") {
-    const set = process.env[`${role.toUpperCase()}_THINKING`];
-    const on = set ? set === "on" : role === "reviewer";
+    const on = process.env[`${role.toUpperCase()}_THINKING`] === "on";
     body.thinking = { type: on ? "enabled" : "disabled" };
   }
   if (json && !api.noJsonMode) body.response_format = { type: "json_object" }; // Qwen reasoning models reject it; the prompt asks for JSON anyway
