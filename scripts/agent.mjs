@@ -61,13 +61,11 @@ Guardrails:
 
 Housekeeping edits (dates, grammar, style only): write a note with the headline "No substantive change", one line in what_it_means saying what was edited, and why_it_matters saying it carries no policy signal.
 A note on an unchanged paragraph is optional; add one only when its sameness matters.
-Also: summary (one or two sentences: the decision and the most important change) and stance_score.
+Also: summary and stance_score.
+- summary: at most two short sentences, under 50 words in all: the decision and the single most important change. No list of every edit.
+- stance_score: an integer from -100 (much more dovish than the previous statement) through 0 (no shift) to 100 (much more hawkish). Base it on how markets and commentators actually read this statement, as given in the market brief, and on the statement itself.
 
-stance_score: an integer from -100 (much more dovish than the previous statement) through 0 (no shift) to 100 (much more hawkish). It scores the statement as a whole: the decision and the wording together.
-- The decision sets the direction. A rate increase makes the statement more hawkish than the previous one; a cut makes it more dovish. Never score a hike below zero or a cut above zero.
-- Wording the previous statement had already used to prepare a move makes that move smaller, not opposite. A widely signalled hike is still hawkish, just less so.
-- Count each signal once: a wording change and the decision it explains are one signal, not two.
-- With no change in rates, the wording alone sets the score, and a reworded but unchanged message is near 0.`;
+If you are given a market brief (what markets and commentators said about this statement), use it to judge whether the decision was expected and how the change was read. Do not copy its wording, do not quote or name its sources in the notes, and do not report market moves as fact unless the brief gives them.`;
 
 const REVIEWER_SYSTEM = `You are the most exacting reader of Federal Reserve communications there is: a former senior economist at the Federal Reserve Board who helped draft FOMC statements, and since then chief US economist and strategist at a leading bank. You have read every statement since 1994 and you know what each change of wording has signalled.
 
@@ -75,11 +73,11 @@ You are reviewing notes that explain one FOMC statement against the previous one
 
 Check every note and the summary against this rubric:
 1. Accuracy: every fact matches the two statements (decision, rate range, vote, names, wording).
-2. Policy reading: the stance score, the summary and each why_it_matters match how a Fed insider would read the change. Flag anything too strong or too weak. In particular, flag (a) a stance score that points the wrong way (a hike scored at or below zero, a cut at or above zero), (b) a score that treats a move the previous statement had already prepared as a surprise, and (c) a signal counted twice.
+2. Policy reading: the stance score, the summary and each why_it_matters match how a Fed insider would read the change, and how markets and commentators read it where a market brief is given. Flag anything too strong or too weak, and a stance score that disagrees with the brief without a good reason.
 3. No overreach: nothing claims more than the wording supports (for example, "some signs of stabilization" written as "stable"); no motives the statement does not give; no forecasts; no investment advice.
 4. Quotes: only exact wording from the two statements appears in quotation marks.
 5. Context: where a phrase has history (for example, it appeared or was dropped in an earlier statement), the note uses it correctly or misses something important.
-6. Clarity and register: a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
+6. Clarity and register: the summary is at most two short sentences. a non-specialist can follow it and a professional finds nothing imprecise or dumbed down. Concise, each point made once; notes do not restate the old and new wording (the page shows it); why_it_matters adds something what_it_means does not; correct terms used without defining them (the site has a glossary); why_it_matters gives a specific mechanism, not a generic line; no filler.
 
 Score all six criteria from 1 to 5. A 5 means you looked for problems on that criterion and found none.
 Mark every issue with a severity:
@@ -140,12 +138,38 @@ function runTool(name, input, ctx) {
 
 // ---------- the loop ----------
 // Conversation is kept in a neutral form: {role:"user",text} | {role:"assistant",text,calls} | {role:"tool",results}.
+// ---------- market brief: how markets and commentators read the statement (web search) ----------
+// One separate call: DeepSeek's server-side web search cannot be combined with our own tools in the same request.
+const RESEARCH_SYSTEM = `You research how one FOMC statement was received. Search the web for news coverage and analyst commentary published around the release.
+Report briefly, in plain English:
+1. Was the decision expected beforehand?
+2. Did markets and commentators read the statement as more hawkish, more dovish or about the same as the previous one, and why? Note any disagreement.
+3. Which wording changes did they focus on?
+Give facts and readings only, no advice, at most 200 words. Do not invent anything the sources do not say; if coverage is thin, say so.`;
+
+export async function marketBrief(cmp, log = console.log) {
+  if (!process.env.DEEPSEEK_API_KEY || process.env.FED_MOCK || process.env.MARKET_BRIEF === "off") return null;
+  try {
+    const out = await llm({ model: [process.env.RESEARCH_MODEL || "deepseek-flash"], system: RESEARCH_SYSTEM, role: "research",
+      convo: [{ role: "user", text: `How did markets and analysts read the FOMC statement released on ${cmp.toDate} (decision: ${cmp.facts.decision_label}, ${cmp.facts.rate_range}), compared with the statement of ${cmp.fromDate}?` }],
+      serverTools: [{ type: "deepseek_web_search" }] });
+    const sources = (out.sources || []).slice(0, 12);
+    log(`Market brief: ${sources.length} source(s) found.`);
+    return out.text ? { text: out.text.trim(), sources } : null;
+  } catch (e) {
+    log(`Market brief skipped (${String(e.message).slice(0, 160)}).`);
+    return null;
+  }
+}
+
 export async function writeNotes(data, cmp, log = console.log) {
   const models = await pickModels();
   log(`Writer: ${models.writer[0]}. Reviewer: ${models.reviewer[0]} (fallbacks: ${models.reviewer.slice(1, 4).join(", ") || "none"}).`);
   const ctx = { data, cmp };
   const transcript = [];
-  const convo = [{ role: "user", text: `Write the notes for the FOMC statement of ${cmp.toDate}, compared with ${cmp.fromDate}. Start with get_comparison.` }];
+  const brief = await marketBrief(cmp, log);
+  if (brief) transcript.push({ stage: "market_brief", brief: brief.text, sources: brief.sources });
+  const convo = [{ role: "user", text: `Write the notes for the FOMC statement of ${cmp.toDate}, compared with ${cmp.fromDate}. Start with get_comparison.${brief ? `\n\nMarket brief (from a web search; for judgement only, see your rules):\n${brief.text}` : ""}` }];
   let round = 0, toolCalls = 0, writerUsed = "", reviewerUsed = "";
 
   while (round < MAX_ROUNDS && toolCalls <= 80) {
@@ -170,7 +194,7 @@ export async function writeNotes(data, cmp, log = console.log) {
       }
 
       const earlier = transcript.filter((t) => t.stage === "review");
-      const review = await reviewDraft(models.reviewer, cmp, draft, earlier);
+      const review = await reviewDraft(models.reviewer, cmp, draft, earlier, brief);
       reviewerUsed = review.model || reviewerUsed;
       transcript.push({ round, stage: "review", model: review.model, approved: review.approved, scores: review.scores, observations: review.observations, issues: review.issues });
       const mustFix = review.issues.filter((x) => x.severity !== "suggestion"), suggestions = review.issues.filter((x) => x.severity === "suggestion");
@@ -195,11 +219,12 @@ export async function writeNotes(data, cmp, log = console.log) {
   return { ok: false, transcript, rounds: round };
 }
 
-async function reviewDraft(model, cmp, draft, earlier = []) {
+async function reviewDraft(model, cmp, draft, earlier = [], brief = null) {
   const text = [
     `Previous statement (${cmp.fromDate}) and new statement (${cmp.toDate}), aligned and numbered:`,
     JSON.stringify(cmp.pairs, null, 1),
     `Facts read from the new statement: ${JSON.stringify(cmp.facts)}`,
+    ...(brief ? [`Market brief (how markets and commentators read this statement, from a web search):\n${brief.text}`] : []),
     ...(earlier.length ? [`Your reviews of earlier rounds of this draft (most recent last):`,
       JSON.stringify(earlier.map((t) => ({ round: t.round, scores: t.scores, issues: t.issues })), null, 1)] : []),
     `Draft notes to review${earlier.length ? ` (round ${earlier.at(-1).round + 1})` : ""}:`,

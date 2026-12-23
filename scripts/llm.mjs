@@ -60,14 +60,14 @@ export async function pickModels() {
 // tools: [{name, description, parameters}]
 // returns {text, calls:[{id,name,input,raw}]}
 const working = new Map(); // first model in each list that answered
-export async function llm({ model, system, convo, tools, json = false, role = "writer" }) {
+export async function llm({ model, system, convo, tools, json = false, role = "writer", serverTools }) {
   const list = Array.isArray(model) ? model : [model];
   const key = list.join("|");
   const order = working.has(key) ? [working.get(key), ...list.filter((m) => m !== working.get(key))] : list;
   let last;
   for (const m of order) {
     try {
-      const out = await callOnce(m, { system, convo, tools, json, role });
+      const out = await callOnce(m, { system, convo, tools, json, role, serverTools });
       working.set(key, m);
       out.model = m;
       return out;
@@ -90,7 +90,7 @@ async function callOnce(model, args) {
 
 // ---------- Gemini and DeepSeek (both OpenAI-compatible) ----------
 const lastCall = {};
-async function openaiStyle(api, model, { system, convo, tools, json, role }) {
+async function openaiStyle(api, model, { system, convo, tools, json, role, serverTools }) {
   if (!process.env[api.key]) { const e = new Error(`${api.key} is not set`); e.tryNext = true; throw e; }
   const messages = [{ role: "system", content: system }];
   for (const m of convo) {
@@ -102,7 +102,8 @@ async function openaiStyle(api, model, { system, convo, tools, json, role }) {
     else for (const r of m.results) messages.push({ role: "tool", tool_call_id: r.id, name: r.name, content: r.content });
   }
   const body = { model, messages, max_tokens: api.name === "DeepSeek" ? 32000 : 8192 }; // DeepSeek thinking counts toward output
-  if (tools) body.tools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.parameters.properties || {}).length ? { parameters: t.parameters } : {}) } }));
+  if (serverTools) body.tools = serverTools; // provider-run tools such as DeepSeek's web search
+  else if (tools) body.tools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.parameters.properties || {}).length ? { parameters: t.parameters } : {}) } }));
   // DeepSeek thinking: off for both roles (speed). Turn it on per role with WRITER_THINKING / REVIEWER_THINKING = on.
   if (api.name === "DeepSeek") {
     const on = process.env[`${role.toUpperCase()}_THINKING`] === "on";
@@ -142,7 +143,9 @@ async function openaiStyle(api, model, { system, convo, tools, json, role }) {
         const raw = { ...tc, id: tc.id || `call_${Date.now()}_${i}` };
         return { id: raw.id, name: tc.function.name, input, raw };
       });
-      return { text: msg.content || "", calls, reasoning: msg.reasoning_content || "" };
+      const sources = (msg.server_tool_calls || []).flatMap((step) => (step.calls || []).flatMap((c) => c.sources || []))
+        .map((x) => ({ title: x.title, url: x.url, site: x.site_name, published: x.published_at }));
+      return { text: msg.content || "", calls, reasoning: msg.reasoning_content || "", sources };
     }
     const errText = resText;
     const err = new Error(`${api.name} ${res.status}: ${errText.slice(0, 400)}`);

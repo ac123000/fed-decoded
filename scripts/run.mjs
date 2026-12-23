@@ -57,9 +57,10 @@ async function main() {
     const dates = Object.keys(data.statements).sort().slice(1);
     // "Done" means the agents agreed on it. A date that ran out of rounds (ok: false) is tried again.
     const done = (d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "reviews", `${d}.json`), "utf8")).ok === true; } catch { return false; } };
-    const list = rewrite === "force-all" ? dates : rewrite === "all" ? dates.filter((d) => !done(d)) : [rewrite];
+    // "all" (and "force-all") rewrites every meeting. "missing" only does the ones the agents have not agreed on yet.
+    const list = rewrite === "all" || rewrite === "force-all" ? dates : rewrite === "missing" ? dates.filter((d) => !done(d)) : [rewrite];
     for (const d of list) if (!data.statements[d]) throw new Error(`No statement on file for ${d}.`);
-    if (rewrite === "all" && !list.length) console.log("Rewrite: every comparison has already been done by the agents.");
+    if (rewrite === "missing" && !list.length) console.log("Rewrite: every comparison has already been done by the agents.");
     for (const d of list) if (!targets.includes(d)) targets.push(d);
   }
 

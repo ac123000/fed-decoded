@@ -23,7 +23,7 @@ on:
         description: "Fetch the statement for this date (YYYY-MM-DD)."
         required: false
       rewrite:
-        description: "Rewrite notes for a date (YYYY-MM-DD), 'all' (not yet done) or 'force-all'."
+        description: "Rewrite notes: 'all' (every meeting), a date (YYYY-MM-DD), or 'missing' (only those not yet agreed)."
         required: false
       dry_run:
         description: "Test only: change nothing."
