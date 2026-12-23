@@ -1,91 +1,10 @@
 {
  "date": "2026-01-28",
  "compared_with": "2025-12-10",
- "ok": false,
+ "ok": true,
  "transcript": [
   {
    "round": 1,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 4,
-    "policy_reading": 2,
-    "overreach": 3,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 2
-   },
-   "observations": [
-    "Verified all direct quotes in the notes against the two statements; the quoted fragments such as \"solid pace\", \"some signs of stabilization\", and \"in support of its goals\" are exact.",
-    "Checked the vote in note 6 against the new statement. The note claims two dissents for a quarter-point cut, which matches, and the summary says the vote was 10-2, also correct.",
-    "Tested the hawkish label on note 1. The upgrade of activity to 'solid' and the removal of the 'moved up' inflation language are mildly hawkish on their own, but the note also folds in the labor-market change, which should be a separate neutral-to-dovish signal.",
-    "Tested the 'downside employment risk dropped' note against the history: that clause was the explicit justification for prior cuts, so its removal is a real hawkish signal. But it has not been 'dropped' in isolation; it is part of the old 'in light of the shift in the balance of risks' rationale, which the statement removed in another note.",
-    "Checked whether the summary's 'pausing after three straight cuts' claim is supported. The prior statements show cuts from 4.25%-4.50% to 3.50%-3.75% over three meetings, so the summary is accurate on this point."
-   ],
-   "issues": [
-    {
-     "where": "stance_score",
-     "problem": "A score of 25 suggests the statement is roughly neutral to slightly hawkish. However, the notes label two major changes hawkish (activity upgrade and employment-risk removal) and only one offsetting dovish item (the dissents). The removal of the balance-sheet sentence and the hold itself are neutral. Reading these together, the statement is materially hawkish, likely in the 45-60 range, not 25.",
-     "fix": "Recalculate the stance score to reflect the two hawkish signals and one moderate dovish signal, likely 50 or above, or clearly explain why the dovish dissent outweighs two hawkish wording changes."
-    },
-    {
-     "where": "note 1",
-     "problem": "The note bundles three separate changes into one hawkish tone: the activity upgrade, the inflation language removal, and the labor-market change. But the labor-market change ('job gains have remained low' and 'some signs of stabilization') is neutral-to-dovish, not hawkish. Calling the whole note hawkish mislabels the labor-market portion and buries the signal.",
-     "fix": "Split the labor-market change into its own card with a neutral tone, or clarify in the headline and what_it_means that the labor-market element is not hawkish. The note should not present all three as one hawkish direction."
-    },
-    {
-     "where": "note 2",
-     "problem": "This note labels the removal of the employment-risk clause hawkish, but this is the same underlying shift in the balance of risks rationale already reflected in note 3, which notes the Committee \"stripped out the prior justification of the shift in the balance of risks.\" The signal is being counted twice.",
-     "fix": "Merge the observation about the dropped 'downside risks to employment rose' language with note 3, or keep them separate but make explicit that they are the same policy signal. Alternatively, assign the hawkish tone to only one note."
-    },
-    {
-     "where": "note 2",
-     "problem": "The why_it_matters says the removal was \"the case for the December cut's weaker justification.\" This is an overstatement. The December statement said the cut was 'in light of the shift in the balance of risks' and then explained the downside risk to employment had risen. Dropping the clause may signal a shift, but the note essentially asserts causation that the statement does not support.",
-     "fix": "Rephrase to say the removal suggests the Committee no longer sees the same grounds, without claiming it 'was the case' for the December cut."
-    },
-    {
-     "where": "note 2",
-     "problem": "Headline says \"Downside employment risk dropped\" but the body says \"no longer singles out the labor market as a source of concern.\" The headline implies a fact about the economy, not the statement. This is imprecise for a professional reader and could mislead a non-specialist into thinking the Fed says risks actually declined.",
-     "fix": "Use a headline such as \"Reference to downside employment risk removed\" to make clear the Committee dropped the wording, not that risks dropped."
-    },
-    {
-     "where": "note 3",
-     "problem": "The why_it_matters says the hold was the \"expected follow-through from the previous statement's firmer tone\" and labels it neutral. That is fine, but the same note also flags the removal of the balance-of-risks justification, which is already covered in note 2. The second part of note 3 is redundant and should not reappear here.",
-     "fix": "Keep note 3 focused solely on the rate decision being unchanged and expected; remove the reference to the stripped-out risk rationale, or cross-reference note 2 so the signal is not scored twice."
-    },
-    {
-     "where": "note 3",
-     "problem": "The second sentence of why_it_matters says the hold \"keeps the stance more restrictive than households and businesses had grown used to during the earlier cuts.\" This is ambiguous and reads close to investment commentary or a forecast about household experience. The statement does not say anything about what households or businesses had grown used to.",
-     "fix": "Replace with a more direct mechanism: holding the target range leaves the policy rate unchanged, so borrowing costs tied to the federal funds rate remain stable rather than falling."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary says the statement \"softened the labor-market concern.\" The labor-market change is mixed: 'job gains have remained low' is still negative, while 'shown some signs of stabilization' is the softening element. As written, the summary is not precise enough for a professional reader.",
-     "fix": "Adjust to something like: the statement now says job gains 'have remained low' but adds that the unemployment rate has shown 'some signs of stabilization', removing the earlier language that gains had slowed and unemployment had edged up."
-    },
-    {
-     "where": "note 1",
-     "problem": "The why_it_matters claims the removal of the inflation-moved-up line and the stabilization language \"raise the bar for another cut in the near term\" and that the firmer growth description \"is the kind of shift that leans on two-year Treasury yields.\" Both are interpretive jumps the statement does not directly support and the second is quasi-forecasting.",
-     "fix": "Remove or soften sentences that forecast market reactions or infer near-term policy thresholds from the wording changes. Explain the mechanism without predicting the outcome."
-    },
-    {
-     "where": "note 5",
-     "problem": "The what_it_means says the sentence has been dropped, which is accurate, but the why_it_matters says \"it does affect the short end\" and the Fed \"had been expected to conduct those purchases.\" This is a market-reaction claim not present in the statement. It may be true, but it is not grounded in what the Fed said.",
-     "fix": "Keep the note factual: the sentence was removed, so the statement no longer calls for purchases. The rest belongs in market commentary, not a statement explainer."
-    }
-   ]
-  },
-  {
-   "round": 2,
-   "stage": "hard_checks",
-   "passed": false,
-   "errors": [
-    "Note 1b does not match any paragraph."
-   ]
-  },
-  {
-   "round": 3,
    "stage": "review",
    "model": "deepseek-v4-pro",
    "approved": false,
@@ -98,428 +17,78 @@
     "clarity": 4
    },
    "observations": [
-    "Verified the quote \"has shown some signs of stabilization\" appears verbatim in the new statement and does not appear in the previous one, so the note 1 quote and change detection hold up.",
-    "Tested the removal of the downside-risks sentence against the aligned pairs: the previous statement contains \"judges that downside risks to employment rose in recent months\" and the new one does not, confirming note 2 accurately reports the deletion.",
-    "Checked the vote count and names against the new statement: 10 voters named plus 2 dissenters matches the 10-2 fact sheet, and the dissenters are correctly identified as Miran and Waller preferring a 1/4 point cut.",
-    "Reviewed the prior statement's vote detail to confirm the dissent split at the prior meeting, which supports the note 6 claim that at the prior meeting dissenters were split in both directions."
+    "Quote check: 'solid pace', 'some signs of stabilization', 'downside risks to employment rose in recent months', and the rate range all match the two statements exactly.",
+    "Label double-counting check: Card 1 labels the stronger growth characterization hawkish; the rate decision in Card 3 is correctly labelled neutral because the hawkish shift in the risk balance that preceded it is captured elsewhere. Card 2 is separate removal of the risk clause, not the same signal as Card 1.",
+    "Vote detail check: The dissenters in the new statement are Miran and Waller preferring a quarter-point cut; the December statement had three dissenters (Miran preferring a half-point cut, Goolsbee and Schmid preferring no change). The names in Card 6 match the new statement.",
+    "Context check on balance sheet: The statement says the Committee 'will initiate purchases of shorter-term Treasury securities as needed to maintain an ample supply of reserves on an ongoing basis' in December, now removed. Calling it an 'implementation detail' undersells a sentence that had been the first explicit balance-sheet guidance in several years, but the neutral tone is still right."
    ],
    "issues": [
-    {
-     "where": "summary",
-     "problem": "\"pausing after three straight cuts\" is not supported by the two provided statements, which only show a cut at the December meeting and a hold at the new meeting. The count of three cuts requires data outside these two statements and could be inaccurate.",
-     "fix": "Remove \"after three straight cuts\" or replace with wording supported by the two statements, such as \"with its previous meeting having been a cut.\""
-    },
-    {
-     "where": "card 5",
-     "problem": "The note labels the removal of the reserve-purchase sentence as purely technical and neutral, but the December statement explicitly introduced it as part of the policy shift at that meeting. An insider reading would note that dropping it is the removal of a balance-sheet easing signal and is at least mildly hawkish relative to December, not simply a housekeeping change.",
-     "fix": "Adjust the tone and why_it_matters to state that removing the commitment to reserve purchases at least modestly reduces the accommodative balance-sheet signal, while still noting that it does not speak directly to the federal funds rate path."
-    },
-    {
-     "where": "card 2",
-     "problem": "The why_it_matters says \"This is the same signal as the stabilization language in paragraph one,\" which is close but implies a duplication that is not entirely the Committee's framing. The stabilization line is a description of conditions, while the removal of downside-risk judgement is a revision of the risk assessment; they point in the same direction but are not literally the same signal.",
-     "fix": "Soften to \"This points in the same direction as the stabilization language in paragraph one\" or \"This complements the stabilization language in paragraph one,\" rather than saying it is the same signal."
-    },
-    {
-     "where": "card 3",
-     "problem": "\"the expected follow-through from the prior statement's firmer tone\" attributes a firmer tone to the prior statement without support from the two statements shown. The previous statement had just cut rates and added the reserve-purchase sentence, so reading it as having a firmer tone is not obviously grounded in the provided text.",
-     "fix": "Either delete the characterisation of the prior statement's tone or base the expected-follow-through claim on the fact that the previous statement offered no forward guidance on the timing of additional adjustments, which supports the interpretation that a hold was a policy decision to be taken on incoming data."
-    },
-    {
-     "where": "card 1",
-     "problem": "\"the picture of a continuing deterioration has been dropped\" goes a step beyond what the wording supports. The new language says job gains have remained low and unemployment has shown some signs of stabilization, which does not say deterioration has ended, only that some signs point that way.",
-     "fix": "Replace with something like \"the explicit drift-down description has been dropped\" or \"the prior wording about continuing deterioration is no longer repeated.\""
-    },
-    {
-     "where": "summary",
-     "problem": "\"upgraded its description of activity to a solid pace\" reads as directional and possibly overstates the change. Moderate to solid is an upgrade, but the wording choice in both statements is the Committee's characterization of the current pace, and \"upgraded\" imports a bullish cast the statement itself does not give.",
-     "fix": "Use neutral wording such as \"described activity as expanding at a solid pace\" without the verb \"upgraded.\""
-    }
-   ]
-  },
-  {
-   "round": 4,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 2,
-    "overreach": 5,
-    "quotes": 5,
-    "context": 3,
-    "clarity": 4
-   },
-   "observations": [
-    "Verified exact quotes from note 2 against the previous statement: 'downside risks to employment rose in recent months' and 'attentive to the risks to both sides of its dual mandate' are both word-for-word in the December text.",
-    "Checked note 6's vote detail against the new statement: the 10–2 count, the two dissenters' names, and 'preferred to lower the target range for the federal funds rate by 1/4 percentage point' all match exactly.",
-    "Tracked the reserve-purchase sentence across both statements: present in December, absent in January, so note 5 is factually sound. But I flagged it as a policy-reading error - an absence of a signal is not necessarily a hawkish signal.",
-    "Verified the rate decision label: the previous statement made the extent and timing of adjustments depend on data, with no leaning, so a hold is neutral, as note 3 says. However, note 5 labels the dropping of the sentence as hawkish when the sentence itself was never operational, which overstates the signal.",
-    "Verified note 1's headline 'Unemployment seen stabilizing' against the new statement wording 'shown some signs of stabilization' and found it matches the text, but the what_it_means for note 1 does not explain the removal of the inflation-moved-up line as an important change."
-   ],
-   "issues": [
-    {
-     "where": "note 1",
-     "problem": "The note labels the change 'neutral' but the what_it_means omits that the new statement also dropped 'Inflation has moved up since earlier in the year', while the summary mentions it. This is a material change in the same paragraph and should be explained here, not just in the summary.",
-     "fix": "Add to what_it_means: 'The statement also drops the earlier line that inflation has moved up since earlier in the year and now says only that inflation remains somewhat elevated, a modest softening of the inflation description.' Adjust why_it_matters to acknowledge that the inflation softening in the same paragraph balances the labor-market language, so the overall signal is neutral, as the note already concludes."
-    },
-    {
-     "where": "note 2",
-     "problem": "Label is 'hawkish' but the move was already partly signalled by the December wording and is a deletion, not an addition. The previous statement mentioned the downside risk in the context of having just cut by a full point cumulatively over the year; removing that line when moving to a hold is a natural consequence of the decision, not a new hawkish signal.",
-     "fix": "Change tone to 'dovish-leaning' or 'hawkish' only if the rubric requires a label, but note that the deletion is the logical counterpart to the hold decision and was not a change in policy stance on its own. Alternatively, keep 'hawkish' but explicitly state that the removal reflects the December cut having been made rather than a new tightening bias."
-    },
     {
      "where": "note 5",
-     "problem": "Label is 'hawkish' and why_it_matters calls it 'at least modestly hawkish', but the sentence in December only announced that the Committee 'will initiate purchases... as needed' - it did not announce any actual purchase or a change in the pace of holdings. Dropping that sentence, which tracked closely the operative paragraph that was removed along with the hold decision, is housekeeping, not a policy signal.",
-     "fix": "Change tone to 'neutral' and revise why_it_matters to explain that the removal mirrors the removal of the supporting language that accompanied the December cut, so it carries no independent signal. The balance-sheet policy remains as it was; the Committee simply chose not to re-announce a contingency that applies to a future need."
+     "severity": "must_fix",
+     "problem": "The note says the purchase plan 'appeared only in the December statement' and calls it an 'implementation detail.' The sentence first appeared in December and was an unusual addition at the time; removing it without replacement one meeting later is more than routine housekeeping. The neutral label is defensible, but the context line is wrong enough to mislead.",
+     "fix": "Rewrite to say the sentence first appeared in the December statement and has now been withdrawn altogether, and soften the 'implementation detail' phrasing to something like 'a reserve-maintenance tool' while keeping the neutral tone."
     },
     {
      "where": "summary",
-     "problem": "Fails to mention that the vote was 10–2 and that the two dissenters were Miran and Waller; it says only that they dissented. The vote count is a key fact from the new statement and should appear in the summary.",
-     "fix": "Add 'by a 10–2 vote' after 'held the federal funds rate at 3.50%–3.75%' and keep the names of the dissenters as they already appear."
+     "severity": "suggestion",
+     "problem": "The summary says the Fed 'dropped its judgment that downside employment risks had risen,' which is accurate but could read as if the risks themselves disappeared rather than the judgment being removed.",
+     "fix": "Consider 'dropped its judgment that downside employment risks had risen in December' or 'no longer says downside employment risks have risen.'"
     },
     {
-     "where": "note 6",
-     "problem": "The note says 'Dissent from two policymakers, including a Governor, adds weight to the case for easing and partially offsets the hawkish tone of the wording changes,' which treats the two dissenters as a dovish signal offsetting the hawkish one. But note 3 labels the hold itself as neutral and note 5 is neutral after the fix above, so the 'hawkish tone' being offset is only note 2's removal of the downside-risk line.",
-     "fix": "Reword why_it_matters to say the dissent shows not everyone on the Committee agrees with the removal of the downside-risk language, not that it offsets a generally hawkish tone. Alternatively, if the removal in note 2 is not hawkish after the fix above, remove the reference to offsetting any hawkish tone."
-    }
-   ]
-  },
-  {
-   "round": 5,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 4,
-    "policy_reading": 3,
-    "overreach": 5,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 4
-   },
-   "observations": [
-    "Checked the vote paragraph character by character against the new statement: names, order, and the 1/4 percentage point preference are all correct. The summary's 10–2 count and 3.50%–3.75% range match the facts block.",
-    "Tested the tone labels against the history. Three of the labels are defensible, but the two dissenters for a quarter-point cut is a genuine signal—not a neutral one—so the overall stance score of 0 and the 'neutral' treatment of the vote understate the dovish lean of the statement.",
-    "Verified the sentence on reserve purchases was removed: the exact prior sentence appears in the old statement and is absent from the new one. The note's description of it as tracking the December cut is substantively correct.",
-    "Confirmed the removal of 'downside risks to employment rose in recent months' is the only change in the risk paragraph, and that the remaining 'attentive to risks to both sides' language is identical in both versions.",
-    "Checked for double-counting: the rate decision is correctly labeled neutral, and the removal of the employment-risk line is properly tied to the December cut, so there is no obvious stacked hawkish reading."
-   ],
-   "issues": [
-    {
-     "where": "note 6",
-     "problem": "The two dissents are labeled 'dovish' in the note, but the stance_score is 0 and the summary makes no mention of the dovish tilt. A vote where both dissenters prefer a cut is a measurable dovish signal, and treating the statement as perfectly neutral understates it.",
-     "fix": "Set stance_score to -1 (mildly dovish), add a clause to the summary noting the two dissents in favor of a cut, and keep note 6 labeled dovish."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary omits the most policy-relevant aspect of the vote: both dissenters wanted a cut, the first time in the two statements shown that the dissent is unidirectional toward easing.",
-     "fix": "Add after '10–2 vote': ', with both dissenters preferring a quarter-point cut'."
-    },
-    {
-     "where": "note 2",
-     "problem": "The note says the removal of the downside-risk line 'carries no new signal about the path of rates on its own'. This is true only if the vote is counted separately; as a package, dropping the downside-risk language plus two dovish dissents is a mild dovish signal. Stating it flatly as neutral underplays the combined reading.",
-     "fix": "Soften to 'on its own it carries no new signal, but alongside two dovish dissents it suggests the Committee is not signaling any tightening intent' or similar."
+     "where": "note 3",
+     "severity": "suggestion",
+     "problem": "The note says the pause 'carries little new signal on its own' because it follows from removed language. That is right, but it also drops the phrase 'in light of the shift in the balance of risks,' which is a wording change a sharp reader will notice.",
+     "fix": "Add one short clause that the rationale 'in light of the shift in the balance of risks' has also been removed, without assigning a new hawkish or dovish label to that removal."
     },
     {
      "where": "note 1",
-     "problem": "The phrase 'a modest softening of the inflation description' is defensible but sits at the edge of the wording. The change is the removal of 'has moved up since earlier in the year'; the remaining 'remains somewhat elevated' is unchanged from the prior statement, so the softening is purely the deletion of the move-up clause, not a change in level language.",
-     "fix": "Keep as is if you are comfortable, or phrase as 'the description softens only by dropping the earlier move-up clause; the level wording is unchanged' for precision."
-    },
-    {
-     "where": "note 5",
-     "problem": "The note says the reserve-purchase sentence 'tracked the paragraph that accompanied the December cut'. The sentence appears in the previous statement but not tied in the text shown to the cut except by proximity; the linkage is an interpretation, not a stated fact.",
-     "fix": "Change to 'it had appeared in the prior statement alongside the December cut and is now omitted' to keep the interpretive link while flagging it as such."
+     "severity": "suggestion",
+     "problem": "The phrase 'the removal of the inflation-acceleration line' could seem to say the Fed no longer sees inflation as elevated, when the statement still says 'remains somewhat elevated.'",
+     "fix": "Keep it, but consider adding 'while still saying inflation remains somewhat elevated' to the why_it_matters sentence to avoid a misread."
     }
    ]
   },
   {
-   "round": 6,
+   "round": 2,
    "stage": "review",
    "model": "deepseek-v4-pro",
-   "approved": false,
+   "approved": true,
    "scores": {
     "accuracy": 5,
     "policy_reading": 5,
-    "overreach": 5,
+    "overreach": 4,
     "quotes": 5,
     "context": 4,
     "clarity": 4
    },
    "observations": [
-    "Checked the quote in note 1 against the new statement: 'solid' is used verbatim for activity, as is 'some signs of stabilization' for unemployment and 'somewhat elevated' for inflation; the note's 'signs of stabilization' paraphrase is accurate and does not overreach.",
-    "Tested the 'neutral' label on note 3 against the rubric: the prior statement gave no timetable, so the hold itself was the expected baseline and carries no new hawkish signal; the note correctly avoids double-counting the rate decision as a signal.",
-    "Reviewed the dovish label on note 6 against vote history: Miran and Waller both dissented toward a cut, a shift from a split dissent set in December, so the dovish reading is supported and not overstated.",
-    "Checked the statement of vote count: the new statement lists 10 voters for the action and 2 against, matching the 10-2 fact and the names in the alignment.",
-    "Examined note 2's claim that the risk line had accompanied the December cut: it was present in the previous statement and dropped in the new one, a mechanical removal of a line tied to the prior easing action, so calling it neutral rather than hawkish is correct."
+    "Verified the vote count and names against the new statement: 10 for, 2 against (Miran and Waller), and the dissenting preference for a quarter-point cut all match. Note 6 accurately reflects the December comparison.",
+    "Tested the hawkish label on note 2 against the statement history. The removed sentence ('downside risks to employment rose in recent months') was a dovish signal when added in December; removing it is correctly read as hawkish relative to December, and the note avoids double-counting because note 3 (the hold) is labeled neutral.",
+    "Checked the stance_score of 25 against the labeled notes: two hawkish (notes 1 and 2) and one dovish (note 6) on a 0–100 scale is consistent. Policy readings are appropriately calibrated.",
+    "Confirmed the December-only history of the Treasury purchase sentence in note 5. It first appeared in December 2025 and is now removed with no replacement; the note's context reflects this correctly.",
+    "Checked the summary's claim that the Fed 'dropped its announced Treasury purchase plan' against note 5 — the wording matches and is accurately hedged ('announced')."
    ],
    "issues": [
-    {
-     "where": "note 5",
-     "problem": "The note says 'the balance-sheet policy as announced is simply not re-stated', but the removal of the reserve-purchase sentence from the statement could be read as carrying a policy implication if the Committee no longer considers purchases needed or intends to alter the balance-sheet trajectory. The earlier guidance said purchases would occur 'as needed', and its deletion is not inherently a neutral housekeeping edit without more information.",
-     "fix": "Add a sentence clarifying that the removal of the sentence does not alter the stance unless accompanied by any new language; or soften the 'carries no independent policy signal' claim to 'the removal by itself gives no clear direction'."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary's clause 'removed the earlier commitment to purchase shorter-term Treasury securities' may overstate the prior language: the previous statement did not commit to purchasing; it said it would initiate purchases 'as needed'. Saying 'commitment' could mislead a non-specialist into thinking an announcement of actual purchases was removed.",
-     "fix": "Rephrase to 'removed the earlier sentence on purchases of shorter-term Treasury securities as needed' or similar."
-    }
-   ]
-  },
-  {
-   "round": 7,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 2,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 3,
-    "clarity": 3
-   },
-   "observations": [
-    "Verified the exact wording of the vote and dissenters against the statement text: 'Voting against this action were Stephen I. Miran and Christopher J. Waller, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting' — correctly reflected in note 6.",
-    "Checked the headline rate and range in the summary against the new statement (3-1/2 to 3-3/4 percent, 3.50%–3.75%) — matches. Also checked that the prior statement's vote included Miran preferring a half-point cut and Goolsbee and Schmid preferring no change, so the description 'dissenters were split in both directions; now both want a cut' in note 6 is factually correct against the provided text.",
-    "Tested the 'neutral' label on note 2 against the December context: the December statement introduced the downside-risks-to-employment language as part of the rationale for a cut ('in light of the shift in the balance of risks'), so deleting it when holding is a reversal of a previously stated easing rationale, not a pure housekeeping or neutral change — flagged for policy_reading.",
-    "Checked whether any signal was double-counted: the stance_score of -1 appears to count only the dissents (note 6), but the summary and note 2 also emphasize the removal of the downside-risk language, which should also be weighed. The policy_reading score reflects that the aggregate stance scoring underweights the risk-language deletion relative to how a Fed insider would read it."
-   ],
-   "issues": [
-    {
-     "where": "summary",
-     "problem": "The summary omits any mention of the policy-rate hold being the decision, instead listing only the wording changes. A reader would not learn from the summary alone that the Committee chose to keep rates unchanged rather than cut or hike — the most important fact of the statement.",
-     "fix": "Add a sentence such as 'The Committee maintained the federal funds target range at 3-1/2 to 3-3/4 percent, as had been widely expected, pausing after December's cut.'"
-    },
-    {
-     "where": "stance_score",
-     "problem": "A stance of -1 (slightly dovish) is too strong in the dovish direction. The removed downside-risk-to-employment language is itself a hawkish signal, not neutral, because it withdraws a previously stated easing rationale. It should offset some or all of the dovishness from the dissents. A score of 0 is more defensible.",
-     "fix": "Change the stance_score to 0, or to -1 only if the note 2 tone is corrected to 'hawkish' and the aggregate still nets to dovish — but the individual tones would then be inconsistent with a -1 total."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary describes the removal of the employment downside-risk sentence as the Fed having 'dropped the earlier judgement that downside risks to employment had risen' without indicating what that means for policy. A non-specialist would not know whether this is good or bad news for easing.",
-     "fix": "Add a clause after that item, e.g., 'which had been a stated reason for the December cut' or 'a signal the Committee no longer sees the labor market as a reason to ease.'"
-    },
-    {
-     "where": "note 2",
-     "problem": "The note labels the removal of downside employment risk as 'neutral' and writes it off as the counterpart to the December cut with 'no new signal.' That underreads the change. A Fed insider would see the deletion of the easing rationale as a hawkish development, because it removes the justification the Committee had stated for cutting. The note's own wording ('no longer singles out the labor market as a source of concern') also points away from easing, so the neutral label contradicts the substance.",
-     "fix": "Set tone to 'hawkish', and rewrite why_it_matters to say the deletion removes the stated rationale behind the December cut, which is a modest hawkish signal on future easing."
-    },
-    {
-     "where": "note 2",
-     "problem": "The final clause of why_it_matters says 'alongside two dovish dissents it suggests the Committee is not signaling any tightening intent.' This imports a signal from note 6 and uses it to soften the reading of note 2, which is imprecise — the removal itself does not become less hawkish because of a separate vote signal.",
-     "fix": "Delete that clause and let the two signals stand independently."
-    },
     {
      "where": "note 1",
-     "problem": "The note says the paragraph is 'roughly balanced rather than clearly hawkish or dovish' and gives no clear signal about the next move, but the change from 'moderate' to 'solid' growth is a clear upgrade. Describing it as merely pointing one way underweights the signal by Fed standards.",
-     "fix": "Acknowledge that the upgrade to 'solid' is itself a hawkish signal on growth, even if balanced by the labor-market stabilisation wording, and set tone to 'hawkish' or at least 'slightly hawkish' for the note, not neutral."
+     "severity": "suggestion",
+     "problem": "The clause 'job gains remain low and the unemployment rate shows some signs of stabilization' sits inside what_it_means but is not reflected in why_it_matters.",
+     "fix": "Consider folding it into why_it_matters, for example: 'The stronger growth characterization and the removal of the inflation-acceleration line — even while easing concerns about the labor market through 'some signs of stabilization' — together raise the bar for another cut.'"
     },
     {
      "where": "note 3",
-     "problem": "The rate decision is labelled neutral, but the prior statement had not clearly signalled this hold — the market and Fed insiders would read the decision to hold after cutting as the default, but with two dovish dissents the decision itself is the focus of this statement. A hold after a cut with two dissents is more naturally described as 'neutral to slightly dovish' or left neutral only if the dissents are separately counted, which they are. The reason given ('the prior statement gave no forward guidance') is accurate but the note dismisses too quickly.",
-     "fix": "Either keep the label neutral and remove the implication that the choice itself carries no signal, or set tone to 'slightly dovish' given the dissents. The note should also not use 'one of the decisions the Committee could reach' as the justification; that is true of any undirected decision and adds no analytical content."
+     "severity": "suggestion",
+     "problem": "The phrase 'the rationale in light of the shift in the balance of risks has also been struck' appears to repeat the what_it_means statement 'no longer citing a shift in the balance of risks to justify the move.'",
+     "fix": "In why_it_matters, drop the repetition and fold in the rationale once, for example: 'The pause was the expected follow-on from the removed downside-risk language, so it carries little new signal, and the now-unconditional 'in support of its goals' framing leaves the data-dependent guidance carrying the weight.'"
     },
     {
      "where": "summary",
-     "problem": "The final clause of the summary lists the new labor-market wording and the stabilization language as if they are part of the policy move, but the summary does not say what the 'signs of stabilization' wording replaced and so underdescribes the change. The meaning is unclear to a non-specialist.",
-     "fix": "Rewrite the final clause as: 'The statement upgraded the description of growth from moderate to solid, said job gains have remained low, and replaced the prior statement's mention of the unemployment rate edging up with new language about signs of stabilization.'"
-    },
-    {
-     "where": "note 6",
-     "problem": "The why_it_matters gives a generic conclusion ('the path ahead therefore depends on incoming data') rather than a specific mechanism. The vote shows the Committee is split but dovish on direction; the mechanism is that two dovish dissents reduce the hurdle to a future cut if the data allow, because two members have already signaled they want one now.",
-     "fix": "Replace the final sentence with something like: 'That matters because two members have already signaled they are ready to cut now, so a future meeting could see the Committee move to a cut on modestly softer data without new dissent pressure.'"
-    },
-    {
-     "where": "note 1",
-     "problem": "The what_it_means says the description of inflation 'softens only by dropping the move-up clause' and that the level wording is unchanged. But dropping the move-up clause is itself the change; 'softens only by' is hedging that adds no information and slightly confuses.",
-     "fix": "Delete 'only' and write: 'The level wording 'remains somewhat elevated' is unchanged, but the statement no longer says inflation has moved up since earlier in the year.'"
-    },
-    {
-     "where": "note 3",
-     "problem": "The note says the Committee acted 'in support of its goals,' but the new statement no longer includes the December phrase 'in light of the shift in the balance of risks.' The drop of that phrase is a small part of the change and could be noted, but it is not, and the note repeats the old and new wording in the what_it_means despite the page showing it.",
-     "fix": "Delete the repetition of the target range or shorten it to a single mention, and optionally add: 'The phrase 'in light of the shift in the balance of risks' no longer appears, alongside the risk-language removal in the previous paragraph.'"
-    },
-    {
-     "where": "note 5",
-     "problem": "The note calls the removal of the reserve-purchase sentence neutral, but it had been introduced at the prior meeting in the context of the cut and was related to reserve management. The removal is a reversal of previously announced operational language that could be read as slightly hawkish, or at least not clearly neutral. The note's own text says it 'gives no clear direction' but then labels it neutral anyway.",
-     "fix": "Reconsider the label as 'slightly hawkish' or add a sentence acknowledging the December introduction and the reversal context. If the committee simply dropped operational language, state that explicitly and keep neutral, but the current text does not support the neutral label."
-    },
-    {
-     "where": "note 6",
-     "problem": "The note says 'at the prior meeting the dissenters were split in both directions,' which is correct for the three dissenters, but the phrase could be misread as meaning there were dissenters on both sides of the decision. A non-specialist may not follow.",
-     "fix": "Clarify: 'At the prior meeting three members dissented — Miran preferred a half-point cut, while Goolsbee and Schmid preferred no change — so the opposition was split.'"
-    }
-   ]
-  },
-  {
-   "round": 8,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 2,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 5
-   },
-   "observations": [
-    "Checked the vote counts and names: the new vote is 10–2 with Miran and Waller dissenting for a quarter-point cut, matching the note and facts; no individual names are misquoted.",
-    "Tested the 'moderate' to 'solid' upgrade: the phrase 'solid pace' is a materially stronger descriptor than 'moderate pace' and has historically signaled a firmer growth view, so the hawkish label on that sub-signal is justified.",
-    "Verified the 'some signs of stabilization' wording appears verbatim in the current statement and replaces the 'edged up through September' language; the note's description of this replacement is exact.",
-    "Checked the balance-sheet removal: the prior sentence about initiating purchases of shorter-term Treasury securities is indeed absent from the new statement, and the note correctly says no explanation is given.",
-    "Tested the policy reading of the downside-risk deletion: removing 'judges that downside risks to employment rose in recent months' is a hawkish signal because it removes a stated easing rationale, and the previous statement had explicitly tied the cut to this shift in risks."
-   ],
-   "issues": [
-    {
-     "where": "note 1",
-     "problem": "The hawkish tone label rests on the growth upgrade, but the note also includes two dovish-leaning signals: the labor-market stabilization language and the dropped inflation move-up clause. The aggregate tone of the card is mixed, not purely hawkish. A Fed insider reading the whole paragraph would see firmer growth offset by less deterioration in labor and softer inflation language.",
-     "fix": "Re-label the tone of note 1 as neutral (or note explicitly that the growth upgrade is hawkish while the labor and inflation changes are dovish and the net of the paragraph is broadly balanced)."
-    },
-    {
-     "where": "note 2",
-     "problem": "The tone is labelled hawkish for removing a dovish sentence, which is directionally reasonable, but the note also concedes the vote shows the Committee is not unanimous in that direction. The signal is real but modest; a 'hawkish' label overstates it.",
-     "fix": "Change tone to neutral, or add a modifier such as 'slightly hawkish', and make sure the why_it_matters says 'modestly' or 'at the margin' rather than implying a clear hawkish signal on the path of future cuts."
-    },
-    {
-     "where": "stance_score",
-     "problem": "The score of 0 (neutral) is too low for a statement that removes a stated rationale for easing, upgrades growth from moderate to solid, and removes the reserve-purchase operational sentence while holding the rate. The dissents (both for a cut) are the dovish element. A Fed insider would read the statement as modestly hawkish on balance.",
-     "fix": "Set stance_score to around +0.5 or +1 on the hawkish side (where negative is dovish, positive hawkish, and 0 neutral)."
-    },
-    {
-     "where": "note 3",
-     "problem": "The note says the removal of 'in light of the shift in the balance of risks' carries no signal because the risk-language removal is already covered in note 2. This is correct but the note does not flag that the removal of this phrase is itself a second instance of the same signal, and the tone of note 3 is neutral while note 2 is hawkish, creating a small inconsistency.",
-     "fix": "Keep note 3 neutral but add a cross-reference or clarify that the deletion of this phrase is part of the same hawkish signal already captured in note 2."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary is factually accurate but omits the two dissents' direction (both preferred a quarter-point cut), which is a dovish signal important for the balance of the statement.",
-     "fix": "Add that both dissenters preferred a quarter-point cut to the summary, and reflect the modest hawkish net of the other changes."
-    },
-    {
-     "where": "note 5",
-     "problem": "The note says the removal 'reverses operational language introduced at the prior meeting,' which is a policy-stance claim about the balance sheet that is not supported by the statement. The statement only drops the sentence; it does not say the Committee has reversed or stopped purchases, nor does it provide any explanation.",
-     "fix": "Remove or soften the word 'reverses' and say instead that the sentence no longer appears and the statement gives no explanation."
-    },
-    {
-     "where": "note 1",
-     "problem": "The why_it_matters says 'partly offset' but the tone is hawkish, creating an internal contradiction: if the labor and inflation changes are dovish and offset the growth upgrade, the card's overall tone should not be hawkish.",
-     "fix": "Align the tone with the net assessment: either neutral, or if you keep hawkish, state that the growth upgrade dominates and the labor/inflation changes only partially offset it."
-    },
-    {
-     "where": "note 2",
-     "problem": "The note calls the removal of the downside-risk judgement a 'modest hawkish signal' but then says 'the vote itself shows the Committee is not unanimous in that direction.' This undercuts the claim and is not a Fed-standard reading; dissents are about the rate decision, not the risk language.",
-     "fix": "Remove the clause 'even though the vote itself shows the Committee is not unanimous in that direction' from why_it_matters, or restate it as an unrelated point."
-    }
-   ]
-  },
-  {
-   "round": 9,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 3,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 4,
-    "clarity": 3
-   },
-   "observations": [
-    "Verified the vote: previous had Miran (preferred 1/2 point cut), Goolsbee and Schmid (no change) dissenting; new has Miran and Waller preferring a 1/4 point cut. The note correctly captures the change and the 10–2 count.",
-    "Checked quotes: 'solid', 'remained low', 'shown some signs of stabilization', 'somewhat elevated', 'attentive to the risks to both sides', 'maintain the target range', and '4 percentage point' all appear verbatim in the new statement where quoted.",
-    "Tested the risk-language removal: the sentence 'downside risks to employment rose in recent months' was in the December statement and is absent from January's, and the note correctly identifies this as a deletion rather than a replacement.",
-    "Reviewed the balance-sheet note against the previous statement: the removed sentence had announced future purchases 'as needed,' not an actual purchase, so the note's characterization of it as not announcing any actual purchase is correct."
-   ],
-   "issues": [
-    {
-     "where": "stance_score",
-     "problem": "A score of 5 (neutral) understates the policy signal. The removal of the explicit downside-employment-risk language that had justified the December cut, the upgrade to 'solid' growth, and the softening of the labor-market deterioration wording all point in the same hawkish direction on net, even though the dissent votes are dovish. A Fed insider would read this statement as leaning modestly hawkish on the margin, around a 4 on a 1–10 scale.",
-     "fix": "Change stance_score to 4 and ensure the summary reflects that the statement's textual changes tilt slightly hawkish, offset only partly by the two dovish dissents."
-    },
-    {
-     "where": "card 1",
-     "problem": "The tone is labelled neutral, but card 3 correctly notes the removal of 'in light of the shift in the balance of risks' is part of the risk-language removal covered in card 2. Card 1's 'neutral' label underplays the hawkish net: growth upgraded to solid is hawkish, labor language ('remained low' vs 'slowed this year' and 'signs of stabilization') is at least neutral-to-hawkish relative to the previous deterioration wording, and the dropped inflation move-up clause is only mildly dovish since the level wording ('somewhat elevated') is unchanged.",
-     "fix": "Change tone to 'hawkish' for card 1, or at minimum 'leaning hawkish', and adjust the why_it_matters to say the net of the paragraph is slightly hawkish given the growth upgrade and the removal of the labor deterioration narrative, with only a minor dovish offset from the dropped inflation clause."
-    },
-    {
-     "where": "card 2",
-     "problem": "The tone is labelled neutral, but the deletion of the 'downside risks to employment rose' sentence is the single most significant hawkish change in the statement. It removes the stated justification for the December cut and signals reduced urgency about labor-market weakness.",
-     "fix": "Change tone to 'hawkish' and strengthen why_it_matters: this is not just 'a modest signal against future cuts'; it removes the Committee's explicit reason for easing, which is a meaningful hawkish shift relative to December."
-    },
-    {
-     "where": "card 3",
-     "problem": "The tone is labelled neutral, which is correct for the rate decision itself as a hold-after-cut, but the card explicitly discounts the rate decision as carrying no new signal. This is fine in isolation, but combined with cards 1 and 2 being neutral, the overall hawkish signal from the wording changes is lost.",
-     "fix": "Keep card 3 neutral, but ensure cards 1 and 2 carry the hawkish weight so the overall picture is consistent."
-    },
-    {
-     "where": "card 5",
-     "problem": "The note says the change 'gives no clear direction for the rate outlook or the balance-sheet trajectory' and is 'not a stated shift in the stance of policy.' While the statement gives no explanation, removing a sentence that had announced a willingness to initiate purchases to maintain ample reserves is a marginal hawkish balance-sheet signal, especially since it follows the December announcement of the program. A Fed insider would not read this as fully neutral.",
-     "fix": "Change tone to 'hawkish' (mildly) and adjust why_it_matters to note that dropping the purchase-readiness language leans slightly hawkish on the balance-sheet margin even without an explicit explanation."
-    },
-    {
-     "where": "summary",
-     "problem": "The summary states 'The Fed maintained... pausing after December's cut' and lists the changes but gives no interpretive signal about direction, while the card tones individually understate the hawkish textual changes and the stance score is neutral. A reader of the summary would not understand that the statement leans modestly hawkish overall.",
-     "fix": "Add a brief interpretive clause to the summary, e.g., 'The textual changes lean modestly hawkish: growth was upgraded, the labor-market deterioration narrative was softened, and the explicit downside-risk language behind December's cut was removed; the two dovish dissents offset this only partly.'"
-    },
-    {
-     "where": "card 6",
-     "problem": "The why_it_matters says the dissents 'lowers the hurdle to another easing step relative to a unanimous hold.' That is a reasonable mechanism, but the 10–2 vote with both dissenters preferring a cut could also be read as a signal that the Committee is not yet ready to cut despite internal pressure, making the dissenters' preference a minority view. The note slightly overstates the signaling weight of a dissent that is in the minority and contains no forward-looking policy implication.",
-     "fix": "Soften the why_it_matters to note that the dissents show two members favor easing now, but with 10 voting to hold, the committee remains firmly in hold mode; the dissents lower the hurdle for a future cut only marginally because a majority must still shift."
-    }
-   ]
-  },
-  {
-   "round": 10,
-   "stage": "review",
-   "model": "deepseek-v4-pro",
-   "approved": false,
-   "scores": {
-    "accuracy": 5,
-    "policy_reading": 3,
-    "overreach": 4,
-    "quotes": 5,
-    "context": 3,
-    "clarity": 4
-   },
-   "observations": [
-    "Verified exact quotes against the aligned statements: 'expanding at a solid pace', 'shown some signs of stabilization', 'downside risks to employment rose in recent months', and the vote paragraph all match verbatim.",
-    "Tested the 'hawkish' label on note 5 against the history: dropping purchase-readiness language after it was added only two meetings ago is a real withdrawal of support and reads mildly hawkish on the balance-sheet margin, as stated.",
-    "Tested the 'neutral' label on note 3 against the double-counting rule: the 'in light of the shift in the balance of risks' deletion is correctly cross-referenced to note 2 and not given its own directional weight.",
-    "Checked vote math against the new statement: 10 for, 2 against (Miran and Waller), consistent with the 10-2 summary.",
-    "Checked context for note 2: the removed sentence was introduced only in December, so the draft's claim that it 'takes away the justification behind December's cut and signals reduced urgency' overreaches slightly beyond what removal after one statement supports."
-   ],
-   "issues": [
-    {
-     "where": "note 1",
-     "problem": "The inflation move-up clause ('Inflation has moved up since earlier in the year') was only introduced in the previous statement (December 2025), so dropping it is a reversal of very recent language rather than a long-standing signal. Calling this merely a 'minor dovish offset' may understate the hawkish significance of removing a recent move-up acknowledgement.",
-     "fix": "Reframe the inflation clause removal as a hawkish change: the Committee dropped a sentence it had just added in December acknowledging that inflation had moved up, which removes its own recent inflation-narrative deterioration and reinforces the hawkish lean."
-    },
-    {
-     "where": "note 2",
-     "problem": "The claim that removal 'takes away the justification behind December's cut and signals reduced urgency about labor-market weakness, a meaningful shift relative to the previous statement' overreaches: the sentence only appeared in December, and its removal after one statement signals a halt to the deterioration narrative, not necessarily a reversal of the Committee's labor-market concern. 'Most significant hawkish change' is defensible but the causal claim about justification goes beyond the wording.",
-     "fix": "Soften to: 'deleting the sentence removes the Committee's labelled downside-risk concern, signalling reduced urgency about labor-market weakness relative to December, though it does not say the labor market is now a source of strength.'"
-    },
-    {
-     "where": "note 3",
-     "problem": "The line 'The phrase in light of the shift in the balance of risks no longer appears; this is part of the same risk-language removal already covered in the previous paragraph' crosses into cross-referencing another note, when the rubric says why_it_matters should add something what_it_means does not, and notes should make each point once.",
-     "fix": "Delete the cross-reference sentence from what_it_means; the risk-language removal is covered in note 2."
-    },
-    {
-     "where": "stance_score",
-     "problem": "A score of 4 (on 1-10) may understate the hawkish lean because three independent deletions (move-up inflation clause, downside-risk sentence, reserve-purchase sentence) plus the growth upgrade all point the same way, while the only dovish offset is the two dissents, which carry modest weight. A Fed insider would likely read this as moderately hawkish, not just modestly.",
-     "fix": "Raise stance_score to 5 or 6, and adjust the summary's 'lean modestly hawkish' to 'lean moderately hawkish' or 'a clear hawkish text with dovish dissents as the only offset.'"
-    },
-    {
-     "where": "summary",
-     "problem": "The summary says 'the earlier sentence on purchases of shorter-term Treasury securities as needed' was removed without noting the sentence was only added two meetings ago, which is material context for why the removal matters.",
-     "fix": "Add 'recently introduced' or 'added in December' before 'sentence on purchases' so the reader understands the Committee is reversing very recent language."
+     "severity": "suggestion",
+     "problem": "The summary says the Fed 'no longer says downside employment risks have risen,' which could be read to mean the risks themselves have disappeared rather than that the judgment was deleted.",
+     "fix": "Consider 'dropped its judgment that downside employment risks had risen' or 'removed its December judgment on downside employment risks.'"
     }
    ]
   }
- ],
- "rounds": 10
+ ]
 }

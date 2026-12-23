@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-09",
+ "compared_with": "2026-10-28",
+ "ok": true,
+ "transcript": [
+  {
+   "round": 1,
+   "stage": "hard_checks",
+   "passed": false,
+   "errors": [
+    "Claims a review: \"The statement was approved by a 12–0 vote, after a 10–2 vote in October.\""
+   ]
+  },
+  {
+   "round": 2,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": false,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 2,
+    "overreach": 3,
+    "quotes": 5,
+    "context": 4,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified the vote change (10–2 to 12–0) and rate range (3.75%–4.00% to 4.00%–4.25%) against both statements; card 2 and card 1 state them correctly.",
+    "Checked the inflation language change word-for-word: 'The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return...' vs 'Today's policy action will help support a timely return...'. Card 4's use of 'Today's policy action' is an exact quote; 'more information' is correctly paraphrased rather than quoted. The card's interpretation that the statement 'raises the bar for additional tightening' reads more dovish than hawkish, which conflicts with its hawkish label.",
+    "Reviewed the dissent paragraph removal against the prior statement; card 5 correctly names Cook and Hammack and their position."
+   ],
+   "issues": [
+    {
+     "where": "card 4 | stance_score",
+     "severity": "must_fix",
+     "problem": "The tone is labeled 'hawkish', but the change — dropping 'more information will help determine the policy stance' in favor of 'Today's policy action will help support a timely return' — reads dovish to a Fed insider. The prior language implied the Committee needed further data to decide, which is hawkish-asymmetry; the new language implies confidence the current action is sufficient, reducing the bar for tightening and signalling less likelihood of further hikes. The card's own why_it_matters text ('raises the bar for additional tightening') describes a dovish net effect, contradicting the hawkish label. The stance score of 15 (moderately hawkish) flows from this mislabel and is therefore off.",
+     "fix": "Change card 4's tone to 'dovish' and lower the stance score to roughly 5–10, depending on how much weight the vote unification carries. Alternatively, if you want to keep a hawkish read on the paragraph, reframe why_it_matters to argue the statement elevates the hike's credibility as a tightening tool — but that contradicts the text's plain meaning, so the dovish label is the defensible one."
+    },
+    {
+     "where": "card 2",
+     "severity": "must_fix",
+     "problem": "Why_it_matters says the quarter-point hike 'adds little new signal beyond what the vote count reveals' — but then the rate move and the vote count are both counted as neutral cards. In fact, the rate hike narrows the gap between the December action and what the October dissenters wanted, which is exactly the signal the vote card already captures. This double-counts the same neutral signal and would mislead a reader into thinking the rate decision itself carries information it does not.",
+     "fix": "Keep the tone neutral but make why_it_matters explicitly state: 'The quarter-point hike was already priced into the October dissenters' preferred action, so no additional directional signal beyond the vote change. Its main effect is mechanical: the policy rate sets the floor for overnight funding costs and anchors the front of the yield curve.'"
+    },
+    {
+     "where": "card 4",
+     "severity": "must_fix",
+     "problem": "The clause 'raises the bar for additional tightening' overreaches. The statement says only that today's action 'will help support a timely return' — it does not say or imply that further tightening is less likely, more likely, or that a bar has been raised. That is an analytic inference absent from the text.",
+     "fix": "Rewrite why_it_matters: 'The prior language assumed the Committee still needed more data before deciding; the new language asserts the current hike itself moves inflation toward target. That shifts the conditional stance from dependent-on-incoming-data to action-already-taken, which markets read as lowering the odds of near-term additional hikes. The yield-curve and borrowing-cost channel you mention can stay but should be tied to this mechanism, not the 'bar' claim.'"
+    },
+    {
+     "where": "summary",
+     "severity": "must_fix",
+     "problem": "The summary repeats the same dovish interpretation as card 4 without a corresponding stance score to match: it says 'the statement now says the action itself will help return inflation to target rather than awaiting more information' but does not apply a hawkish/dovish label. With card 4 fixed to dovish, the summary would then describe the dominant signal as dovish while the stance score is 15 (hawkish).",
+     "fix": "Add a sentence or phrase to the summary explicitly characterizing this paragraph change as dovish and explaining how the vote unification is neutral-to-slightly-hawkish in net, so the stance score (likely 5–10 after fixing card 4) follows from the summary."
+    },
+    {
+     "where": "card 1",
+     "severity": "suggestion",
+     "problem": "The vote change from 10–2 to 12–0 is correctly described as neutral in itself, but why_it_matters states the dissenters' objections 'are resolved' which implies the dissenters changed their minds. The statement offers no evidence for that — they may simply not have dissented this time, which is different from actively endorsing the hike.",
+     "fix": "Change 'are resolved' to 'were no longer dissented this time' or 'were dropped in the vote count', leaving open whether their views changed."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": true,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 5,
+    "overreach": 5,
+    "quotes": 5,
+    "context": 4,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified the quote in card 4: the new statement reads 'Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal,' and the draft's quotation matches exactly.",
+    "Tested card 4's dovish label against the history: the removed language ('The accumulation of more information will help the Committee determine...') implied a higher bar for further action, so its replacement with an assertion that today's action is sufficient is dovish. The label is consistent with my round 2 finding.",
+    "Checked card 2 against card 1 for double counting: card 2 now explicitly says the hike 'carries no directional signal beyond the vote change,' which fixes the double-counting issue from round 2.",
+    "Checked the stance score: 8 is a modest dovish score matching the summary's net modestly dovish characterization, consistent with the single dovish card and neutral vote cards."
+   ],
+   "issues": [
+    {
+     "where": "context",
+     "severity": "suggestion",
+     "problem": "The phrase 'The Committee will deliver price stability' is unchanged but unusual and has appeared in prior statements; the draft does not flag it as a continuing signal.",
+     "fix": "Consider adding a brief note in card 4 or the summary that this phrase is a standing commitment, not a new signal, so readers do not overread it."
+    },
+    {
+     "where": "clarity",
+     "severity": "suggestion",
+     "problem": "Card 1's why_it_matters says 'Their objections were dropped from the vote count' immediately after saying the prior dissenters had preferred a quarter-point hike and the decision delivers exactly that. A non-specialist might ask whether the dissenters got what they wanted or changed their minds, and the note already handles this carefully, but the phrase 'dropped from the vote count' could imply the objections were somehow deleted rather than simply not repeated.",
+     "fix": "Consider 'They did not dissent this time' instead of 'Their objections were dropped from the vote count,' to keep the distinction between a changed vote and a changed mind."
+    }
+   ]
+  }
+ ]
+}

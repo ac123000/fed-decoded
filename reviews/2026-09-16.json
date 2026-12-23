@@ -1,0 +1,47 @@
+{
+ "date": "2026-09-16",
+ "compared_with": "2026-07-29",
+ "ok": true,
+ "transcript": [
+  {
+   "round": 1,
+   "stage": "review",
+   "model": "deepseek-v4-pro",
+   "approved": true,
+   "scores": {
+    "accuracy": 5,
+    "policy_reading": 4,
+    "overreach": 4,
+    "quotes": 5,
+    "context": 5,
+    "clarity": 4
+   },
+   "observations": [
+    "Verified quotes against both statements: 'geopolitical developments', 'domestic spending has been resilient', 'Productivity growth is strong, and capital investment is robust', 'timelier return to the Committee's 2 percent goal' all appear exactly as written.",
+    "Checked the 'Rate lifted' card for double-counting: it is labelled neutral and explicitly states the prior dissent pointed toward the move, which aligns with the rubric's rule that a pre-signalled move should be neutral.",
+    "Tested card 4 against history: removing the supply-shock explanation is a material shift in the inflation paragraph and a hawkish read is defensible; no earlier statement history on this site was available to contradict it.",
+    "Confirmed the vote count (9–3 to 12–0) and rate range (3.75%–4.00%) match the FOMC statements and the extracted facts."
+   ],
+   "issues": [
+    {
+     "where": "card 4",
+     "severity": "suggestion",
+     "problem": "The why_it_matters uses 'rather than only partly a transitory effect' but the previous statement's supply-shock language did not say 'transitory'; the Committee never used that word in the aligned text.",
+     "fix": "Replace with: 'Dropping the supply-shock framing signals the Committee now treats elevated inflation as something rate policy should directly counter rather than an effect it must work around.'"
+    },
+    {
+     "where": "card 2",
+     "severity": "suggestion",
+     "problem": "The why_it_matters mentions 'Short-end Treasury yields and floating-rate borrowing costs key off this range' but the mechanism is not fully specified.",
+     "fix": "Consider: '...so this raises the floor under short-end Treasury yields and floating-rate borrowing costs immediately.'"
+    },
+    {
+     "where": "summary",
+     "severity": "suggestion",
+     "problem": "The summary says 'the most important change beyond the hike itself' which slightly undersells the vote shift to 12–0, a second material change.",
+     "fix": "Consider: 'The Committee raised the federal funds rate a quarter point to 3.75%–4.00% on a unanimous 12–0 vote. Beyond the hike, two changes stand out: the inflation paragraph drops the supply-shock explanation and ties the action directly to a timelier return to the 2% goal, and the vote itself shifted from 9–3 to unanimous.'"
+    }
+   ]
+  }
+ ]
+}
