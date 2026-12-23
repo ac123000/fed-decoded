@@ -1,8 +1,9 @@
 // One small layer over the model APIs, so the agents do not care which one is used.
-//   DEEPSEEK_API_KEY set   -> DeepSeek writes (deepseek-v4-pro); the reviewer comes from another family (Gemini, else Claude)
+//   DEEPSEEK_API_KEY set   -> DeepSeek writes (deepseek-v4-pro)
+//   QWEN_API_KEY set       -> Qwen reviews (another family from the writer; Alibaba Cloud Model Studio, Singapore)
 //   GEMINI_API_KEY set     -> Google Gemini (free tier works; calls are paced and retried)
 //   ANTHROPIC_API_KEY set  -> Claude
-// Each model id says which API it goes to: deepseek-*, gemini-*, claude-*.
+// Each model id says which API it goes to: deepseek-*, qwen*, gemini-*, claude-*.
 //   FED_MOCK set           -> offline stand-in for tests
 // WRITER_MODEL / REVIEWER_MODEL override the automatic choice.
 
@@ -10,13 +11,15 @@ const GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai";
 const OPENAI_STYLE = {
   gemini: { name: "Gemini", base: GEMINI, key: "GEMINI_API_KEY", gapMs: () => Number(process.env.GEMINI_MIN_GAP_MS || 6000) }, // free tier: stay under the per-minute limit
   deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0 },
+  // QWEN_BASE_URL can point at a workspace endpoint (https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1).
+  qwen: { name: "Qwen", base: process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", key: "QWEN_API_KEY", gapMs: () => 0, noJsonMode: true },
 };
-const apiFor = (model) => (process.env.FED_MOCK ? "mock" : /^deepseek/.test(model) ? "deepseek" : /^claude/.test(model) ? "anthropic" : "gemini");
+const apiFor = (model) => (process.env.FED_MOCK ? "mock" : /^deepseek/.test(model) ? "deepseek" : /^qwen/.test(model) ? "qwen" : /^claude/.test(model) ? "anthropic" : "gemini");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class QuotaError extends Error {}
 
-export const provider = () => (process.env.FED_MOCK ? "mock" : process.env.DEEPSEEK_API_KEY ? "deepseek" : process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null);
+export const provider = () => (process.env.FED_MOCK ? "mock" : process.env.DEEPSEEK_API_KEY ? "deepseek" : process.env.QWEN_API_KEY ? "qwen" : process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null);
 
 // ---------- choosing models ----------
 const ver = (id) => (id.match(/(\d+)\.(\d+)/) || [0, 0, 0]).slice(1).map(Number);
@@ -36,7 +39,7 @@ async function geminiModels() {
 
 export async function pickModels() {
   const p = provider();
-  if (!p) throw new Error("Set DEEPSEEK_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY.");
+  if (!p) throw new Error("Set DEEPSEEK_API_KEY, QWEN_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY.");
   if (p === "mock") return { writer: ["mock-writer"], reviewer: ["mock-reviewer"] };
   const env = (v) => (v ? [v] : []);
   const g = process.env.GEMINI_API_KEY ? await geminiModels() : { pro: [], flash: [], lite: [] };
@@ -45,7 +48,8 @@ export async function pickModels() {
   const writer = [...env(process.env.WRITER_MODEL),
     ...(process.env.DEEPSEEK_API_KEY ? ["deepseek-v4-pro"] : []), ...g.flash, ...g.lite, ...claude("claude-sonnet-5-5")];
   // Reviewer: a different family from the writer where possible, so it does not grade its own kind of writing.
-  const reviewer = [...env(process.env.REVIEWER_MODEL), ...g.pro, ...claude("claude-opus-5-5"), ...g.flash, ...g.lite,
+  const qwen = process.env.QWEN_API_KEY ? ["qwen4-max", "qwen3.8-max", "qwen3-max"] : []; // newest first; a missing one is skipped
+  const reviewer = [...env(process.env.REVIEWER_MODEL), ...qwen, ...g.pro, ...claude("claude-opus-5-5"), ...g.flash, ...g.lite,
     ...(process.env.DEEPSEEK_API_KEY && !g.pro.length && !process.env.ANTHROPIC_API_KEY ? ["deepseek-v4-pro"] : [])];
   return { writer, reviewer };
 }
@@ -98,7 +102,7 @@ async function openaiStyle(api, model, { system, convo, tools, json }) {
   }
   const body = { model, messages, max_tokens: api.name === "DeepSeek" ? 32000 : 8192 }; // DeepSeek thinking counts toward output
   if (tools) body.tools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.parameters.properties || {}).length ? { parameters: t.parameters } : {}) } }));
-  if (json) body.response_format = { type: "json_object" };
+  if (json && !api.noJsonMode) body.response_format = { type: "json_object" }; // Qwen reasoning models reject it; the prompt asks for JSON anyway
 
   const gap = api.gapMs();
   for (let attempt = 1; ; attempt += 1) {
@@ -132,7 +136,8 @@ async function openaiStyle(api, model, { system, convo, tools, json }) {
     }
     const errText = await res.text();
     const err = new Error(`${api.name} ${res.status}: ${errText.slice(0, 400)}`);
-    if (res.status === 402) { err.tryNext = true; err.daily = true; throw err; } // DeepSeek: account balance used up
+    if (res.status === 402 || /Arrearage|insufficient.?(balance|quota)|free.?quota.*(exhausted|used up)/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // balance or free quota used up
+    if (res.status === 400 && /model.{0,40}(not.?exist|not.?found|not.?supported)|model_not_found/i.test(errText)) { err.tryNext = true; throw err; } // that model name is not offered here
     if (res.status === 404 || res.status === 403 || (res.status === 429 && /limit:\s*0\b/.test(errText))) { err.tryNext = true; throw err; }
     if (res.status === 429 && /per ?day|PerDay|RPD|exceeded your current quota/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // this model is out of quota; try the next one
     if ((res.status === 429 || res.status >= 500) && attempt < 7) {
