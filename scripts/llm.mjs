@@ -10,7 +10,7 @@
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai";
 const OPENAI_STYLE = {
   gemini: { name: "Gemini", base: GEMINI, key: "GEMINI_API_KEY", gapMs: () => Number(process.env.GEMINI_MIN_GAP_MS || 6000) }, // free tier: stay under the per-minute limit
-  deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0, noJsonMode: true },
+  deepseek: { name: "DeepSeek", base: "https://api.deepseek.com", key: "DEEPSEEK_API_KEY", gapMs: () => 0, noJsonMode: true, timeoutMs: 900000 }, // thinking on a long context can take several minutes
   // QWEN_BASE_URL can point at a workspace endpoint (https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1).
   qwen: { name: "Qwen", base: process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", key: "QWEN_API_KEY", gapMs: () => 0, noJsonMode: true },
 };
@@ -110,14 +110,16 @@ async function openaiStyle(api, model, { system, convo, tools, json }) {
     const wait = (lastCall[api.name] || 0) + gap - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall[api.name] = Date.now();
-    let res;
+    let res, resText;
     try {
+      // Reading the body is inside the timeout too: DeepSeek sends headers early, then thinks for minutes before the body ends.
       res = await fetch(`${api.base}/chat/completions`, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${process.env[api.key]}` },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(180000),
+        signal: AbortSignal.timeout(api.timeoutMs || 180000),
       });
+      resText = await res.text();
     } catch (e) {
       // Timeouts and dropped connections are temporary: retry, then give up on this model.
       if (attempt < 3) { await sleep(10000 * attempt); continue; }
@@ -126,7 +128,9 @@ async function openaiStyle(api, model, { system, convo, tools, json }) {
       throw err;
     }
     if (res.ok) {
-      const msg = (await res.json()).choices?.[0]?.message || {};
+      let msg = {};
+      try { msg = JSON.parse(resText.trim()).choices?.[0]?.message || {}; }
+      catch { if (attempt < 3) { await sleep(5000); continue; } throw Object.assign(new Error(`${api.name} sent an unreadable reply`), { tryNext: true, transient: true }); }
       const calls = (msg.tool_calls || []).map((tc, i) => {
         let input = {};
         try { input = JSON.parse(tc.function.arguments || "{}"); } catch { /* leave empty; the hard checks will say so */ }
@@ -135,7 +139,7 @@ async function openaiStyle(api, model, { system, convo, tools, json }) {
       });
       return { text: msg.content || "", calls, reasoning: msg.reasoning_content || "" };
     }
-    const errText = await res.text();
+    const errText = resText;
     const err = new Error(`${api.name} ${res.status}: ${errText.slice(0, 400)}`);
     if (res.status === 402 || /Arrearage|insufficient.?(balance|quota)|free.?quota.*(exhausted|used up)/i.test(errText)) { err.tryNext = true; err.daily = true; throw err; } // balance or free quota used up
     if (res.status === 400 && /model.{0,40}(not.?exist|not.?found|not.?supported)|model_not_found/i.test(errText)) { err.tryNext = true; throw err; } // that model name is not offered here
